@@ -13,7 +13,6 @@ import '../../domain/study_note.dart';
 import '../providers/study_notes_providers.dart';
 import '../widgets/learning_path_widgets.dart';
 import '../widgets/note_blocks.dart';
-import '../widgets/note_labels.dart';
 import '../widgets/note_visuals.dart';
 
 /// Generated / saved notes: header, table of contents, collapsible sections.
@@ -265,9 +264,6 @@ class _NoteView extends ConsumerStatefulWidget {
 enum _MenuAction { personalNote, revision, flashcards, delete }
 
 class _NoteViewState extends ConsumerState<_NoteView> {
-  final _keys = <String, GlobalKey>{};
-  final _collapsed = <String>{};
-
   /// Local copy; replaced only with what the server returned.
   late StudyNote _note = widget.note;
   bool _busy = false;
@@ -372,31 +368,15 @@ class _NoteViewState extends ConsumerState<_NoteView> {
     _MenuAction.delete => _delete(),
   };
 
-  void _jump(String id) {
-    setState(() => _collapsed.remove(id));
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final ctx = _keys[id]?.currentContext;
-      if (ctx != null) {
-        Scrollable.ensureVisible(
-          ctx,
-          duration: const Duration(milliseconds: 350),
-          curve: Curves.easeOut,
-        );
-      }
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
     final note = _note;
     final sections = noteSections(
       l10n,
       note.content ?? const NoteContent(overview: ''),
       note: note,
     );
-    final allCollapsed = sections.every((s) => _collapsed.contains(s.id));
 
     return Scaffold(
       appBar: AppBar(
@@ -414,19 +394,8 @@ class _NoteViewState extends ConsumerState<_NoteView> {
             ),
             onPressed: _busy ? null : _toggleBookmark,
           ),
-          IconButton(
-            tooltip: allCollapsed ? l10n.noteExpandAll : l10n.noteCollapseAll,
-            icon: Icon(
-              allCollapsed
-                  ? Icons.unfold_more_rounded
-                  : Icons.unfold_less_rounded,
-            ),
-            onPressed: () => setState(() {
-              allCollapsed
-                  ? _collapsed.clear()
-                  : _collapsed.addAll(sections.map((s) => s.id));
-            }),
-          ),
+          // Personal note, revision tools and delete stay available here
+          // (no extra panels on the reading page).
           PopupMenuButton<_MenuAction>(
             tooltip: l10n.noteMoreActions,
             enabled: !_busy,
@@ -476,255 +445,131 @@ class _NoteViewState extends ConsumerState<_NoteView> {
       bottomNavigationBar: widget.bottomBar,
       body: SafeArea(
         top: false,
-        child: SingleChildScrollView(
-          child: ResponsiveCenter(
-            padding: const EdgeInsets.all(AppSpacing.page),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                // Header
-                Text(note.topicName, style: theme.textTheme.headlineSmall),
-                const SizedBox(height: AppSpacing.xxs),
-                Text(
-                  [
-                    note.examName,
-                    note.subjectName,
-                    ?note.parentTopicName,
-                  ].where((s) => s.isNotEmpty).join(' · '),
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.xs),
-                Wrap(
-                  spacing: AppSpacing.xs,
-                  runSpacing: AppSpacing.xxs,
-                  children: [
-                    Chip(label: Text(noteLevelLabel(l10n, note.level))),
-                    Chip(
-                      label: Text(
-                        note.language == 'hi' ? l10n.hindi : l10n.english,
-                      ),
-                    ),
-                  ],
-                ),
-                if (widget.banner case final banner?) ...[
-                  const SizedBox(height: AppSpacing.xs),
-                  banner,
-                ],
-                const SizedBox(height: AppSpacing.sm),
-                // Revision tools (built from this saved note, no AI call).
-                Wrap(
-                  spacing: AppSpacing.xs,
-                  runSpacing: AppSpacing.xs,
-                  children: [
-                    OutlinedButton.icon(
-                      onPressed: () => _onMenu(_MenuAction.revision),
-                      icon: const Icon(Icons.flash_on_rounded),
-                      label: Text(l10n.quickRevision),
-                    ),
-                    OutlinedButton.icon(
-                      onPressed: () => _onMenu(_MenuAction.flashcards),
-                      icon: const Icon(Icons.style_rounded),
-                      label: Text(l10n.flashcards),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                _PersonalNoteCard(
-                  text: note.personalNote,
-                  onEdit: _busy ? null : _editPersonalNote,
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                // Learning path: position, progress, Mark as completed,
-                // Continue to Next Topic.
-                NotePathPanel(note: note),
-                const SizedBox(height: AppSpacing.md),
-                // Table of contents
-                Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(AppSpacing.md),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          l10n.notesContents,
-                          style: theme.textTheme.titleMedium,
-                        ),
-                        const SizedBox(height: AppSpacing.xs),
-                        for (final (i, s) in sections.indexed)
-                          InkWell(
-                            onTap: () => _jump(s.id),
-                            borderRadius: BorderRadius.circular(AppSpacing.xs),
-                            child: ConstrainedBox(
-                              constraints: const BoxConstraints(
-                                minHeight: AppSpacing.minTouch - 8,
-                              ),
-                              child: Row(
-                                children: [
-                                  SizedBox(
-                                    width: 28,
-                                    child: Text(
-                                      '${i + 1}.',
-                                      style: theme.textTheme.bodyMedium,
-                                    ),
-                                  ),
-                                  Expanded(
-                                    child: Text(
-                                      s.title,
-                                      style: theme.textTheme.bodyLarge
-                                          ?.copyWith(
-                                            color: theme.colorScheme.primary,
-                                          ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.md),
-                for (final s in sections)
-                  NoteSectionCard(
-                    key: _keys.putIfAbsent(s.id, GlobalKey.new),
-                    section: s,
-                    expanded: !_collapsed.contains(s.id),
-                    onToggle: () => setState(() {
-                      _collapsed.contains(s.id)
-                          ? _collapsed.remove(s.id)
-                          : _collapsed.add(s.id);
-                    }),
-                  ),
-              ],
-            ),
-          ),
+        child: NoteDocument(
+          title: note.topicName,
+          sections: sections,
+          banner: widget.banner,
+          // Learning path (Mark as completed / next topic) after the notes,
+          // so reading is not interrupted; the feature itself is unchanged.
+          footer: NotePathPanel(note: note),
         ),
       ),
     );
   }
 }
 
-class NoteSectionCard extends StatelessWidget {
-  const NoteSectionCard({
+/// The notes as one continuous, full-width reading page: the title, then
+/// every section as a numbered heading followed by its content — no cards,
+/// nothing to expand. Used for saved notes and for notes being written.
+class NoteDocument extends StatelessWidget {
+  const NoteDocument({
     super.key,
-    required this.section,
-    required this.expanded,
-    required this.onToggle,
+    required this.sections,
+    this.title,
+    this.banner,
+    this.header,
+    this.footer,
   });
 
-  final NoteSec section;
-  final bool expanded;
-  final VoidCallback onToggle;
+  final List<NoteSec> sections;
+
+  /// Shown after the last section (e.g. learning-path actions).
+  final Widget? footer;
+  final String? title;
+  final Widget? banner;
+
+  /// Extra widget above the title (e.g. "being written" label).
+  final Widget? header;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Card(
-      margin: const EdgeInsets.only(bottom: AppSpacing.sm),
-      clipBehavior: Clip.antiAlias,
+    return SingleChildScrollView(
+      key: const Key('noteDocument'),
+      child: ResponsiveCenter(
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.page,
+          AppSpacing.md,
+          AppSpacing.page,
+          AppSpacing.xl,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            ?header,
+            if (title case final t? when t.isNotEmpty)
+              Semantics(
+                header: true,
+                child: Text(t, style: theme.textTheme.headlineSmall),
+              ),
+            if (banner case final b?) ...[
+              const SizedBox(height: AppSpacing.xs),
+              b,
+            ],
+            for (final (i, sec) in sections.indexed) ...[
+              SizedBox(height: i == 0 ? AppSpacing.md : AppSpacing.xl),
+              NoteSectionHeading(
+                key: ValueKey('sec_${sec.id}'),
+                number: i + 1,
+                section: sec,
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              ...sec.body,
+            ],
+            if (footer case final f?) ...[
+              const SizedBox(height: AppSpacing.xl),
+              f,
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// "3. Examples" — a section heading with its accent colour and a rule.
+class NoteSectionHeading extends StatelessWidget {
+  const NoteSectionHeading({
+    super.key,
+    required this.number,
+    required this.section,
+  });
+
+  final int number;
+  final NoteSec section;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Semantics(
+      header: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Semantics(
-            header: true,
-            button: true,
-            expanded: expanded,
-            child: InkWell(
-              onTap: onToggle,
-              child: Padding(
-                padding: const EdgeInsets.all(AppSpacing.md),
-                child: Row(
-                  children: [
-                    Icon(section.icon, color: section.color),
-                    const SizedBox(width: AppSpacing.sm),
-                    Expanded(
-                      child: Text(
-                        section.title,
-                        style: theme.textTheme.titleMedium,
-                      ),
-                    ),
-                    Icon(
-                      expanded
-                          ? Icons.expand_less_rounded
-                          : Icons.expand_more_rounded,
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          if (expanded)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.md,
-                0,
-                AppSpacing.md,
-                AppSpacing.md,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: section.body,
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-/// The student's own note on this topic (or a button to add one).
-class _PersonalNoteCard extends StatelessWidget {
-  const _PersonalNoteCard({required this.text, required this.onEdit});
-
-  final String text;
-  final VoidCallback? onEdit;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-    if (text.trim().isEmpty) {
-      return Align(
-        alignment: Alignment.centerLeft,
-        child: TextButton.icon(
-          onPressed: onEdit,
-          icon: const Icon(Icons.edit_note_rounded),
-          label: Text(l10n.personalNoteAdd),
-        ),
-      );
-    }
-    return NoteBox(
-      color: AppColors.secondary,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Icon(
-                Icons.sticky_note_2_rounded,
-                color: AppColors.secondary,
+              Padding(
+                padding: const EdgeInsets.only(top: 2),
+                child: Icon(section.icon, color: section.color, size: 22),
               ),
               const SizedBox(width: AppSpacing.xs),
               Expanded(
                 child: Text(
-                  l10n.personalNote,
-                  style: theme.textTheme.titleSmall,
+                  '$number. ${section.title}',
+                  style: theme.textTheme.titleLarge,
                 ),
               ),
-              TextButton(onPressed: onEdit, child: Text(l10n.personalNoteEdit)),
             ],
           ),
-          SelectableText(text, style: theme.textTheme.bodyMedium),
+          const SizedBox(height: AppSpacing.xxs),
+          Divider(height: 1, color: section.color.withValues(alpha: 0.4)),
         ],
       ),
     );
   }
 }
 
-/// Bottom sheet editor; returns the text on Save, null when dismissed.
 class _PersonalNoteSheet extends StatefulWidget {
   const _PersonalNoteSheet({required this.initial});
   final String initial;

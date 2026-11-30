@@ -166,7 +166,7 @@ void main() {
       // Android back → the same note.
       await tester.pageBack();
       await _settle(tester);
-      expect(find.text('Contents'), findsOneWidget);
+      expect(find.byKey(const Key('noteDocument')), findsOneWidget);
 
       // Mark as completed (saved on the backend), progress updates.
       await tester.scrollUntilVisible(

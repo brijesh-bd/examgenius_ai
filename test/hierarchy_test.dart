@@ -388,7 +388,8 @@ void main() {
         'Practice Exercises',
         'Related Concepts',
       ]) {
-        expect(find.text(t), findsWidgets, reason: t);
+        // Section headings are numbered: "2. Learning Objectives".
+        expect(find.textContaining(t), findsWidgets, reason: t);
       }
       expect(find.text('c. 261 BCE'), findsOneWidget);
       expect(find.text('Expected output'), findsOneWidget);

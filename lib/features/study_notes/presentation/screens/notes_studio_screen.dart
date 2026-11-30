@@ -23,7 +23,7 @@ import '../../../question_generator/presentation/widgets/practice_setup_widgets.
 import '../../domain/study_note.dart';
 import '../providers/notes_studio_providers.dart';
 import '../widgets/notes_selection_widgets.dart';
-import 'note_view_screen.dart' show NoteSec, NoteSectionCard, noteSections;
+import 'note_view_screen.dart' show NoteDocument, NoteSec, noteSections;
 
 /// AI Study Notes on one progressive screen, with the same chip selection as
 /// Create Practice: category → exam → subject → syllabus tree (chapter /
@@ -842,38 +842,26 @@ class _LiveNotes extends StatelessWidget {
     final sections = content == null
         ? const <NoteSec>[]
         : noteSections(l10n, content!);
-    return ListView(
+    // Same continuous page as the saved note, filled in as it is written.
+    return KeyedSubtree(
       key: const Key('liveNotes'),
-      padding: const EdgeInsets.only(bottom: AppSpacing.lg),
-      children: [
-        ResponsiveCenter(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.page,
-            AppSpacing.sm,
-            AppSpacing.page,
-            0,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(l10n.genLiveTitle, style: theme.textTheme.titleMedium),
-              const SizedBox(height: AppSpacing.md),
-              if (sections.isEmpty)
-                for (var i = 0; i < 4; i++) ...[
-                  const Skeleton(height: 16),
-                  const SizedBox(height: AppSpacing.xs),
-                ],
-              for (final sec in sections)
-                NoteSectionCard(
-                  key: ValueKey('live_${sec.id}'),
-                  section: sec,
-                  expanded: true,
-                  onToggle: () {},
-                ),
-            ],
-          ),
+      child: NoteDocument(
+        sections: sections,
+        header: Padding(
+          padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+          child: Text(l10n.genLiveTitle, style: theme.textTheme.titleMedium),
         ),
-      ],
+        banner: sections.isEmpty
+            ? Column(
+                children: [
+                  for (var i = 0; i < 4; i++) ...[
+                    const Skeleton(height: 16),
+                    const SizedBox(height: AppSpacing.xs),
+                  ],
+                ],
+              )
+            : null,
+      ),
     );
   }
 }

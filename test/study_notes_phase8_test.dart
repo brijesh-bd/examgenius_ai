@@ -160,20 +160,23 @@ void main() {
     expect(repo.saved.firstWhere((n) => n.id == 's1').bookmarked, isTrue);
     expect(find.byTooltip('Remove bookmark'), findsOneWidget);
 
-    // Personal note.
-    await tester.tap(find.text('Add personal note'));
+    // Personal note: from the ⋮ menu (no panel on the reading page).
+    await tester.tap(find.byTooltip('More actions'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Personal note'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'Use the 10% trick');
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
     expect(find.text('Personal note saved'), findsOneWidget);
-    expect(find.text('Use the 10% trick'), findsOneWidget);
     expect(
       repo.saved.firstWhere((n) => n.id == 's1').personalNote,
       'Use the 10% trick',
     );
 
     // Flashcards: front, then tap to flip.
+    await tester.tap(find.byTooltip('More actions'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Flashcards'));
     await tester.pumpAndSettle();
     expect(find.text('1 / 2'), findsOneWidget);

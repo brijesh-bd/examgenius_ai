@@ -194,26 +194,31 @@ void main() {
 
       expect(repo.saved, hasLength(1));
       expect(repo.saved.single.topicId, 'rm.percentage.change');
-      expect(find.text('Contents'), findsOneWidget);
+      expect(find.byKey(const Key('noteDocument')), findsOneWidget);
       expect(find.text('Saved to your Library'), findsOneWidget);
       for (final s in [
         'Topic Overview',
         'Detailed Explanation',
         'Formulas & Tables',
       ]) {
-        expect(find.text(s), findsWidgets);
+        // One continuous page: numbered section headings, nothing to expand.
+        expect(find.textContaining(s), findsWidgets);
       }
+      expect(find.byIcon(Icons.expand_more_rounded), findsNothing);
 
-      // MCQ answer hidden until asked.
-      await tester.tap(
-        find.text('Important Questions & MCQs').first,
-      ); // TOC jump
+      // MCQ answer hidden until asked (older notes; scroll, no contents box).
+      await tester.ensureVisible(
+        find.textContaining('Important Questions & MCQs').first,
+      );
       await tester.pumpAndSettle();
       expect(find.text('Because B1.'), findsNothing);
       await tester.ensureVisible(find.text('Show answer'));
       await tester.tap(find.text('Show answer'));
       await tester.pumpAndSettle();
       expect(find.text('Because B1.'), findsOneWidget);
+      // Let the learning-path panel (end of the page) finish loading.
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pump(const Duration(seconds: 1));
       expect(tester.takeException(), isNull);
     },
   );
@@ -265,7 +270,7 @@ void main() {
       // A generated item opens its saved note.
       await tester.tap(find.text('Open').first);
       await tester.pumpAndSettle();
-      expect(find.text('Contents'), findsOneWidget);
+      expect(find.byKey(const Key('noteDocument')), findsOneWidget);
       await tester.pageBack();
       await tester.pumpAndSettle();
 
@@ -422,7 +427,7 @@ void main() {
       // Open the full note.
       await tester.tap(find.text("Percentage"));
       await tester.pumpAndSettle();
-      expect(find.text("Contents"), findsOneWidget);
+      expect(find.byKey(const Key("noteDocument")), findsOneWidget);
       expect(find.text("Overview of Percentage."), findsOneWidget);
       // Learning path for this note loads in the background (mock syllabus).
       await tester.pump(const Duration(seconds: 1));

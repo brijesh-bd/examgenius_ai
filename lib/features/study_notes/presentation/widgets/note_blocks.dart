@@ -6,6 +6,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/utils/l10n_ext.dart';
 import '../../domain/study_note.dart';
+import 'note_markdown.dart';
 
 /// Building blocks for the Generated Notes screen. Pure display widgets.
 
@@ -13,15 +14,19 @@ TextStyle? _mono(BuildContext context) =>
     Theme.of(context).textTheme.bodyMedium
         ?.copyWith(fontFamily: 'monospace', height: 1.5);
 
-/// Readable paragraph text (slightly larger line height for study).
+/// Notes text: headings, paragraphs, bullet / numbered lists, important
+/// notes, tables and code from the notes' Markdown subset (see
+/// note_markdown.dart). Older plain-text notes render as paragraphs.
 class NoteText extends StatelessWidget {
   const NoteText(this.text, {super.key});
   final String text;
 
   @override
-  Widget build(BuildContext context) => SelectableText(
+  Widget build(BuildContext context) => NoteMarkdown(
     text,
-    style: Theme.of(context).textTheme.bodyLarge?.copyWith(height: 1.6),
+    tableBuilder: (headers, rows) =>
+        NoteTableView(NoteTable('', headers, rows)),
+    codeBuilder: (code) => NoteCodeBlock(NoteCode('', code, '')),
   );
 }
 
@@ -66,7 +71,7 @@ class NoteBullets extends StatelessWidget {
                 ),
                 const SizedBox(width: AppSpacing.xs),
                 Expanded(
-                  child: Text(
+                  child: NoteInlineText(
                     item,
                     style: theme.textTheme.bodyLarge?.copyWith(height: 1.5),
                   ),
@@ -112,7 +117,10 @@ class NoteConceptTile extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         NoteSubheading(concept.term),
-        Text(concept.definition, style: Theme.of(context).textTheme.bodyMedium),
+        NoteInlineText(
+          concept.definition,
+          style: Theme.of(context).textTheme.bodyLarge?.copyWith(height: 1.5),
+        ),
       ],
     ),
   );
@@ -129,10 +137,19 @@ class NoteFormulaCard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (formula.name.isNotEmpty) NoteSubheading(formula.name),
-        SelectableText(formula.expression, style: _mono(context)),
+        SizedBox(
+          width: double.infinity,
+          child: SelectableText(
+            formula.expression,
+            textAlign: TextAlign.center,
+            style: _mono(context)?.copyWith(
+              fontSize: Theme.of(context).textTheme.titleMedium?.fontSize,
+            ),
+          ),
+        ),
         if (formula.meaning.isNotEmpty) ...[
-          const SizedBox(height: AppSpacing.xxs),
-          Text(formula.meaning, style: Theme.of(context).textTheme.bodySmall),
+          const SizedBox(height: AppSpacing.xs),
+          NoteText(formula.meaning),
         ],
       ],
     ),
@@ -148,8 +165,12 @@ class NoteExampleCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    return Card(
-      margin: const EdgeInsets.only(bottom: AppSpacing.sm),
+    return Container(
+      margin: const EdgeInsets.only(bottom: AppSpacing.md),
+      decoration: BoxDecoration(
+        border: Border.all(color: theme.colorScheme.outlineVariant),
+        borderRadius: BorderRadius.circular(AppSpacing.tileRadius),
+      ),
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.md),
         child: Column(
@@ -174,7 +195,10 @@ class NoteExampleCard extends StatelessWidget {
                     ),
                     const SizedBox(width: AppSpacing.xs),
                     Expanded(
-                      child: Text(step, style: theme.textTheme.bodyMedium),
+                      child: NoteInlineText(
+                        step,
+                        style: theme.textTheme.bodyLarge?.copyWith(height: 1.5),
+                      ),
                     ),
                   ],
                 ),
@@ -205,11 +229,14 @@ class NoteTableView extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final border = theme.colorScheme.outlineVariant;
-    Widget cell(String t, {bool head = false}) => Padding(
-      padding: const EdgeInsets.all(AppSpacing.xs),
-      child: Text(
-        t,
-        style: head ? theme.textTheme.titleSmall : theme.textTheme.bodyMedium,
+    Widget cell(String t, {bool head = false}) => ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 220),
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.xs),
+        child: NoteInlineText(
+          t,
+          style: head ? theme.textTheme.titleSmall : theme.textTheme.bodyMedium,
+        ),
       ),
     );
     return Padding(
