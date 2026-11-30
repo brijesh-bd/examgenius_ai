@@ -222,18 +222,22 @@ final _sscStandard = [
 ];
 final _sscBasic = [_reasoningGeneral, _generalAwareness, _quantBasic, _english];
 // Banking GA has no History (not named by IBPS/SBI notifications).
-final _bankGeneralAwareness = _subject('general_awareness', 'General Awareness', {
-  'polity': 'Indian Polity & Constitution',
-  'geography': 'Geography',
-  'economy': 'Indian Economy',
-  'static_gk': 'Static GK',
-  'current_affairs': 'Current Affairs',
-  'sports': 'Sports',
-  'awards_honours': 'Awards & Honours',
-  'books_authors': 'Books & Authors',
-  'government_schemes': 'Government Schemes',
-  'science_technology': 'Science & Technology',
-});
+final _bankGeneralAwareness = _subject(
+  'general_awareness',
+  'General Awareness',
+  {
+    'polity': 'Indian Polity & Constitution',
+    'geography': 'Geography',
+    'economy': 'Indian Economy',
+    'static_gk': 'Static GK',
+    'current_affairs': 'Current Affairs',
+    'sports': 'Sports',
+    'awards_honours': 'Awards & Honours',
+    'books_authors': 'Books & Authors',
+    'government_schemes': 'Government Schemes',
+    'science_technology': 'Science & Technology',
+  },
+);
 final _hindi = _subject('hindi', 'Hindi Language', {
   'shabd_vichar': 'Word Classes (Shabd Vichar)',
   'shabd_rachna': 'Word Formation',

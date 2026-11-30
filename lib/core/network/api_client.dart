@@ -121,7 +121,9 @@ class ApiClient {
             final text = data.toString();
             yield SseEvent(
               event,
-              text.isEmpty ? const {} : jsonDecode(text) as Map<String, dynamic>,
+              text.isEmpty
+                  ? const {}
+                  : jsonDecode(text) as Map<String, dynamic>,
             );
           }
           event = null;

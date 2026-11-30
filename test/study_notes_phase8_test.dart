@@ -144,13 +144,12 @@ void main() {
     await _pump(tester, notes: repo);
     await _openSscNotes(tester);
 
-    // Bookmarked tab is empty for SSC (the Railway bookmark never shows here).
-    await tester.tap(find.text('Bookmarked'));
-    await tester.pumpAndSettle();
-    expect(find.text('No bookmarked notes here yet'), findsOneWidget);
+    // No All / Bookmarked / Personal notes tabs; only this category's notes.
+    expect(find.text('Bookmarked'), findsNothing);
+    expect(find.text('Personal notes'), findsNothing);
+    expect(find.text('Percentage'), findsOneWidget);
+    expect(find.text('Ratio'), findsOneWidget);
     expect(find.text('Railway Topic'), findsNothing);
-    await tester.tap(find.text('All'));
-    await tester.pumpAndSettle();
 
     // Open a note → bookmark it (saved on the backend first).
     await tester.tap(find.text('Percentage'));
@@ -188,18 +187,11 @@ void main() {
     await tester.pageBack();
     await tester.pumpAndSettle();
 
-    // Back in the list: tabs reflect the saved changes.
+    // Back in the list: every note of the category is still listed.
     await tester.pageBack();
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Bookmarked'));
-    await tester.pumpAndSettle();
     expect(find.text('Percentage'), findsOneWidget);
-    expect(find.text('Ratio'), findsNothing);
-    await tester.tap(find.text('Personal notes'));
-    await tester.pumpAndSettle();
-    expect(find.text('Percentage'), findsOneWidget);
-    await tester.tap(find.text('All'));
-    await tester.pumpAndSettle();
+    expect(find.text('Ratio'), findsOneWidget);
 
     // Delete only after confirming.
     await tester.tap(find.text('Ratio'));

@@ -1379,7 +1379,7 @@
   "outlineRevisionPlan": "Final revision plan",
   "notesStepCategory": "Exam category",
   "notesStepTopic": "Topic",
-  "notesTopicHint": "Select a chapter, topic, subtopic or micro-topic.",
+  "notesTopicHint": "Tick the topics, subtopics or micro-topics you want notes for. Chapters only open and close.",
   "notesNoTreeHint": "Select one topic.",
   "notesLanguageLabel": "Notes language",
   "topicSummaryTitle": "Topic overview",
@@ -1392,7 +1392,7 @@
   "topicSummaryExamFocus": "Exam-oriented areas",
   "topicSummaryUnavailable": "The overview could not be loaded. You can still generate the notes.",
   "generateCompleteNotes": "Generate complete notes",
-  "notesSelectTopicFirst": "Select a topic to generate notes",
+  "notesSelectTopicFirst": "Select at least one topic to generate notes",
   "genElapsed": "{time} elapsed",
   "genLeaveHint": "You can leave this screen. When the notes are ready they are saved in your Library.",
   "genFailedTitle": "Notes were not generated",
@@ -1423,5 +1423,29 @@
         "type": "int"
       }
     }
-  }
+  },
+  "notesSelectionTitle": "Your selection",
+  "notesSelTopics": "Topics: {n}",
+  "@notesSelTopics": {"placeholders":{"n":{"type":"int"}}},
+  "notesSelSubtopics": "Subtopics: {n}",
+  "@notesSelSubtopics": {"placeholders":{"n":{"type":"int"}}},
+  "notesSelMicro": "Micro-topics: {n}",
+  "@notesSelMicro": {"placeholders":{"n":{"type":"int"}}},
+  "notesSelClear": "Clear selection",
+  "notesSelTooMany": "Select up to {max} at a time: each one is a separate set of notes.",
+  "@notesSelTooMany": {"placeholders":{"max":{"type":"int"}}},
+  "notesGenerateForN": "Generate notes for {n} topics",
+  "@notesGenerateForN": {"placeholders":{"n":{"type":"int"}}},
+  "notesBatchProgress": "Generating {done} of {total}…",
+  "@notesBatchProgress": {"placeholders":{"done":{"type":"int"},"total":{"type":"int"}}},
+  "notesBatchRetry": "Retry failed ({n})",
+  "@notesBatchRetry": {"placeholders":{"n":{"type":"int"}}},
+  "notesBatchAllDone": "Notes for all selected topics are saved",
+  "notesBatchOpen": "Open",
+  "noteStatusGenerated": "Generated",
+  "noteStatusGenerating": "Generating",
+  "noteStatusFailed": "Failed",
+  "noteStatusNotGenerated": "Not generated",
+  "notesProgressCount": "{done} / {total} generated",
+  "@notesProgressCount": {"placeholders":{"done":{"type":"int"},"total":{"type":"int"}}}
 }

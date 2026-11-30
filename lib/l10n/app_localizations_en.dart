@@ -2188,7 +2188,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notesTopicHint =>
-      'Select a chapter, topic, subtopic or micro-topic.';
+      'Tick the topics, subtopics or micro-topics you want notes for. Chapters only open and close.';
 
   @override
   String get notesNoTreeHint => 'Select one topic.';
@@ -2228,7 +2228,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get generateCompleteNotes => 'Generate complete notes';
 
   @override
-  String get notesSelectTopicFirst => 'Select a topic to generate notes';
+  String get notesSelectTopicFirst =>
+      'Select at least one topic to generate notes';
 
   @override
   String genElapsed(String time) {
@@ -2295,4 +2296,68 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get genLiveTitle => 'Writing notes';
+
+  @override
+  String get notesSelectionTitle => 'Your selection';
+
+  @override
+  String notesSelTopics(int n) {
+    return 'Topics: $n';
+  }
+
+  @override
+  String notesSelSubtopics(int n) {
+    return 'Subtopics: $n';
+  }
+
+  @override
+  String notesSelMicro(int n) {
+    return 'Micro-topics: $n';
+  }
+
+  @override
+  String get notesSelClear => 'Clear selection';
+
+  @override
+  String notesSelTooMany(int max) {
+    return 'Select up to $max at a time: each one is a separate set of notes.';
+  }
+
+  @override
+  String notesGenerateForN(int n) {
+    return 'Generate notes for $n topics';
+  }
+
+  @override
+  String notesBatchProgress(int done, int total) {
+    return 'Generating $done of $total…';
+  }
+
+  @override
+  String notesBatchRetry(int n) {
+    return 'Retry failed ($n)';
+  }
+
+  @override
+  String get notesBatchAllDone => 'Notes for all selected topics are saved';
+
+  @override
+  String get notesBatchOpen => 'Open';
+
+  @override
+  String get noteStatusGenerated => 'Generated';
+
+  @override
+  String get noteStatusGenerating => 'Generating';
+
+  @override
+  String get noteStatusFailed => 'Failed';
+
+  @override
+  String get noteStatusNotGenerated => 'Not generated';
+
+  @override
+  String notesProgressCount(int done, int total) {
+    return '$done / $total generated';
+  }
 }

@@ -314,7 +314,10 @@ void main() {
       expect(find.byType(ConceptTree), findsNothing, reason: 'loading');
       await tester.pumpAndSettle();
       expect(find.byType(ConceptTree), findsOneWidget);
-      expect(find.byType(Checkbox), findsNothing, reason: 'single-pick mode');
+      // Chapters are navigation only: no checkbox on the (collapsed) chapters.
+      expect(find.byType(Checkbox), findsNothing, reason: 'chapters only');
+      // Let the saved-notes progress request finish (no pending timers).
+      await tester.pump(const Duration(seconds: 2));
     });
 
     testWidgets('error with retry', (tester) async {

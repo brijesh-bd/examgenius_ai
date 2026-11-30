@@ -76,7 +76,18 @@ Future<void> _openCreateNotes(WidgetTester tester) async {
     _studioList,
     const Offset(0, -150),
   );
+  // A chapter is navigation only: tapping it opens it, selects nothing.
+  expect(
+    find.byKey(const ValueKey('check_rm.percentage')),
+    findsNothing,
+    reason: 'chapters have no checkbox',
+  );
   await tester.tap(find.text('Percentage'));
+  await tester.pumpAndSettle();
+  expect(find.text('Topic overview'), findsNothing);
+  expect(find.byKey(const Key('notesSelection')), findsNothing);
+  // A topic is selectable: one topic → its overview (single-topic flow).
+  await tester.tap(find.text('Percentage Change'));
   await tester.pumpAndSettle();
   await tester.dragUntilVisible(
     find.text('Topic overview').hitTestable(),
@@ -182,7 +193,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(repo.saved, hasLength(1));
-      expect(repo.saved.single.topicId, 'rm.percentage');
+      expect(repo.saved.single.topicId, 'rm.percentage.change');
       expect(find.text('Contents'), findsOneWidget);
       expect(find.text('Saved to your Library'), findsOneWidget);
       for (final s in [
@@ -203,6 +214,111 @@ void main() {
       await tester.tap(find.text('Show answer'));
       await tester.pumpAndSettle();
       expect(find.text('Because B1.'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'multi-topic: checkboxes on topics only, summary, one note per topic, progress',
+    (tester) async {
+      final repo = MockStudyNotesRepository(
+        latency: const Duration(milliseconds: 20),
+      );
+      await _pumpApp(tester, repo);
+      await _openCreateNotes(tester); // ticks "Percentage Change"
+      // Open a second chapter (selects nothing) and tick one of its topics.
+      await tester.dragUntilVisible(
+        find.text('Time and Work').hitTestable(),
+        _studioList,
+        const Offset(0, 150), // the overview is below: scroll back up
+      );
+      expect(find.byKey(const ValueKey('check_rm.time_work')), findsNothing);
+      await tester.tap(find.byKey(const ValueKey('expand_rm.time_work')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('notesSelection')), findsOneWidget);
+      await tester.tap(
+        find.byKey(const ValueKey('check_rm.time_work.combined')),
+      );
+      await tester.pumpAndSettle();
+
+      // Summary: 2 topics (children never counted twice); no overview now.
+      await tester.dragUntilVisible(
+        find.text('Topics: 2').hitTestable(),
+        _studioList,
+        const Offset(0, -150),
+      );
+      expect(find.text('Topic overview'), findsNothing);
+      expect(find.text('Generate notes for 2 topics'), findsOneWidget);
+
+      await tester.tap(find.text('Generate notes for 2 topics'));
+      await tester.pumpAndSettle();
+      expect(repo.saved.map((n) => n.topicId), [
+        'rm.percentage.change',
+        'rm.time_work.combined',
+      ]);
+      expect(find.byKey(const Key('notesBatch')), findsOneWidget);
+      expect(find.text('Generated'), findsNWidgets(2));
+      expect(
+        find.text('Notes for all selected topics are saved'),
+        findsOneWidget,
+      );
+      // A generated item opens its saved note.
+      await tester.tap(find.text('Open').first);
+      await tester.pumpAndSettle();
+      expect(find.text('Contents'), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+
+      // Progress in the tree comes from the saved notes (topic: 1 of 1).
+      final row = find.byKey(const ValueKey('node_rm.percentage.change'));
+      await tester.dragUntilVisible(
+        row.hitTestable(),
+        _studioList,
+        const Offset(0, 150),
+      );
+      expect(
+        find.descendant(of: row, matching: find.byTooltip('1 / 1 generated')),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'multi-topic: a failed note is shown and retried; nothing duplicated',
+    (tester) async {
+      final repo = MockStudyNotesRepository(
+        latency: const Duration(milliseconds: 20),
+      )..failTopics.add('rm.time_work.combined');
+      await _pumpApp(tester, repo);
+      await _openCreateNotes(tester);
+      await tester.dragUntilVisible(
+        find.text('Time and Work').hitTestable(),
+        _studioList,
+        const Offset(0, 150),
+      );
+      await tester.tap(find.byKey(const ValueKey('expand_rm.time_work')));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.byKey(const ValueKey('check_rm.time_work.combined')),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Generate notes for 2 topics'));
+      await tester.pumpAndSettle();
+      expect(repo.saved, hasLength(1));
+      expect(find.text('Retry failed (1)'), findsOneWidget);
+
+      repo.failTopics.clear();
+      await tester.tap(find.text('Retry failed (1)'));
+      await tester.pumpAndSettle();
+      expect(repo.saved.map((n) => n.topicId), [
+        'rm.percentage.change',
+        'rm.time_work.combined',
+      ], reason: 'only the failed one was generated again');
+      expect(
+        find.text('Notes for all selected topics are saved'),
+        findsOneWidget,
+      );
       expect(tester.takeException(), isNull);
     },
   );

@@ -2181,7 +2181,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get notesStepTopic => 'विषय';
 
   @override
-  String get notesTopicHint => 'अध्याय, विषय, उपविषय या सूक्ष्म-विषय चुनें।';
+  String get notesTopicHint =>
+      'जिन विषयों, उपविषयों या सूक्ष्म-विषयों के नोट्स चाहिए उन पर टिक करें। अध्याय केवल खुलते और बंद होते हैं।';
 
   @override
   String get notesNoTreeHint => 'एक विषय चुनें।';
@@ -2221,7 +2222,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get generateCompleteNotes => 'पूरे नोट्स बनाएँ';
 
   @override
-  String get notesSelectTopicFirst => 'नोट्स बनाने के लिए विषय चुनें';
+  String get notesSelectTopicFirst =>
+      'नोट्स बनाने के लिए कम से कम एक विषय चुनें';
 
   @override
   String genElapsed(String time) {
@@ -2288,4 +2290,68 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get genLiveTitle => 'नोट्स लिखे जा रहे हैं';
+
+  @override
+  String get notesSelectionTitle => 'आपका चयन';
+
+  @override
+  String notesSelTopics(int n) {
+    return 'विषय: $n';
+  }
+
+  @override
+  String notesSelSubtopics(int n) {
+    return 'उपविषय: $n';
+  }
+
+  @override
+  String notesSelMicro(int n) {
+    return 'सूक्ष्म-विषय: $n';
+  }
+
+  @override
+  String get notesSelClear => 'चयन हटाएँ';
+
+  @override
+  String notesSelTooMany(int max) {
+    return 'एक बार में अधिकतम $max चुनें: हर एक के अलग नोट्स बनते हैं।';
+  }
+
+  @override
+  String notesGenerateForN(int n) {
+    return '$n विषयों के नोट्स बनाएँ';
+  }
+
+  @override
+  String notesBatchProgress(int done, int total) {
+    return '$total में से $done बन रहे हैं…';
+  }
+
+  @override
+  String notesBatchRetry(int n) {
+    return 'विफल दोबारा बनाएँ ($n)';
+  }
+
+  @override
+  String get notesBatchAllDone => 'चुने गए सभी विषयों के नोट्स सेव हो गए';
+
+  @override
+  String get notesBatchOpen => 'खोलें';
+
+  @override
+  String get noteStatusGenerated => 'बन गए';
+
+  @override
+  String get noteStatusGenerating => 'बन रहे हैं';
+
+  @override
+  String get noteStatusFailed => 'विफल';
+
+  @override
+  String get noteStatusNotGenerated => 'नहीं बने';
+
+  @override
+  String notesProgressCount(int done, int total) {
+    return '$done / $total बने';
+  }
 }

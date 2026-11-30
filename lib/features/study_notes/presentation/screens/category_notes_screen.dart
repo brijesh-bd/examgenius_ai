@@ -117,42 +117,8 @@ class _CategoryNotesScreenState extends ConsumerState<CategoryNotesScreen> {
                   ),
                 ),
               ),
-              SliverToBoxAdapter(
-                child: ResponsiveCenter(
-                  padding: const EdgeInsets.fromLTRB(
-                    AppSpacing.page,
-                    AppSpacing.sm,
-                    AppSpacing.page,
-                    0,
-                  ),
-                  // My Study Notes / Bookmarks / Personal Notes — always
-                  // inside this one category, so categories never mix.
-                  child: SegmentedButton<NotesView>(
-                    showSelectedIcon: false,
-                    segments: [
-                      ButtonSegment(
-                        value: NotesView.all,
-                        icon: const Icon(Icons.auto_stories_outlined),
-                        label: Text(l10n.notesViewAll),
-                      ),
-                      ButtonSegment(
-                        value: NotesView.bookmarked,
-                        icon: const Icon(Icons.bookmark_border_rounded),
-                        label: Text(l10n.notesViewBookmarked),
-                      ),
-                      ButtonSegment(
-                        value: NotesView.personal,
-                        icon: const Icon(Icons.sticky_note_2_outlined),
-                        label: Text(l10n.notesViewPersonal),
-                      ),
-                    ],
-                    selected: {filter.view},
-                    onSelectionChanged: (v) => ref
-                        .read(notesFilterProvider(_cat).notifier)
-                        .set(filter.copyWith(view: v.first)),
-                  ),
-                ),
-              ),
+              // All notes of this one category (no All / Bookmarked / Personal
+              // tabs; bookmarks and personal notes still live on each note).
               SliverToBoxAdapter(child: _NotesFilterBar(category: _cat)),
               ...switch (list) {
                 AsyncData(:final value) => _results(
@@ -214,25 +180,13 @@ class _CategoryNotesScreenState extends ConsumerState<CategoryNotesScreen> {
                   actionLabel: l10n.clearFilters,
                   onAction: _clearAll,
                 )
-              : switch (filter.view) {
-                  NotesView.bookmarked => StateMessage(
-                    icon: Icons.bookmark_border_rounded,
-                    title: l10n.noBookmarkedNotes,
-                    body: l10n.noBookmarkedNotesBody,
-                  ),
-                  NotesView.personal => StateMessage(
-                    icon: Icons.sticky_note_2_outlined,
-                    title: l10n.noPersonalNotes,
-                    body: l10n.noPersonalNotesBody,
-                  ),
-                  NotesView.all => StateMessage(
-                    icon: Icons.auto_stories_outlined,
-                    title: l10n.notesEmptyTitle(label),
-                    body: l10n.notesEmptyBody,
-                    actionLabel: l10n.createNotesCta,
-                    onAction: () => context.push(AppRoutes.notesExamsFor(_cat)),
-                  ),
-                },
+              : StateMessage(
+                  icon: Icons.auto_stories_outlined,
+                  title: l10n.notesEmptyTitle(label),
+                  body: l10n.notesEmptyBody,
+                  actionLabel: l10n.createNotesCta,
+                  onAction: () => context.push(AppRoutes.notesExamsFor(_cat)),
+                ),
         ),
       ];
     }

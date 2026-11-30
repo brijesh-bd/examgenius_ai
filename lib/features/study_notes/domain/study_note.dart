@@ -687,6 +687,11 @@ abstract interface class StudyNotesRepository {
     required String language,
   });
 
+  /// Syllabus node ids of one exam × subject that have SAVED notes
+  /// (`GET /notes/progress/:examId/:subjectId`); progress is derived from
+  /// the tree (a note on a parent covers its sub-tree).
+  Future<Set<String>> notedNodes(String examId, String subjectId);
+
   /// Ordered topics/units of one subject with this student's progress.
   Future<LearningPath> learningPath(String examId, String subjectId);
 

@@ -3899,7 +3899,7 @@ abstract class AppLocalizations {
   /// No description provided for @notesTopicHint.
   ///
   /// In en, this message translates to:
-  /// **'Select a chapter, topic, subtopic or micro-topic.'**
+  /// **'Tick the topics, subtopics or micro-topics you want notes for. Chapters only open and close.'**
   String get notesTopicHint;
 
   /// No description provided for @notesNoTreeHint.
@@ -3977,7 +3977,7 @@ abstract class AppLocalizations {
   /// No description provided for @notesSelectTopicFirst.
   ///
   /// In en, this message translates to:
-  /// **'Select a topic to generate notes'**
+  /// **'Select at least one topic to generate notes'**
   String get notesSelectTopicFirst;
 
   /// No description provided for @genElapsed.
@@ -4081,6 +4081,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Writing notes'**
   String get genLiveTitle;
+
+  /// No description provided for @notesSelectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your selection'**
+  String get notesSelectionTitle;
+
+  /// No description provided for @notesSelTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'Topics: {n}'**
+  String notesSelTopics(int n);
+
+  /// No description provided for @notesSelSubtopics.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtopics: {n}'**
+  String notesSelSubtopics(int n);
+
+  /// No description provided for @notesSelMicro.
+  ///
+  /// In en, this message translates to:
+  /// **'Micro-topics: {n}'**
+  String notesSelMicro(int n);
+
+  /// No description provided for @notesSelClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear selection'**
+  String get notesSelClear;
+
+  /// No description provided for @notesSelTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Select up to {max} at a time: each one is a separate set of notes.'**
+  String notesSelTooMany(int max);
+
+  /// No description provided for @notesGenerateForN.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate notes for {n} topics'**
+  String notesGenerateForN(int n);
+
+  /// No description provided for @notesBatchProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Generating {done} of {total}…'**
+  String notesBatchProgress(int done, int total);
+
+  /// No description provided for @notesBatchRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry failed ({n})'**
+  String notesBatchRetry(int n);
+
+  /// No description provided for @notesBatchAllDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes for all selected topics are saved'**
+  String get notesBatchAllDone;
+
+  /// No description provided for @notesBatchOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get notesBatchOpen;
+
+  /// No description provided for @noteStatusGenerated.
+  ///
+  /// In en, this message translates to:
+  /// **'Generated'**
+  String get noteStatusGenerated;
+
+  /// No description provided for @noteStatusGenerating.
+  ///
+  /// In en, this message translates to:
+  /// **'Generating'**
+  String get noteStatusGenerating;
+
+  /// No description provided for @noteStatusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get noteStatusFailed;
+
+  /// No description provided for @noteStatusNotGenerated.
+  ///
+  /// In en, this message translates to:
+  /// **'Not generated'**
+  String get noteStatusNotGenerated;
+
+  /// No description provided for @notesProgressCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} / {total} generated'**
+  String notesProgressCount(int done, int total);
 }
 
 class _AppLocalizationsDelegate

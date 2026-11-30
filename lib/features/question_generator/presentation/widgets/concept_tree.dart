@@ -20,7 +20,16 @@ class ConceptTree extends StatefulWidget {
     this.onPick,
     this.picked,
     this.enabled = true,
+    this.selectable,
+    this.trailing,
   }) : assert(onToggle != null || onPick != null);
+
+  /// Multi-select: nodes for which this returns false are navigation only
+  /// (no checkbox; tapping expands/collapses). Null = every node selectable.
+  final bool Function(ConceptNode node)? selectable;
+
+  /// Optional extra widget at the end of a row (e.g. generation progress).
+  final Widget? Function(ConceptNode node)? trailing;
 
   final ConceptHierarchy tree;
   final String languageCode;
@@ -128,6 +137,8 @@ class _ConceptTreeState extends State<ConceptTree> {
     final l10n = context.l10n;
     final scheme = Theme.of(context).colorScheme;
     final multi = widget.onToggle != null;
+    final canSelect = multi && (widget.selectable?.call(n) ?? true);
+    final extra = widget.trailing?.call(n);
     final state = widget.tree.stateOf(n.id, widget.selection);
     final title = n.title(widget.languageCode);
     final concepts = n.isLeaf ? 0 : widget.tree.leavesOf(n.id).length;
@@ -150,10 +161,16 @@ class _ConceptTreeState extends State<ConceptTree> {
         color: isPicked ? scheme.primaryContainer : Colors.transparent,
         borderRadius: BorderRadius.circular(AppSpacing.xs),
         child: InkWell(
+          // Navigation-only rows just open/close; a selectable row's tap
+          // selects (the arrow alone expands, so one tap never does both).
           onTap: !widget.enabled
-              ? null
-              : multi
+              ? (multi && !canSelect && !n.isLeaf && _query.isEmpty
+                    ? toggleOpen
+                    : null)
+              : canSelect
               ? () => widget.onToggle!(n.id)
+              : multi
+              ? (!n.isLeaf && _query.isEmpty ? toggleOpen : null)
               : () => widget.onPick!(n.id),
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 48),
@@ -176,7 +193,7 @@ class _ConceptTreeState extends State<ConceptTree> {
                             onPressed: _query.isEmpty ? toggleOpen : null,
                           ),
                   ),
-                  if (multi)
+                  if (canSelect)
                     Checkbox(
                       key: ValueKey('check_${n.id}'),
                       tristate: true,
@@ -210,6 +227,7 @@ class _ConceptTreeState extends State<ConceptTree> {
                         ),
                       ),
                     ),
+                  ?extra,
                   if (!multi)
                     Padding(
                       padding: const EdgeInsetsDirectional.only(start: 4),

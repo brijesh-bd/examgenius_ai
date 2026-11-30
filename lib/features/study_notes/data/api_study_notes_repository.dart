@@ -133,6 +133,18 @@ class ApiStudyNotesRepository implements StudyNotesRepository {
   );
 
   @override
+  Future<Set<String>> notedNodes(String examId, String subjectId) async {
+    final j = await _api.get(
+      '/notes/progress/${Uri.encodeComponent(examId)}/'
+      '${Uri.encodeComponent(subjectId)}',
+    );
+    return {
+      for (final n in j['nodes'] as List<dynamic>? ?? const [])
+        (n as Map<String, dynamic>)['nodeId'] as String,
+    };
+  }
+
+  @override
   Future<LearningPath> learningPath(String examId, String subjectId) async =>
       LearningPath.fromJson(
         await _api.get(

@@ -1,6 +1,7 @@
 import '../../../core/network/api_client.dart';
 import '../../library/domain/library_models.dart';
 import '../../question_generator/data/mock_syllabus_repository.dart';
+import '../../question_generator/domain/concept_hierarchy.dart';
 import '../../question_generator/domain/question_generator_repository.dart';
 import '../domain/learning_path.dart';
 import '../domain/notes_library.dart';
@@ -26,6 +27,9 @@ class MockStudyNotesRepository implements StudyNotesRepository {
 
   /// Simulates a failed generation (nothing is saved).
   bool fail;
+
+  /// Simulates failed generations for these topic / node ids only.
+  final Set<String> failTopics = {};
 
   final Map<String, StudyNote> _notes = {};
   int _seq = 0;
@@ -92,6 +96,16 @@ class MockStudyNotesRepository implements StudyNotesRepository {
   }
 
   @override
+  Future<Set<String>> notedNodes(String examId, String subjectId) async {
+    await Future<void>.delayed(latency);
+    return {
+      for (final n in _notes.values)
+        if (n.examId == examId && conceptSubjectOf(n.topicId) == subjectId)
+          n.topicId,
+    };
+  }
+
+  @override
   Future<NotesSummary> summary() async {
     await Future<void>.delayed(latency);
     final by = <String, int>{};
@@ -104,7 +118,7 @@ class MockStudyNotesRepository implements StudyNotesRepository {
   @override
   Future<StudyNote> generate(NotesRequest request) async {
     await Future<void>.delayed(latency);
-    if (fail) {
+    if (fail || failTopics.contains(request.topicId)) {
       throw const ApiException(
         'The AI notes were incomplete.',
         statusCode: 502,

@@ -22,6 +22,7 @@ import '../../../question_generator/presentation/widgets/concept_tree.dart';
 import '../../../question_generator/presentation/widgets/practice_setup_widgets.dart';
 import '../../domain/study_note.dart';
 import '../providers/notes_studio_providers.dart';
+import '../widgets/notes_selection_widgets.dart';
 import 'note_view_screen.dart' show NoteSec, NoteSectionCard, noteSections;
 
 /// AI Study Notes on one progressive screen, with the same chip selection as
@@ -278,6 +279,9 @@ class _SubjectTopics extends ConsumerWidget {
       ),
     );
 
+    // Saved-notes progress (informational; never selects anything).
+    final noted =
+        ref.watch(notesProgressProvider(key)).value ?? const <String>{};
     final List<Widget> picker = switch (treeAsync) {
       AsyncData(value: final ConceptHierarchy tree)
           when tree.chapters.isNotEmpty =>
@@ -288,10 +292,33 @@ class _SubjectTopics extends ConsumerWidget {
             key: ValueKey('tree_${examId}_${subject.id}'),
             tree: tree,
             languageCode: s.language,
-            picked: s.targetId,
-            enabled: !s.generating,
-            onPick: c.pick,
+            selection: s.selection,
+            enabled: !s.busy,
+            onToggle: (id) => c.toggleNode(tree, id),
+            // Chapters are navigation only (no checkbox).
+            selectable: (n) => tree.isSelectable(n.id),
+            trailing: (n) => NodeProgressBadge(
+              tree: tree,
+              node: n,
+              covered: tree.coveredBy(noted),
+              batch: s.batch,
+            ),
           ),
+          if (s.selection.isNotEmpty) ...[
+            const SizedBox(height: AppSpacing.md),
+            NotesSelectionCard(
+              tree: tree,
+              selection: s.selection,
+              language: s.language,
+              enabled: !s.busy,
+              onRemove: (id) => c.toggleNode(tree, id),
+              onClear: c.clearSelection,
+            ),
+          ],
+          if (s.batch.isNotEmpty) ...[
+            const SizedBox(height: AppSpacing.md),
+            NotesBatchCard(tree: tree, batch: s.batch, language: s.language),
+          ],
         ],
       AsyncData() => [
         hint(l10n.notesNoTreeHint),
@@ -302,7 +329,7 @@ class _SubjectTopics extends ConsumerWidget {
                 key: ValueKey('topic_${t.id}'),
                 label: Text(t.name),
                 selected: t.id == s.targetId,
-                onSelected: s.generating ? null : (_) => c.pick(t.id),
+                onSelected: s.busy ? null : (_) => c.pick(t.id),
               ),
           ],
         ),
@@ -326,7 +353,7 @@ class _SubjectTopics extends ConsumerWidget {
         const SizedBox(height: AppSpacing.lg),
         SetupLabel(l10n.notesStepTopic),
         ...picker,
-        if (target != null) ...[
+        if (target != null || s.selection.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.lg),
           SetupLabel(l10n.notesLanguageLabel),
           Align(
@@ -337,11 +364,12 @@ class _SubjectTopics extends ConsumerWidget {
                 ButtonSegment(value: 'hi', label: Text(l10n.hindi)),
               ],
               selected: {s.language},
-              onSelectionChanged: s.generating
-                  ? null
-                  : (v) => c.setLanguage(v.first),
+              onSelectionChanged: s.busy ? null : (v) => c.setLanguage(v.first),
             ),
           ),
+        ],
+        // One topic: its overview (the single-topic flow, unchanged).
+        if (target != null) ...[
           const SizedBox(height: AppSpacing.lg),
           _TopicOverview(
             examId: examId,
@@ -548,6 +576,8 @@ class _BottomBar extends ConsumerWidget {
     final l10n = context.l10n;
     final s = ref.watch(notesStudioProvider(args));
     if (s.generating) return _GenerationProgress(state: s);
+    // Two or more topics selected: one note each, one after another.
+    if (s.selection.length > 1) return _batchBar(context, ref, s);
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -577,6 +607,70 @@ class _BottomBar extends ConsumerWidget {
           onPressed: s.canGenerate ? () => _generate(context, ref) : null,
         ),
       ],
+    );
+  }
+
+  Widget _batchBar(BuildContext context, WidgetRef ref, NotesStudio s) {
+    final l10n = context.l10n;
+    final c = ref.read(notesStudioProvider(args).notifier);
+    final ids = s.selection.toList(); // normalised = syllabus order
+    final byId = {for (final b in s.batch) b.id: b};
+    final failed = ids
+        .where((id) => byId[id]?.status == NoteGenStatus.failed)
+        .length;
+    final done = ids
+        .where((id) => byId[id]?.status == NoteGenStatus.generated)
+        .length;
+    if (s.batchRunning) {
+      final scheme = Theme.of(context).colorScheme;
+      final current =
+          s.batch.indexWhere((b) => b.status == NoteGenStatus.generating) + 1;
+      return Material(
+        key: const Key('batchProgress'),
+        elevation: 3,
+        color: scheme.surface,
+        child: SafeArea(
+          top: false,
+          child: ResponsiveCenter(
+            padding: const EdgeInsets.all(AppSpacing.page),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  l10n.notesBatchProgress(
+                    current == 0 ? done : current,
+                    ids.length,
+                  ),
+                  style: AppTextStyles.label,
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                // Real count of saved notes (not an estimate).
+                LinearProgressIndicator(
+                  value: done / ids.length,
+                  minHeight: 4,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+    final allDone = done == ids.length;
+    return GenerateBar(
+      label: failed > 0
+          ? l10n.notesBatchRetry(failed)
+          : l10n.notesGenerateForN(ids.length),
+      hint: ids.length > kMaxNotesBatch
+          ? l10n.notesSelTooMany(kMaxNotesBatch)
+          : allDone
+          ? l10n.notesBatchAllDone
+          : null,
+      busy: false,
+      onPressed: s.canGenerateBatch && !allDone
+          ? () => c.generateBatch(ids)
+          : null,
     );
   }
 }

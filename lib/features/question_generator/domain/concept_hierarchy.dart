@@ -203,8 +203,18 @@ class ConceptHierarchy {
   }
 
   /// Selects or clears [id] (and everything under it).
-  Set<String> toggle(String id, Set<String> selection) {
-    if (!contains(id)) return normalise(selection);
+  ///
+  /// [lockChapters] (AI Study Notes): chapters are navigation only — a
+  /// chapter with children is never selected itself, not even when every
+  /// topic in it is, and toggling it does nothing.
+  Set<String> toggle(
+    String id,
+    Set<String> selection, {
+    bool lockChapters = false,
+  }) {
+    if (!contains(id) || (lockChapters && !isSelectable(id))) {
+      return normalise(selection, lockChapters: lockChapters);
+    }
     final concepts = conceptsOf(selection);
     final mine = leavesOf(id);
     if (stateOf(id, selection) == SelectionState.all) {
@@ -212,19 +222,36 @@ class ConceptHierarchy {
     } else {
       concepts.addAll(mine);
     }
-    return fromConcepts(concepts);
+    return fromConcepts(concepts, lockChapters: lockChapters);
+  }
+
+  /// Under [lockChapters]: topics and deeper are selectable; a chapter only
+  /// when it has nothing below it (otherwise nothing could be selected).
+  bool isSelectable(String id) {
+    final n = _byId[id];
+    return n != null && (n.type != ConceptNodeType.chapter || n.isLeaf);
   }
 
   /// Drops unknown ids and collapses to the normalised form.
-  Set<String> normalise(Set<String> selection) =>
-      fromConcepts(conceptsOf({...selection.where(contains)}));
+  Set<String> normalise(Set<String> selection, {bool lockChapters = false}) =>
+      fromConcepts(
+        conceptsOf({...selection.where(contains)}),
+        lockChapters: lockChapters,
+      );
+
+  /// Leaves covered by notes saved for [noteNodeIds]: a note on a node
+  /// covers every leaf below it.
+  Set<String> coveredBy(Set<String> noteNodeIds) => {
+    for (final id in noteNodeIds.where(contains)) ...leavesOf(id),
+  };
 
   /// Smallest set of nodes that covers exactly [concepts].
-  Set<String> fromConcepts(Set<String> concepts) {
+  Set<String> fromConcepts(Set<String> concepts, {bool lockChapters = false}) {
     final out = <String>{};
     void walk(ConceptNode n) {
       final leaves = leavesOf(n.id);
-      if (leaves.every(concepts.contains)) {
+      final locked = lockChapters && !isSelectable(n.id);
+      if (!locked && leaves.every(concepts.contains)) {
         out.add(n.id);
       } else if (leaves.any(concepts.contains)) {
         for (final c in n.children) {

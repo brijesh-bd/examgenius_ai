@@ -97,7 +97,10 @@ Future<void> _pickPercentage(WidgetTester tester) async {
     _list,
     const Offset(0, -150),
   );
+  // The chapter only opens (navigation); the topic inside is selected.
   await tester.tap(find.text('Percentage'));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Percentage Change'));
   await tester.pumpAndSettle();
 }
 
@@ -174,7 +177,10 @@ void main() {
     expect(find.byKey(const ValueKey('exam_rrb_ntpc')), findsNothing);
     expect(find.text('Subject'), findsNothing, reason: 'no exam chosen yet');
     expect(find.byKey(const Key('topicOverview')), findsNothing);
-    expect(find.text('Select a topic to generate notes'), findsOneWidget);
+    expect(
+      find.text('Select at least one topic to generate notes'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('overview failure never blocks generating the notes', (
