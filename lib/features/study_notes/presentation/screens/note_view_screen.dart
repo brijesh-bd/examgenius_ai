@@ -14,6 +14,7 @@ import '../providers/study_notes_providers.dart';
 import '../widgets/learning_path_widgets.dart';
 import '../widgets/note_blocks.dart';
 import '../widgets/note_labels.dart';
+import '../widgets/note_visuals.dart';
 
 /// Generated / saved notes: header, table of contents, collapsible sections.
 /// [initial] (passed right after generation) avoids a second fetch.
@@ -124,7 +125,8 @@ List<NoteSec> noteSections(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (p.heading.isNotEmpty) NoteSubheading(p.heading),
+            if (p.heading.isNotEmpty)
+              NoteLevelHeading(p.heading, level: p.level),
             NoteText(p.body),
           ],
         ),
@@ -151,6 +153,8 @@ List<NoteSec> noteSections(
     [
       for (final f in c.flowcharts) NoteFlowchartView(f),
       for (final g in c.graphs) NoteGraphView(g),
+      for (final ch in c.charts) NoteChartView(ch),
+      for (final d in c.diagrams) NoteDiagramView(d),
     ],
   );
   add('formulas', l10n.nFormulas, Icons.functions_rounded, AppColors.accent, [

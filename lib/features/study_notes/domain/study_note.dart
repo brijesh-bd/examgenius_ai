@@ -179,9 +179,12 @@ List<String> _strings(Object? v) =>
 String _s(Object? v) => v is String ? v : '';
 
 class NoteParagraph {
-  const NoteParagraph(this.heading, this.body);
+  const NoteParagraph(this.heading, this.body, {this.level = 1});
   final String heading;
   final String body;
+
+  /// 1 = major topic, 2 = subtopic, 3 = smaller concept (older notes: 1).
+  final int level;
 }
 
 class NoteConcept {
@@ -228,6 +231,41 @@ class NoteGraph {
   final String yLabel;
   final List<NotePoint> points;
   final String caption;
+}
+
+enum NoteChartType { bar, pie, line }
+
+/// Numeric chart drawn by the app (bar / pie / line over categories).
+class NoteChart {
+  const NoteChart({
+    required this.type,
+    required this.title,
+    required this.unit,
+    required this.labels,
+    required this.values,
+    required this.caption,
+  });
+  final NoteChartType type;
+  final String title;
+  final String unit;
+  final List<String> labels;
+  final List<double> values;
+  final String caption;
+}
+
+/// A labelled diagram the app cannot draw as a picture: its title, kind,
+/// labelled parts (in reading order) and how to read it.
+class NoteDiagram {
+  const NoteDiagram({
+    required this.title,
+    required this.kind,
+    required this.parts,
+    required this.explanation,
+  });
+  final String title;
+  final String kind;
+  final List<({String label, String description})> parts;
+  final String explanation;
 }
 
 class NoteFormula {
@@ -327,6 +365,8 @@ class NoteContent {
     this.examples = const [],
     this.flowcharts = const [],
     this.graphs = const [],
+    this.charts = const [],
+    this.diagrams = const [],
     this.formulas = const [],
     this.tables = const [],
     this.codeExamples = const [],
@@ -362,6 +402,8 @@ class NoteContent {
   final List<NoteExample> examples;
   final List<NoteFlowchart> flowcharts;
   final List<NoteGraph> graphs;
+  final List<NoteChart> charts;
+  final List<NoteDiagram> diagrams;
   final List<NoteFormula> formulas;
   final List<NoteTable> tables;
   final List<NoteCode> codeExamples;
@@ -376,7 +418,11 @@ class NoteContent {
     overview: _s(j['overview']),
     explanation: _list(
       j['explanation'],
-      (m) => NoteParagraph(_s(m['heading']), _s(m['body'])),
+      (m) => NoteParagraph(
+        _s(m['heading']),
+        _s(m['body']),
+        level: ((m['level'] as num?)?.toInt() ?? 1).clamp(1, 3),
+      ),
     ),
     concepts: _list(
       j['concepts'],
@@ -409,6 +455,38 @@ class NoteContent {
           ),
         ),
         caption: _s(m['caption']),
+      ),
+    ),
+    charts: [
+      for (final m in _list(j['charts'], (m) => m))
+        if ((m['labels'] as List<dynamic>? ?? const []).length ==
+                (m['values'] as List<dynamic>? ?? const []).length &&
+            (m['labels'] as List<dynamic>? ?? const []).length >= 2)
+          NoteChart(
+            type: NoteChartType.values.firstWhere(
+              (t) => t.name == m['type'],
+              orElse: () => NoteChartType.bar,
+            ),
+            title: _s(m['title']),
+            unit: _s(m['unit']),
+            labels: _strings(m['labels']),
+            values: [
+              for (final v in m['values'] as List<dynamic>)
+                (v as num? ?? 0).toDouble(),
+            ],
+            caption: _s(m['caption']),
+          ),
+    ],
+    diagrams: _list(
+      j['diagrams'],
+      (m) => NoteDiagram(
+        title: _s(m['title']),
+        kind: _s(m['kind']),
+        parts: _list(
+          m['parts'],
+          (p) => (label: _s(p['label']), description: _s(p['description'])),
+        ),
+        explanation: _s(m['explanation']),
       ),
     ),
     formulas: _list(
