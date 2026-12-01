@@ -6,6 +6,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../domain/study_note.dart';
 import 'note_blocks.dart';
+import 'note_markdown.dart';
 
 /// Visual blocks of notes prompt v3: levelled headings, numeric charts
 /// (bar / pie / category line) and labelled diagram specifications.
@@ -23,15 +24,8 @@ class NoteLevelHeading extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final style = switch (level) {
-      1 => theme.textTheme.titleMedium?.copyWith(
-        color: theme.colorScheme.primary,
-      ),
-      2 => theme.textTheme.titleSmall,
-      _ => theme.textTheme.labelLarge?.copyWith(
-        color: theme.colorScheme.onSurfaceVariant,
-      ),
-    };
+    // Section level 1-4 sits one step below the note title (level 1).
+    final style = noteHeadingStyle(theme, level.clamp(1, 4) + 1);
     return Semantics(
       header: true,
       child: Padding(

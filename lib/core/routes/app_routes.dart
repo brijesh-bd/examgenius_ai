@@ -10,6 +10,7 @@ abstract final class AppRoutes {
 
   static const home = '/home';
   static const practice = '/practice';
+
   /// Old Analytics tab path: redirects to Quick Revision (analytics data is kept on the server).
   static const analytics = '/analytics';
 
@@ -59,7 +60,8 @@ abstract final class AppRoutes {
 
   /// My Library → Quick Revision of one category, e.g. `/saved/revision/ssc`.
   static const libraryRevision = 'revision/:category';
-  static String libraryRevisionFor(String category) => '/saved/revision/$category';
+  static String libraryRevisionFor(String category) =>
+      '/saved/revision/$category';
 
   /// Practice Again on a Library set; a LibrarySetSource is passed as `extra`.
   static const libraryPractice = '/practice/set';
@@ -69,6 +71,11 @@ abstract final class AppRoutes {
   static const mockTests = '/mock';
   static const mockSetup = '/mock/setup';
   static const mockTest = '/mock/test';
+
+  /// Learning practice session (Practice tab).
+  static const learnSession = '/learn/:sessionId';
+  static String learnSessionPath(String id) =>
+      '/learn/${Uri.encodeComponent(id)}';
 
   // ── AI Study Notes ──
   /// Category picker (Home → AI Study Notes).

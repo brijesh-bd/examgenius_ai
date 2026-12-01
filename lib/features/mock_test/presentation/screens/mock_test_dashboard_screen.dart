@@ -185,16 +185,45 @@ class _DashboardBody extends ConsumerWidget {
           Card(
             margin: EdgeInsets.zero,
             color: AppColors.accent.withValues(alpha: 0.08),
-            child: ListTile(
-              leading: const Icon(
-                Icons.play_circle_outline_rounded,
-                color: AppColors.accent,
-              ),
-              title: Text(l10n.mockResumeTitle, style: AppTextStyles.labelBold),
-              subtitle: Text(l10n.mockResumeBody),
-              trailing: FilledButton(
-                onPressed: () => _resume(context, ref),
-                child: Text(l10n.mockResume),
+            // Not a ListTile: the theme's full-width buttons can't be a
+            // ListTile trailing (layout assertion → blank, frozen page).
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Icon(
+                        Icons.play_circle_outline_rounded,
+                        color: AppColors.accent,
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              l10n.mockResumeTitle,
+                              style: AppTextStyles.labelBold,
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              l10n.mockResumeBody,
+                              style: AppTextStyles.bodySmall,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  FilledButton(
+                    onPressed: () => _resume(context, ref),
+                    child: Text(l10n.mockResume),
+                  ),
+                ],
               ),
             ),
           ),

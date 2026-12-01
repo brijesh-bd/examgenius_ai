@@ -4,6 +4,10 @@ import 'package:examgenius_ai/app.dart';
 import 'package:examgenius_ai/core/network/api_client.dart';
 import 'package:examgenius_ai/core/routes/app_routes.dart';
 import 'package:examgenius_ai/core/services/preferences_service.dart';
+import 'package:examgenius_ai/l10n/app_localizations.dart';
+import 'package:examgenius_ai/features/mock_test/presentation/screens/mock_test_dashboard_screen.dart';
+import 'package:examgenius_ai/features/dashboard/presentation/providers/dashboard_providers.dart';
+import 'package:examgenius_ai/core/theme/app_theme.dart';
 import 'package:examgenius_ai/features/library/domain/library_models.dart';
 import 'package:examgenius_ai/features/mock_test/data/mock_mock_test_repository.dart';
 import 'package:examgenius_ai/features/mock_test/domain/mock_test_models.dart';
@@ -525,4 +529,44 @@ void main() {
       },
     );
   });
+
+  // Regression: with an unfinished test, the Resume card used a ListTile
+  // whose trailing full-width (theme) button broke layout → blank, frozen
+  // page on device. Rendered with the REAL app theme at phone size.
+  testWidgets('dashboard with an unfinished test renders under the app theme', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1080, 2344);
+    tester.view.devicePixelRatio = 2.625;
+    addTearDown(tester.view.reset);
+    final json = {..._dashJson, 'activeSessionId': 'active-1'};
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          mockScopeProvider.overrideWith(_FixedScope.new),
+          examCatalogProvider.overrideWith((ref) async => const []),
+          mockDashboardProvider.overrideWith(
+            (ref, s) async => MockDashboard.fromJson(json),
+          ),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.light,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const MockTestDashboardScreen(),
+        ),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(tester.takeException(), isNull);
+    expect(find.text('Unfinished mock test'), findsOneWidget);
+    expect(find.text('Resume'), findsOneWidget);
+    expect(find.text('Full-Length Mock Test'), findsWidgets);
+  });
+}
+
+class _FixedScope extends MockScopeNotifier {
+  @override
+  MockScope build() => const MockScope(examId: 'ssc_cgl', language: 'en');
 }

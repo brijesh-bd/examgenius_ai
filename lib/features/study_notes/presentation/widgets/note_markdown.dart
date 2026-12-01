@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/app_typography.dart';
+
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 
 /// Structured study-notes text: the small Markdown subset the notes prompt
 /// allows inside text fields, parsed into blocks and drawn natively.
 ///
-///   # / ## / ### / ####   headings          **bold**  *italic*  `code`
+///   # / ## / ### / #### / #####   headings (a bold-only line → ####)          **bold**  *italic*  `code`
 ///   - item  (nested by 2 spaces)  bullets   1. item   numbered steps
 ///   > note                 important note   | a | b |  table
 ///   ``` … ```              code block       blank line = new paragraph
@@ -64,13 +66,43 @@ class MdTable extends MdBlock {
 
 // ── Parsing ─────────────────────────────────────────────────────────────────
 
+/// A line that is only bold text ("**दीर्घ स्वर संधि**": short, not a
+/// "**Label:**"), followed by more text, is a sub-heading written as bold:
+/// returns "#### …" (same rule as the server's tidyText), else null.
+String? boldHeadingLine(String line, String? next) {
+  final m = RegExp(r'^\s*\*\*([^*]{2,80})\*\*\s*$').firstMatch(line);
+  if (m == null || RegExp(r'[:：]\s*$').hasMatch(m.group(1)!)) return null;
+  if (next == null || next.trim().isEmpty) return null;
+  return '#### ${m.group(1)!.trim()}';
+}
+
+/// Heading hierarchy for notes: always dark (onSurface) and bold, getting
+/// smaller with depth (1 = largest … 5 = smallest, still bold).
+TextStyle? noteHeadingStyle(ThemeData theme, int level) {
+  final t = theme.textTheme;
+  final base = switch (level) {
+    1 => t.headlineSmall,
+    2 => t.titleLarge,
+    3 || 4 => t.titleMedium,
+    _ => t.titleSmall,
+  };
+  return base?.copyWith(
+    color: theme.colorScheme.onSurface,
+    // 3 and 4 share a size; 4 is a step lighter (still bold).
+    fontWeight: level <= 3 ? AppFontWeights.extraBold : AppFontWeights.bold,
+    height: 1.35,
+  );
+}
+
 final _inlineNumber = RegExp(r'(?:^|(?<=[\s.:;]))(\d{1,2})[.)]\s+(?=\S)');
 
 /// Splits run-together points onto their own lines (pure; no other change).
 String tidyNoteText(String raw) {
   final lines = <String>[];
-  for (final line in raw.replaceAll('\r\n', '\n').split('\n')) {
-    var l = line;
+  final src = raw.replaceAll('\r\n', '\n').split('\n');
+  for (final (i, line) in src.indexed) {
+    var l =
+        boldHeadingLine(line, i + 1 < src.length ? src[i + 1] : null) ?? line;
     // " • a • b" → bullets.
     if (RegExp(r'\s•\s').allMatches(l).length >= 2 ||
         l.trimLeft().startsWith('• ')) {
@@ -183,7 +215,7 @@ List<MdBlock> parseNoteMarkdown(String source) {
       out.add(MdTable(headers, rows));
       continue;
     }
-    final h = RegExp(r'^(#{1,4})\s+(.+)$').firstMatch(t);
+    final h = RegExp(r'^(#{1,5})\s+(.+)$').firstMatch(t);
     if (h != null) {
       flush();
       out.add(MdHeading(h.group(1)!.length, h.group(2)!.trim()));
@@ -312,14 +344,7 @@ class NoteMarkdown extends StatelessWidget {
                 padding: EdgeInsets.only(top: level <= 2 ? AppSpacing.xs : 0),
                 child: NoteInlineText(
                   text,
-                  style: switch (level) {
-                    1 => theme.textTheme.titleLarge,
-                    2 => theme.textTheme.titleMedium?.copyWith(
-                      color: theme.colorScheme.primary,
-                    ),
-                    3 => theme.textTheme.titleSmall,
-                    _ => theme.textTheme.labelLarge,
-                  },
+                  style: noteHeadingStyle(theme, level),
                 ),
               ),
             ),

@@ -86,6 +86,20 @@ abstract final class AppColors {
     colors: [primaryDark, primary],
   );
 
+  // Home header / selected nav tab: deep navy into brand blue.
+  static const Color homeNavy = Color(0xFF0B2B6B);
+  static const Color navyDeep = Color(0xFF071D4D);
+  static const LinearGradient homeHeaderGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [navyDeep, homeNavy, primaryDark],
+  );
+  static const LinearGradient navPillGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [primaryDark, homeNavy],
+  );
+
   static const LinearGradient aiGradient = LinearGradient(
     begin: Alignment.centerLeft,
     end: Alignment.centerRight,

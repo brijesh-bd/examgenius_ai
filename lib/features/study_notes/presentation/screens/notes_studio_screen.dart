@@ -368,6 +368,31 @@ class _SubjectTopics extends ConsumerWidget {
             ),
           ),
         ],
+        // Single topic: shared Standard Notes or a personalised style.
+        if (target != null) ...[
+          const SizedBox(height: AppSpacing.lg),
+          SetupLabel(l10n.notesStyleLabel),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final v in kNoteVariants)
+                ChoiceChip(
+                  label: Text(noteVariantText(l10n, v)),
+                  selected: s.variant == v,
+                  onSelected: s.busy ? null : (_) => c.setVariant(v),
+                ),
+            ],
+          ),
+          if (s.variant != 'standard')
+            Padding(
+              padding: const EdgeInsets.only(top: AppSpacing.xs),
+              child: Text(
+                l10n.notesStylePersonalHint,
+                style: AppTextStyles.bodySmall,
+              ),
+            ),
+        ],
         // One topic: its overview (the single-topic flow, unchanged).
         if (target != null) ...[
           const SizedBox(height: AppSpacing.lg),
@@ -898,3 +923,12 @@ class _Skeletons extends StatelessWidget {
     ),
   );
 }
+
+String noteVariantText(AppLocalizations l10n, String v) => switch (v) {
+  'short' => l10n.notesStyleShort,
+  'detailed' => l10n.notesStyleDetailed,
+  'exam_focused' => l10n.notesStyleExamFocused,
+  'important_questions' => l10n.notesStyleImportantQuestions,
+  'quick_revision' => l10n.notesStyleQuickRevision,
+  _ => l10n.notesStyleStandard,
+};

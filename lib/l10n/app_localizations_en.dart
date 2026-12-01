@@ -728,17 +728,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String greetingMorning(String name) {
-    return 'Good morning, $name';
+    return 'Good Morning, $name!';
   }
 
   @override
   String greetingAfternoon(String name) {
-    return 'Good afternoon, $name';
+    return 'Good Afternoon, $name!';
   }
 
   @override
   String greetingEvening(String name) {
-    return 'Good evening, $name';
+    return 'Good Evening, $name!';
   }
 
   @override
@@ -748,7 +748,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get keepLearning => 'Keep learning, keep improving!';
 
   @override
-  String get homeChooseExam => 'Choose your exam';
+  String get homeChooseExam => 'Choose Your Exam';
 
   @override
   String get railway => 'Railway';
@@ -760,7 +760,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get banking => 'Banking';
 
   @override
-  String get mockTestsSub => 'Full-length & topic tests';
+  String get mockTestsSub => 'Full-length & Topic-wise';
 
   @override
   String get dailyPracticeSub => 'Small sets, big progress';
@@ -769,7 +769,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get previousYearPapers => 'Previous Year Papers';
 
   @override
-  String get previousYearSub => 'Real exam questions';
+  String get previousYearSub => 'Real Exam Questions (PYQs)';
 
   @override
   String get more => 'More';
@@ -1366,7 +1366,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aiStudyNotes => 'AI Study Notes';
 
   @override
-  String get aiStudyNotesSub => 'Understand every topic with AI-powered notes.';
+  String get aiStudyNotesSub => 'Detailed Notes with Examples';
 
   @override
   String get notesChooseCategory => 'Choose a category';
@@ -2780,4 +2780,243 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get revShortcut => 'Shortcut';
+
+  @override
+  String get learnSubtitle =>
+      'Learn with instant feedback. Questions you have not seen come first.';
+
+  @override
+  String get learnStage => 'Exam stage';
+
+  @override
+  String get learnAllStages => 'All levels';
+
+  @override
+  String get learnMode => 'Practice mode';
+
+  @override
+  String get learnModeChapter => 'Chapter-wise';
+
+  @override
+  String get learnModeSubject => 'Subject-wise';
+
+  @override
+  String get learnModeMixed => 'Mixed';
+
+  @override
+  String get learnModeWeak => 'Weak topics';
+
+  @override
+  String get learnModeWrong => 'Wrong questions';
+
+  @override
+  String get learnModeBookmarked => 'Bookmarked';
+
+  @override
+  String get learnSubject => 'Subject';
+
+  @override
+  String get learnChapter => 'Chapter';
+
+  @override
+  String get learnAllSubjects => 'All subjects';
+
+  @override
+  String get learnDifficulty => 'Difficulty';
+
+  @override
+  String get learnEasy => 'Easy';
+
+  @override
+  String get learnIntermediate => 'Intermediate';
+
+  @override
+  String get learnAdvanced => 'Advanced';
+
+  @override
+  String get learnMixed => 'Mixed';
+
+  @override
+  String get learnCount => 'Number of questions';
+
+  @override
+  String learnAvailable(int count) {
+    return '$count approved questions';
+  }
+
+  @override
+  String get learnStart => 'Start practice';
+
+  @override
+  String get learnExhaustedTitle => 'No new questions left';
+
+  @override
+  String get learnExhaustedBody =>
+      'You have attempted every stored question for this selection. You can revise questions you attempted before, or choose another topic.';
+
+  @override
+  String get learnRevise => 'Revise earlier questions';
+
+  @override
+  String get learnOtherTopic => 'Choose another topic';
+
+  @override
+  String learnNoWeak(int count) {
+    return 'No weak topics yet. A topic counts as weak only after at least $count attempts with low accuracy.';
+  }
+
+  @override
+  String get learnEmptyWrong => 'No wrong answers to revise yet.';
+
+  @override
+  String get learnEmptyBookmarked => 'No bookmarked questions yet.';
+
+  @override
+  String get learnBankEmpty =>
+      'No approved questions for this selection yet. Try another chapter, level or language.';
+
+  @override
+  String learnShortBy(int count) {
+    return 'Only $count new questions were available, so this set is shorter.';
+  }
+
+  @override
+  String learnQuestionOf(int current, int total) {
+    return 'Question $current of $total';
+  }
+
+  @override
+  String get learnCheck => 'Check answer';
+
+  @override
+  String get learnCorrect => 'Correct!';
+
+  @override
+  String get learnIncorrect => 'Incorrect';
+
+  @override
+  String learnCorrectAnswer(String option) {
+    return 'Correct answer: $option';
+  }
+
+  @override
+  String get learnExplanation => 'Explanation';
+
+  @override
+  String get learnSteps => 'Steps';
+
+  @override
+  String get learnFormula => 'Formula';
+
+  @override
+  String get learnConcept => 'Concept';
+
+  @override
+  String get learnTip => 'Tip';
+
+  @override
+  String get learnWhyWrong => 'Why the other options are wrong';
+
+  @override
+  String get learnNext => 'Next question';
+
+  @override
+  String get learnPrevious => 'Previous';
+
+  @override
+  String get learnFinish => 'Finish';
+
+  @override
+  String get learnBookmark => 'Bookmark';
+
+  @override
+  String get learnRemoveBookmark => 'Remove bookmark';
+
+  @override
+  String get learnExitTitle => 'Leave practice?';
+
+  @override
+  String get learnExitBody =>
+      'Your answers so far are saved in your practice history.';
+
+  @override
+  String get learnLeave => 'Leave';
+
+  @override
+  String get learnStay => 'Stay';
+
+  @override
+  String get learnSummaryTitle => 'Practice summary';
+
+  @override
+  String get learnAttempted => 'Attempted';
+
+  @override
+  String get learnCorrectLabel => 'Correct';
+
+  @override
+  String get learnIncorrectLabel => 'Incorrect';
+
+  @override
+  String get learnAccuracy => 'Accuracy';
+
+  @override
+  String get learnDone => 'Done';
+
+  @override
+  String get learnPerformance => 'Your practice performance';
+
+  @override
+  String get learnNoAttempts =>
+      'Answer a few questions to see your accuracy here.';
+
+  @override
+  String get learnWeakTopics => 'Weak topics';
+
+  @override
+  String learnBookmarkedCount(int count) {
+    return '$count bookmarked';
+  }
+
+  @override
+  String learnFrequentlyWrong(int count) {
+    return '$count answered wrong more than once';
+  }
+
+  @override
+  String get learnSelectChapter => 'Select a chapter';
+
+  @override
+  String get learnSelectSubject => 'Select a subject';
+
+  @override
+  String get notesStyleLabel => 'Notes style';
+
+  @override
+  String get notesStyleStandard => 'Standard (shared)';
+
+  @override
+  String get notesStyleShort => 'Short notes';
+
+  @override
+  String get notesStyleDetailed => 'Detailed notes';
+
+  @override
+  String get notesStyleExamFocused => 'Exam-focused';
+
+  @override
+  String get notesStyleImportantQuestions => 'Important questions';
+
+  @override
+  String get notesStyleQuickRevision => 'Quick revision';
+
+  @override
+  String get notesStylePersonalHint =>
+      'A personalised style makes your own copy and uses your notes quota. Standard notes are shared, so they are free when they already exist.';
+
+  @override
+  String get noInternet => 'No internet connection';
+
+  @override
+  String get backOnline => 'Back online';
 }

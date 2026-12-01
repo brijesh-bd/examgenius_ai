@@ -1349,19 +1349,19 @@ abstract class AppLocalizations {
   /// No description provided for @greetingMorning.
   ///
   /// In en, this message translates to:
-  /// **'Good morning, {name}'**
+  /// **'Good Morning, {name}!'**
   String greetingMorning(String name);
 
   /// No description provided for @greetingAfternoon.
   ///
   /// In en, this message translates to:
-  /// **'Good afternoon, {name}'**
+  /// **'Good Afternoon, {name}!'**
   String greetingAfternoon(String name);
 
   /// No description provided for @greetingEvening.
   ///
   /// In en, this message translates to:
-  /// **'Good evening, {name}'**
+  /// **'Good Evening, {name}!'**
   String greetingEvening(String name);
 
   /// No description provided for @defaultStudentName.
@@ -1379,7 +1379,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeChooseExam.
   ///
   /// In en, this message translates to:
-  /// **'Choose your exam'**
+  /// **'Choose Your Exam'**
   String get homeChooseExam;
 
   /// No description provided for @railway.
@@ -1403,7 +1403,7 @@ abstract class AppLocalizations {
   /// No description provided for @mockTestsSub.
   ///
   /// In en, this message translates to:
-  /// **'Full-length & topic tests'**
+  /// **'Full-length & Topic-wise'**
   String get mockTestsSub;
 
   /// No description provided for @dailyPracticeSub.
@@ -1421,7 +1421,7 @@ abstract class AppLocalizations {
   /// No description provided for @previousYearSub.
   ///
   /// In en, this message translates to:
-  /// **'Real exam questions'**
+  /// **'Real Exam Questions (PYQs)'**
   String get previousYearSub;
 
   /// No description provided for @more.
@@ -2465,7 +2465,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiStudyNotesSub.
   ///
   /// In en, this message translates to:
-  /// **'Understand every topic with AI-powered notes.'**
+  /// **'Detailed Notes with Examples'**
   String get aiStudyNotesSub;
 
   /// No description provided for @notesChooseCategory.
@@ -4879,6 +4879,444 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Shortcut'**
   String get revShortcut;
+
+  /// No description provided for @learnSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn with instant feedback. Questions you have not seen come first.'**
+  String get learnSubtitle;
+
+  /// No description provided for @learnStage.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam stage'**
+  String get learnStage;
+
+  /// No description provided for @learnAllStages.
+  ///
+  /// In en, this message translates to:
+  /// **'All levels'**
+  String get learnAllStages;
+
+  /// No description provided for @learnMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice mode'**
+  String get learnMode;
+
+  /// No description provided for @learnModeChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter-wise'**
+  String get learnModeChapter;
+
+  /// No description provided for @learnModeSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject-wise'**
+  String get learnModeSubject;
+
+  /// No description provided for @learnModeMixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Mixed'**
+  String get learnModeMixed;
+
+  /// No description provided for @learnModeWeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Weak topics'**
+  String get learnModeWeak;
+
+  /// No description provided for @learnModeWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong questions'**
+  String get learnModeWrong;
+
+  /// No description provided for @learnModeBookmarked.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmarked'**
+  String get learnModeBookmarked;
+
+  /// No description provided for @learnSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject'**
+  String get learnSubject;
+
+  /// No description provided for @learnChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter'**
+  String get learnChapter;
+
+  /// No description provided for @learnAllSubjects.
+  ///
+  /// In en, this message translates to:
+  /// **'All subjects'**
+  String get learnAllSubjects;
+
+  /// No description provided for @learnDifficulty.
+  ///
+  /// In en, this message translates to:
+  /// **'Difficulty'**
+  String get learnDifficulty;
+
+  /// No description provided for @learnEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy'**
+  String get learnEasy;
+
+  /// No description provided for @learnIntermediate.
+  ///
+  /// In en, this message translates to:
+  /// **'Intermediate'**
+  String get learnIntermediate;
+
+  /// No description provided for @learnAdvanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced'**
+  String get learnAdvanced;
+
+  /// No description provided for @learnMixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Mixed'**
+  String get learnMixed;
+
+  /// No description provided for @learnCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of questions'**
+  String get learnCount;
+
+  /// No description provided for @learnAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} approved questions'**
+  String learnAvailable(int count);
+
+  /// No description provided for @learnStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start practice'**
+  String get learnStart;
+
+  /// No description provided for @learnExhaustedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No new questions left'**
+  String get learnExhaustedTitle;
+
+  /// No description provided for @learnExhaustedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You have attempted every stored question for this selection. You can revise questions you attempted before, or choose another topic.'**
+  String get learnExhaustedBody;
+
+  /// No description provided for @learnRevise.
+  ///
+  /// In en, this message translates to:
+  /// **'Revise earlier questions'**
+  String get learnRevise;
+
+  /// No description provided for @learnOtherTopic.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another topic'**
+  String get learnOtherTopic;
+
+  /// No description provided for @learnNoWeak.
+  ///
+  /// In en, this message translates to:
+  /// **'No weak topics yet. A topic counts as weak only after at least {count} attempts with low accuracy.'**
+  String learnNoWeak(int count);
+
+  /// No description provided for @learnEmptyWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'No wrong answers to revise yet.'**
+  String get learnEmptyWrong;
+
+  /// No description provided for @learnEmptyBookmarked.
+  ///
+  /// In en, this message translates to:
+  /// **'No bookmarked questions yet.'**
+  String get learnEmptyBookmarked;
+
+  /// No description provided for @learnBankEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No approved questions for this selection yet. Try another chapter, level or language.'**
+  String get learnBankEmpty;
+
+  /// No description provided for @learnShortBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {count} new questions were available, so this set is shorter.'**
+  String learnShortBy(int count);
+
+  /// No description provided for @learnQuestionOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {current} of {total}'**
+  String learnQuestionOf(int current, int total);
+
+  /// No description provided for @learnCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check answer'**
+  String get learnCheck;
+
+  /// No description provided for @learnCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct!'**
+  String get learnCorrect;
+
+  /// No description provided for @learnIncorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect'**
+  String get learnIncorrect;
+
+  /// No description provided for @learnCorrectAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct answer: {option}'**
+  String learnCorrectAnswer(String option);
+
+  /// No description provided for @learnExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Explanation'**
+  String get learnExplanation;
+
+  /// No description provided for @learnSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps'**
+  String get learnSteps;
+
+  /// No description provided for @learnFormula.
+  ///
+  /// In en, this message translates to:
+  /// **'Formula'**
+  String get learnFormula;
+
+  /// No description provided for @learnConcept.
+  ///
+  /// In en, this message translates to:
+  /// **'Concept'**
+  String get learnConcept;
+
+  /// No description provided for @learnTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip'**
+  String get learnTip;
+
+  /// No description provided for @learnWhyWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Why the other options are wrong'**
+  String get learnWhyWrong;
+
+  /// No description provided for @learnNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next question'**
+  String get learnNext;
+
+  /// No description provided for @learnPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get learnPrevious;
+
+  /// No description provided for @learnFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get learnFinish;
+
+  /// No description provided for @learnBookmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmark'**
+  String get learnBookmark;
+
+  /// No description provided for @learnRemoveBookmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove bookmark'**
+  String get learnRemoveBookmark;
+
+  /// No description provided for @learnExitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave practice?'**
+  String get learnExitTitle;
+
+  /// No description provided for @learnExitBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers so far are saved in your practice history.'**
+  String get learnExitBody;
+
+  /// No description provided for @learnLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get learnLeave;
+
+  /// No description provided for @learnStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay'**
+  String get learnStay;
+
+  /// No description provided for @learnSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice summary'**
+  String get learnSummaryTitle;
+
+  /// No description provided for @learnAttempted.
+  ///
+  /// In en, this message translates to:
+  /// **'Attempted'**
+  String get learnAttempted;
+
+  /// No description provided for @learnCorrectLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct'**
+  String get learnCorrectLabel;
+
+  /// No description provided for @learnIncorrectLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect'**
+  String get learnIncorrectLabel;
+
+  /// No description provided for @learnAccuracy.
+  ///
+  /// In en, this message translates to:
+  /// **'Accuracy'**
+  String get learnAccuracy;
+
+  /// No description provided for @learnDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get learnDone;
+
+  /// No description provided for @learnPerformance.
+  ///
+  /// In en, this message translates to:
+  /// **'Your practice performance'**
+  String get learnPerformance;
+
+  /// No description provided for @learnNoAttempts.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer a few questions to see your accuracy here.'**
+  String get learnNoAttempts;
+
+  /// No description provided for @learnWeakTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'Weak topics'**
+  String get learnWeakTopics;
+
+  /// No description provided for @learnBookmarkedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} bookmarked'**
+  String learnBookmarkedCount(int count);
+
+  /// No description provided for @learnFrequentlyWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} answered wrong more than once'**
+  String learnFrequentlyWrong(int count);
+
+  /// No description provided for @learnSelectChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a chapter'**
+  String get learnSelectChapter;
+
+  /// No description provided for @learnSelectSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a subject'**
+  String get learnSelectSubject;
+
+  /// No description provided for @notesStyleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes style'**
+  String get notesStyleLabel;
+
+  /// No description provided for @notesStyleStandard.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard (shared)'**
+  String get notesStyleStandard;
+
+  /// No description provided for @notesStyleShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Short notes'**
+  String get notesStyleShort;
+
+  /// No description provided for @notesStyleDetailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Detailed notes'**
+  String get notesStyleDetailed;
+
+  /// No description provided for @notesStyleExamFocused.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam-focused'**
+  String get notesStyleExamFocused;
+
+  /// No description provided for @notesStyleImportantQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Important questions'**
+  String get notesStyleImportantQuestions;
+
+  /// No description provided for @notesStyleQuickRevision.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick revision'**
+  String get notesStyleQuickRevision;
+
+  /// No description provided for @notesStylePersonalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A personalised style makes your own copy and uses your notes quota. Standard notes are shared, so they are free when they already exist.'**
+  String get notesStylePersonalHint;
+
+  /// No description provided for @noInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection'**
+  String get noInternet;
+
+  /// No description provided for @backOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Back online'**
+  String get backOnline;
 }
 
 class _AppLocalizationsDelegate

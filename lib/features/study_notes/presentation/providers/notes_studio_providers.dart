@@ -46,6 +46,7 @@ class NotesStudio {
     this.subjectId,
     this.targetId,
     required this.language,
+    this.variant = 'standard',
     this.generating = false,
     this.startedAt,
     this.error,
@@ -66,6 +67,9 @@ class NotesStudio {
   /// Selected topic: node id (tree subjects) or topic id (flat subjects).
   final String? targetId;
   final String language;
+
+  /// Notes style for a single topic ('standard' = shared Standard Notes).
+  final String variant;
 
   final bool generating;
 
@@ -112,6 +116,7 @@ class NotesStudio {
     String? Function()? subjectId,
     String? Function()? targetId,
     String? language,
+    String? variant,
     bool? generating,
     DateTime? Function()? startedAt,
     Object? Function()? error,
@@ -129,6 +134,7 @@ class NotesStudio {
     subjectId: subjectId == null ? this.subjectId : subjectId(),
     targetId: targetId == null ? this.targetId : targetId(),
     language: language ?? this.language,
+    variant: variant ?? this.variant,
     generating: generating ?? this.generating,
     startedAt: startedAt == null ? this.startedAt : startedAt(),
     error: error == null ? this.error : error(),
@@ -243,6 +249,11 @@ class NotesStudioController extends Notifier<NotesStudio> {
   void clearSelection() =>
       _set(state.copyWith(selection: const {}, targetId: () => null));
 
+  void setVariant(String v) {
+    if (v == state.variant || !kNoteVariants.contains(v)) return;
+    _set(state.copyWith(variant: v));
+  }
+
   void setLanguage(String code) {
     if (code == state.language) return;
     _set(state.copyWith(language: code));
@@ -256,6 +267,7 @@ class NotesStudioController extends Notifier<NotesStudio> {
       examId: state.examId!,
       topicId: state.targetId!,
       language: state.language,
+      variant: state.variant,
     );
     state = state.copyWith(
       generating: true,

@@ -42,6 +42,16 @@ enum NoteSection {
       values.where((s) => s.onByDefault).toSet();
 }
 
+/// Notes styles: shared Standard Notes, or a personalised copy.
+const kNoteVariants = [
+  'standard',
+  'short',
+  'detailed',
+  'exam_focused',
+  'important_questions',
+  'quick_revision',
+];
+
 /// What the student asked for on the Create Notes screen.
 class NotesRequest {
   const NotesRequest({
@@ -51,6 +61,7 @@ class NotesRequest {
     required this.level,
     required this.sections,
     this.complete = false,
+    this.variant = 'standard',
   });
 
   /// Complete topic coverage (redesigned AI Study Notes): no difficulty or
@@ -59,6 +70,7 @@ class NotesRequest {
     required this.examId,
     required this.topicId,
     required this.language,
+    this.variant = 'standard',
   }) : level = NoteLevel.examStandard,
        sections = const {},
        complete = true;
@@ -70,7 +82,12 @@ class NotesRequest {
   final Set<NoteSection> sections;
   final bool complete;
 
+  /// 'standard' = shared Standard Notes; otherwise the student's own
+  /// personalised copy ([kNoteVariants]); never overwrites the shared notes.
+  final String variant;
+
   Map<String, dynamic> toJson() => {
+    if (variant != 'standard') 'variant': variant,
     'examId': examId,
     // Hierarchical-syllabus nodes (any subject) go by their exact node id.
     if (isConceptNode(topicId)) 'nodeId': topicId else 'topicId': topicId,

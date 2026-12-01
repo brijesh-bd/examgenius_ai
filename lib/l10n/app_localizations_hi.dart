@@ -755,7 +755,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get banking => 'बैंकिंग';
 
   @override
-  String get mockTestsSub => 'फुल-लेंथ और टॉपिक टेस्ट';
+  String get mockTestsSub => 'फुल-लेंथ और टॉपिक-वाइज़';
 
   @override
   String get dailyPracticeSub => 'छोटे सेट, बड़ी प्रगति';
@@ -764,7 +764,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get previousYearPapers => 'पिछले वर्ष के पेपर';
 
   @override
-  String get previousYearSub => 'असली परीक्षा प्रश्न';
+  String get previousYearSub => 'असली परीक्षा प्रश्न (PYQs)';
 
   @override
   String get more => 'और';
@@ -1365,7 +1365,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get aiStudyNotes => 'AI स्टडी नोट्स';
 
   @override
-  String get aiStudyNotesSub => 'AI नोट्स से हर टॉपिक को समझें।';
+  String get aiStudyNotesSub => 'उदाहरण सहित विस्तृत नोट्स';
 
   @override
   String get notesChooseCategory => 'श्रेणी चुनें';
@@ -2773,4 +2773,243 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get revShortcut => 'शॉर्टकट';
+
+  @override
+  String get learnSubtitle =>
+      'तुरंत फ़ीडबैक के साथ सीखें। जो प्रश्न आपने नहीं देखे, वे पहले आते हैं।';
+
+  @override
+  String get learnStage => 'परीक्षा चरण';
+
+  @override
+  String get learnAllStages => 'सभी स्तर';
+
+  @override
+  String get learnMode => 'अभ्यास मोड';
+
+  @override
+  String get learnModeChapter => 'अध्याय-वार';
+
+  @override
+  String get learnModeSubject => 'विषय-वार';
+
+  @override
+  String get learnModeMixed => 'मिश्रित';
+
+  @override
+  String get learnModeWeak => 'कमज़ोर टॉपिक';
+
+  @override
+  String get learnModeWrong => 'गलत प्रश्न';
+
+  @override
+  String get learnModeBookmarked => 'बुकमार्क किए गए';
+
+  @override
+  String get learnSubject => 'विषय';
+
+  @override
+  String get learnChapter => 'अध्याय';
+
+  @override
+  String get learnAllSubjects => 'सभी विषय';
+
+  @override
+  String get learnDifficulty => 'कठिनाई';
+
+  @override
+  String get learnEasy => 'आसान';
+
+  @override
+  String get learnIntermediate => 'मध्यम';
+
+  @override
+  String get learnAdvanced => 'उन्नत';
+
+  @override
+  String get learnMixed => 'मिश्रित';
+
+  @override
+  String get learnCount => 'प्रश्नों की संख्या';
+
+  @override
+  String learnAvailable(int count) {
+    return '$count स्वीकृत प्रश्न';
+  }
+
+  @override
+  String get learnStart => 'अभ्यास शुरू करें';
+
+  @override
+  String get learnExhaustedTitle => 'कोई नया प्रश्न नहीं बचा';
+
+  @override
+  String get learnExhaustedBody =>
+      'इस चयन के सभी संग्रहित प्रश्न आप हल कर चुके हैं। आप पहले हल किए प्रश्न दोहरा सकते हैं, या कोई दूसरा टॉपिक चुनें।';
+
+  @override
+  String get learnRevise => 'पहले के प्रश्न दोहराएँ';
+
+  @override
+  String get learnOtherTopic => 'दूसरा टॉपिक चुनें';
+
+  @override
+  String learnNoWeak(int count) {
+    return 'अभी कोई कमज़ोर टॉपिक नहीं है। कोई टॉपिक कम से कम $count प्रयासों में कम सटीकता के बाद ही कमज़ोर माना जाता है।';
+  }
+
+  @override
+  String get learnEmptyWrong => 'दोहराने के लिए अभी कोई गलत उत्तर नहीं है।';
+
+  @override
+  String get learnEmptyBookmarked => 'अभी कोई बुकमार्क किया प्रश्न नहीं है।';
+
+  @override
+  String get learnBankEmpty =>
+      'इस चयन के लिए अभी कोई स्वीकृत प्रश्न नहीं है। कोई दूसरा अध्याय, स्तर या भाषा चुनें।';
+
+  @override
+  String learnShortBy(int count) {
+    return 'केवल $count नए प्रश्न उपलब्ध थे, इसलिए यह सेट छोटा है।';
+  }
+
+  @override
+  String learnQuestionOf(int current, int total) {
+    return 'प्रश्न $current / $total';
+  }
+
+  @override
+  String get learnCheck => 'उत्तर जाँचें';
+
+  @override
+  String get learnCorrect => 'सही!';
+
+  @override
+  String get learnIncorrect => 'गलत';
+
+  @override
+  String learnCorrectAnswer(String option) {
+    return 'सही उत्तर: $option';
+  }
+
+  @override
+  String get learnExplanation => 'व्याख्या';
+
+  @override
+  String get learnSteps => 'चरण';
+
+  @override
+  String get learnFormula => 'सूत्र';
+
+  @override
+  String get learnConcept => 'अवधारणा';
+
+  @override
+  String get learnTip => 'टिप';
+
+  @override
+  String get learnWhyWrong => 'बाकी विकल्प गलत क्यों हैं';
+
+  @override
+  String get learnNext => 'अगला प्रश्न';
+
+  @override
+  String get learnPrevious => 'पिछला';
+
+  @override
+  String get learnFinish => 'समाप्त करें';
+
+  @override
+  String get learnBookmark => 'बुकमार्क करें';
+
+  @override
+  String get learnRemoveBookmark => 'बुकमार्क हटाएँ';
+
+  @override
+  String get learnExitTitle => 'अभ्यास छोड़ें?';
+
+  @override
+  String get learnExitBody =>
+      'अब तक के आपके उत्तर आपके अभ्यास इतिहास में सहेजे गए हैं।';
+
+  @override
+  String get learnLeave => 'छोड़ें';
+
+  @override
+  String get learnStay => 'रुकें';
+
+  @override
+  String get learnSummaryTitle => 'अभ्यास सारांश';
+
+  @override
+  String get learnAttempted => 'हल किए';
+
+  @override
+  String get learnCorrectLabel => 'सही';
+
+  @override
+  String get learnIncorrectLabel => 'गलत';
+
+  @override
+  String get learnAccuracy => 'सटीकता';
+
+  @override
+  String get learnDone => 'पूर्ण';
+
+  @override
+  String get learnPerformance => 'आपका अभ्यास प्रदर्शन';
+
+  @override
+  String get learnNoAttempts =>
+      'अपनी सटीकता यहाँ देखने के लिए कुछ प्रश्न हल करें।';
+
+  @override
+  String get learnWeakTopics => 'कमज़ोर टॉपिक';
+
+  @override
+  String learnBookmarkedCount(int count) {
+    return '$count बुकमार्क';
+  }
+
+  @override
+  String learnFrequentlyWrong(int count) {
+    return '$count एक से अधिक बार गलत';
+  }
+
+  @override
+  String get learnSelectChapter => 'एक अध्याय चुनें';
+
+  @override
+  String get learnSelectSubject => 'एक विषय चुनें';
+
+  @override
+  String get notesStyleLabel => 'नोट्स की शैली';
+
+  @override
+  String get notesStyleStandard => 'मानक (साझा)';
+
+  @override
+  String get notesStyleShort => 'संक्षिप्त नोट्स';
+
+  @override
+  String get notesStyleDetailed => 'विस्तृत नोट्स';
+
+  @override
+  String get notesStyleExamFocused => 'परीक्षा-केंद्रित';
+
+  @override
+  String get notesStyleImportantQuestions => 'महत्वपूर्ण प्रश्न';
+
+  @override
+  String get notesStyleQuickRevision => 'त्वरित पुनरावृत्ति';
+
+  @override
+  String get notesStylePersonalHint =>
+      'व्यक्तिगत शैली आपकी अपनी प्रति बनाती है और आपका नोट्स कोटा उपयोग करती है। मानक नोट्स साझा होते हैं, इसलिए पहले से मौजूद होने पर मुफ़्त हैं।';
+
+  @override
+  String get noInternet => 'इंटरनेट कनेक्शन नहीं है';
+
+  @override
+  String get backOnline => 'फिर से ऑनलाइन';
 }

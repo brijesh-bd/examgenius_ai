@@ -73,6 +73,7 @@ Future<bool> showMockStartError(
           ),
           if (canPartial)
             FilledButton(
+              style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
               onPressed: () => Navigator.pop(c, true),
               child: Text(l10n.mockStartWith(available)),
             ),

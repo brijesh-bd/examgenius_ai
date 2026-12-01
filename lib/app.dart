@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/routes/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'core/widgets/offline_banner.dart';
 import 'l10n/app_localizations.dart';
 import 'localization/settings_providers.dart';
 
@@ -27,6 +28,10 @@ class ExamGeniusApp extends ConsumerWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       routerConfig: ref.watch(appRouterProvider),
+      // Connection strip over every screen (offline / back online).
+      builder: (context, child) => Stack(
+        children: [child ?? const SizedBox.shrink(), const OfflineBanner()],
+      ),
     );
   }
 }

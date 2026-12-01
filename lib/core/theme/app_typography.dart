@@ -81,6 +81,14 @@ abstract final class AppTextStyles {
   );
   static TextStyle get tileTitle =>
       _p(AppFontSizes.body, AppFontWeights.extraBold, height: 1.15);
+  static TextStyle get greetingName =>
+      _p(AppFontSizes.h2, AppFontWeights.extraBold, color: AppColors.gold);
+  static TextStyle get homeSectionTitle =>
+      _p(AppFontSizes.h2, AppFontWeights.extraBold);
+  static TextStyle get homeTileTitle =>
+      _p(AppFontSizes.body, AppFontWeights.extraBold, height: 1.15);
+  static TextStyle get homeTileSub =>
+      _p(AppFontSizes.xxs + 0.5, AppFontWeights.medium, height: 1.3);
 
   // Brand
   static TextStyle wordmark(double size, Color color) => _p(

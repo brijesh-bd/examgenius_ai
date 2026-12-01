@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+
+import '../../features/learn_practice/presentation/screens/learn_practice_screen.dart';
+import '../../features/learn_practice/presentation/screens/learn_session_screen.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -138,7 +142,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               : null,
         ),
       ),
-      GoRoute(path: AppRoutes.analytics, redirect: (_, _) => AppRoutes.revision),
+      GoRoute(
+        path: AppRoutes.analytics,
+        redirect: (_, _) => AppRoutes.revision,
+      ),
       GoRoute(
         path: AppRoutes.revisionRead,
         parentNavigatorKey: _rootKey,
@@ -154,8 +161,15 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.mockSetup,
         parentNavigatorKey: _rootKey,
+        builder: (_, s) => MockSetupScreen(
+          kind: s.extra is MockKind ? s.extra as MockKind : null,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.learnSession,
+        parentNavigatorKey: _rootKey,
         builder: (_, s) =>
-            MockSetupScreen(kind: s.extra is MockKind ? s.extra as MockKind : null),
+            LearnSessionScreen(sessionId: s.pathParameters['sessionId'] ?? ''),
       ),
       GoRoute(
         path: AppRoutes.mockTest,
@@ -297,10 +311,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (_, _, shell) => MainShell(shell: shell),
         branches: [
           _branch(AppRoutes.home, const DashboardScreen()),
-          _branch(
-            AppRoutes.practice,
-            const PlaceholderTab(tab: ShellTab.practice),
-          ),
+          _branch(AppRoutes.practice, const LearnPracticeScreen()),
           StatefulShellBranch(
             routes: [
               GoRoute(

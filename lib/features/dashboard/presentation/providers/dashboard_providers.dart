@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/network/api_client.dart';
 import '../../../../core/network/api_config.dart';
+import '../../../../core/network/connectivity.dart';
 import '../../../authentication/presentation/providers/auth_providers.dart';
 import '../../data/api_dashboard_repository.dart';
 import '../../data/mock_dashboard_repository.dart';
@@ -15,9 +16,13 @@ final dashboardRepositoryProvider = Provider<DashboardRepository>((ref) {
 
 // autoDispose: a failed fetch (server unreachable) is retried the next time a
 // screen needs the catalog instead of staying cached for the app's lifetime.
-final examCatalogProvider = FutureProvider.autoDispose<List<ExamCategory>>(
-  (ref) => ref.watch(dashboardRepositoryProvider).fetchExamCatalog(),
-);
+final examCatalogProvider = FutureProvider.autoDispose<List<ExamCategory>>((
+  ref,
+) {
+  // Reloads by itself when the connection comes back after a failure.
+  ref.watch(connectivityProvider);
+  return ref.watch(dashboardRepositoryProvider).fetchExamCatalog();
+});
 
 final dashboardSummaryProvider = FutureProvider.autoDispose<DashboardSummary>((
   ref,

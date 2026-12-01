@@ -15,13 +15,15 @@ class ExamTileGrid extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, c) => GridView(
         shrinkWrap: true,
+        // No inherited safe-area padding (it added a gap above the grid).
+        padding: EdgeInsets.zero,
         physics: const NeverScrollableScrollPhysics(),
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: c.maxWidth >= 600 ? 6 : 3,
-          mainAxisSpacing: 12,
+          mainAxisSpacing: 14,
           crossAxisSpacing: 10,
-          // Fixed chrome (icon, arrow, padding) + two lines of scaled text.
-          mainAxisExtent: 100 + 72 * textScale,
+          // Fixed chrome (icon, arrow, padding) + title and two subtitle lines.
+          mainAxisExtent: 118 + 72 * textScale,
         ),
         children: children,
       ),
@@ -29,8 +31,9 @@ class ExamTileGrid extends StatelessWidget {
   }
 }
 
-/// Tinted card: round icon, title, subtitle, soft bottom waves and an arrow
-/// (or a check mark when [selected] is non-null).
+/// Tinted card: rounded-square icon, bold title, two-line subtitle, a faint
+/// [watermark] illustration bottom-left, soft waves and an arrow button
+/// bottom-right (or a check mark when [selected] is non-null).
 class ExamTile extends StatelessWidget {
   const ExamTile({
     super.key,
@@ -40,6 +43,7 @@ class ExamTile extends StatelessWidget {
     required this.onTap,
     this.subtitle,
     this.selected,
+    this.watermark,
   });
 
   final String title;
@@ -47,6 +51,9 @@ class ExamTile extends StatelessWidget {
   final IconData icon;
   final Color color;
   final VoidCallback onTap;
+
+  /// Large faint icon in the bottom-left corner (decorative).
+  final IconData? watermark;
 
   /// `null` = navigation card (arrow); true/false = selectable card (check).
   final bool? selected;
@@ -61,10 +68,10 @@ class ExamTile extends StatelessWidget {
     final bg = Color.lerp(
       surface,
       color,
-      isOn ? 0.22 : (isDark ? 0.18 : 0.10),
+      isOn ? 0.22 : (isDark ? 0.18 : 0.09),
     )!;
-    final bgTop = Color.lerp(surface, color, isDark ? 0.10 : 0.04)!;
-    final radius = BorderRadius.circular(16);
+    final bgTop = Color.lerp(surface, color, isDark ? 0.10 : 0.02)!;
+    final radius = BorderRadius.circular(22);
 
     return Semantics(
       button: true,
@@ -79,8 +86,8 @@ class ExamTile extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: radius,
               border: Border.all(
-                color: color.withValues(alpha: isOn ? 1 : 0.45),
-                width: isOn ? 2 : 1,
+                color: color.withValues(alpha: isOn ? 1 : 0.6),
+                width: isOn ? 2 : 1.4,
               ),
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
@@ -89,9 +96,9 @@ class ExamTile extends StatelessWidget {
               ),
               boxShadow: [
                 BoxShadow(
-                  color: color.withValues(alpha: 0.10),
-                  blurRadius: 10,
-                  offset: const Offset(0, 4),
+                  color: color.withValues(alpha: 0.16),
+                  blurRadius: 14,
+                  offset: const Offset(0, 6),
                 ),
               ],
             ),
@@ -102,25 +109,44 @@ class ExamTile extends StatelessWidget {
                   Positioned.fill(
                     child: CustomPaint(painter: _WavePainter(color)),
                   ),
+                  if (watermark != null)
+                    Positioned(
+                      left: 10,
+                      bottom: 10,
+                      child: ExcludeSemantics(
+                        child: Icon(
+                          watermark,
+                          size: 40,
+                          color: color.withValues(alpha: 0.22),
+                        ),
+                      ),
+                    ),
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(6, 12, 6, 8),
+                    padding: const EdgeInsets.fromLTRB(4, 14, 4, 10),
                     child: Column(
                       children: [
                         Container(
-                          width: 42,
-                          height: 42,
+                          width: 46,
+                          height: 46,
                           decoration: BoxDecoration(
-                            color: color,
-                            shape: BoxShape.circle,
+                            borderRadius: BorderRadius.circular(16),
+                            gradient: LinearGradient(
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                              colors: [
+                                Color.lerp(color, Colors.white, 0.18)!,
+                                color,
+                              ],
+                            ),
                             boxShadow: [
                               BoxShadow(
                                 color: color.withValues(alpha: 0.35),
-                                blurRadius: 8,
-                                offset: const Offset(0, 3),
+                                blurRadius: 10,
+                                offset: const Offset(0, 4),
                               ),
                             ],
                           ),
-                          child: Icon(icon, color: Colors.white, size: 22),
+                          child: Icon(icon, color: Colors.white, size: 24),
                         ),
                         const SizedBox(height: 8),
                         Text(
@@ -128,21 +154,19 @@ class ExamTile extends StatelessWidget {
                           textAlign: TextAlign.center,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: AppTextStyles.tileTitle.copyWith(
-                            fontSize: AppFontSizes.md,
+                          style: AppTextStyles.homeTileTitle.copyWith(
                             color: scheme.onSurface,
                           ),
                         ),
                         if (subtitle != null && subtitle!.isNotEmpty) ...[
-                          const SizedBox(height: 2),
+                          const SizedBox(height: 4),
                           Text(
                             subtitle!,
                             textAlign: TextAlign.center,
-                            maxLines: 1,
+                            maxLines: 2,
                             overflow: TextOverflow.ellipsis,
-                            style: AppTextStyles.caption.copyWith(
-                              fontSize: AppFontSizes.xxs + 0.5,
-                              color: scheme.onSurfaceVariant,
+                            style: AppTextStyles.homeTileSub.copyWith(
+                              color: scheme.onSurface.withValues(alpha: 0.78),
                             ),
                           ),
                         ],
@@ -150,16 +174,16 @@ class ExamTile extends StatelessWidget {
                         Align(
                           alignment: Alignment.centerRight,
                           child: Container(
-                            width: 24,
-                            height: 24,
+                            width: 30,
+                            height: 30,
                             decoration: BoxDecoration(
                               color: isOn ? color : scheme.surface,
                               shape: BoxShape.circle,
                               boxShadow: [
                                 BoxShadow(
-                                  color: Colors.black.withValues(alpha: 0.08),
-                                  blurRadius: 5,
-                                  offset: const Offset(0, 2),
+                                  color: color.withValues(alpha: 0.25),
+                                  blurRadius: 8,
+                                  offset: const Offset(0, 3),
                                 ),
                               ],
                             ),
@@ -169,7 +193,7 @@ class ExamTile extends StatelessWidget {
                                   : (isOn
                                         ? Icons.check_rounded
                                         : Icons.add_rounded),
-                              size: 15,
+                              size: 18,
                               color: isOn ? Colors.white : color,
                             ),
                           ),
@@ -203,12 +227,12 @@ class _WavePainter extends CustomPainter {
       ..lineTo(0, h)
       ..close();
     canvas.drawPath(
-      wave(0.72, 0.62, 0.77),
-      Paint()..color = color.withValues(alpha: 0.12),
+      wave(0.74, 0.66, 0.80),
+      Paint()..color = color.withValues(alpha: 0.08),
     );
     canvas.drawPath(
-      wave(0.84, 0.76, 0.90),
-      Paint()..color = color.withValues(alpha: 0.22),
+      wave(0.86, 0.80, 0.92),
+      Paint()..color = color.withValues(alpha: 0.14),
     );
   }
 

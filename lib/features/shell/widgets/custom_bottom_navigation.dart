@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
 
 /// One bottom-nav destination.
@@ -15,7 +16,7 @@ class NavItem {
   final String label;
 }
 
-/// White rounded bottom bar; the selected tab sits in a light-blue pill.
+/// Floating white rounded bar; the selected tab is a filled navy pill.
 class CustomBottomNavigation extends StatelessWidget {
   const CustomBottomNavigation({
     super.key,
@@ -31,22 +32,24 @@ class CustomBottomNavigation extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    return Container(
-      decoration: BoxDecoration(
-        color: scheme.surface,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.06),
-            blurRadius: 16,
-            offset: const Offset(0, -4),
-          ),
-        ],
-      ),
+    return ColoredBox(
+      color: Theme.of(context).scaffoldBackgroundColor,
       child: SafeArea(
         top: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+        child: Container(
+          margin: const EdgeInsets.fromLTRB(8, 4, 8, 8),
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            color: scheme.surface,
+            borderRadius: BorderRadius.circular(28),
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.navyDeep.withValues(alpha: 0.10),
+                blurRadius: 20,
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
           child: Row(
             children: [
               for (var i = 0; i < items.length; i++)
@@ -71,7 +74,7 @@ class CustomBottomNavigation extends StatelessWidget {
     bool selected,
     VoidCallback onTap,
   ) {
-    final fg = selected ? scheme.primary : scheme.onSurface;
+    final fg = selected ? AppColors.white : scheme.onSurface;
     return Semantics(
       selected: selected,
       button: true,
@@ -84,10 +87,17 @@ class CustomBottomNavigation extends StatelessWidget {
           margin: const EdgeInsets.symmetric(horizontal: 4),
           padding: const EdgeInsets.symmetric(vertical: 10),
           decoration: BoxDecoration(
-            color: selected
-                ? scheme.primaryContainer.withValues(alpha: 0.6)
-                : Colors.transparent,
-            borderRadius: BorderRadius.circular(18),
+            gradient: selected ? AppColors.navPillGradient : null,
+            borderRadius: BorderRadius.circular(20),
+            boxShadow: selected
+                ? [
+                    BoxShadow(
+                      color: AppColors.primaryDark.withValues(alpha: 0.35),
+                      blurRadius: 10,
+                      offset: const Offset(0, 4),
+                    ),
+                  ]
+                : null,
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -99,7 +109,7 @@ class CustomBottomNavigation extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppTextStyles.navLabel.copyWith(
-                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                  fontWeight: AppFontWeights.bold,
                   color: fg,
                 ),
               ),

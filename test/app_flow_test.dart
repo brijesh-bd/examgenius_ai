@@ -39,7 +39,7 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
 
     expect(find.byType(CustomBottomNavigation), findsOneWidget);
-    expect(find.text('Choose your exam'), findsOneWidget);
+    expect(find.text('Choose Your Exam'), findsOneWidget);
   });
 
   testWidgets('invalid login shows validation errors', (tester) async {

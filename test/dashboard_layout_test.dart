@@ -89,7 +89,7 @@ void main() {
       tester,
     ) async {
       await _pumpDashboard(tester, size: e.value);
-      expect(find.text('Choose your exam'), findsOneWidget);
+      expect(find.text('Choose Your Exam'), findsOneWidget);
       expect(find.text('Railway'), findsOneWidget);
       expect(tester.takeException(), isNull);
       await _scrollThrough(tester);
@@ -361,7 +361,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Back to Dashboard'));
     await tester.pumpAndSettle();
-    expect(find.text('Choose your exam'), findsOneWidget);
+    expect(find.text('Choose Your Exam'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }
