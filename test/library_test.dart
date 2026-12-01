@@ -241,7 +241,7 @@ void main() {
       expect(find.text('IBPS PO'), findsOneWidget);
       expect(find.text('RRB NTPC'), findsNothing);
       expect(find.text('Not attempted'), findsOneWidget); // b2
-      expect(find.textContaining('Latest score: 7/10'), findsOneWidget); // b1
+      expect(find.textContaining('7/10 (1 Attempt)'), findsOneWidget); // b1
 
       // Difficulty filter.
       await tester.tap(find.text('Difficulty'));

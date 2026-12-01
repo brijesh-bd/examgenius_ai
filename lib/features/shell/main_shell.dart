@@ -5,7 +5,7 @@ import '../../core/utils/l10n_ext.dart';
 import '../../core/widgets/app_widgets.dart';
 import 'widgets/custom_bottom_navigation.dart';
 
-enum ShellTab { home, practice, analytics }
+enum ShellTab { home, practice, revision }
 
 /// Bottom-navigation shell. Item order must match the branch order in app_router.dart.
 /// Uses a NavigationRail on wide screens.
@@ -23,7 +23,8 @@ class MainShell extends StatelessWidget {
       (Icons.home_outlined, Icons.home_rounded, l10n.navHome),
       (Icons.edit_outlined, Icons.edit_rounded, l10n.navPractice),
       (Icons.bookmarks_outlined, Icons.bookmarks_rounded, l10n.navSaved),
-      (Icons.bar_chart_rounded, Icons.bar_chart_rounded, l10n.navAnalytics),
+      // Quick Revision replaces the Analytics placeholder (analytics data is kept).
+      (Icons.auto_stories_outlined, Icons.auto_stories_rounded, l10n.navRevision),
     ];
     final wide = MediaQuery.sizeOf(context).width >= 840;
 
@@ -69,7 +70,7 @@ class MainShell extends StatelessWidget {
   }
 }
 
-/// Tabs whose modules arrive in later phases (practice, analytics).
+/// Tabs whose modules arrive in later phases (practice).
 class PlaceholderTab extends StatelessWidget {
   const PlaceholderTab({super.key, required this.tab});
   final ShellTab tab;
@@ -79,7 +80,6 @@ class PlaceholderTab extends StatelessWidget {
     final l10n = context.l10n;
     final (title, icon) = switch (tab) {
       ShellTab.practice => (l10n.dailyPractice, Icons.menu_book_outlined),
-      ShellTab.analytics => (l10n.analytics, Icons.insights_outlined),
       _ => (l10n.appName, Icons.home_outlined),
     };
     return Scaffold(

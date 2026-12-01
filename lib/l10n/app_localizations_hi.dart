@@ -2354,4 +2354,423 @@ class AppLocalizationsHi extends AppLocalizations {
   String notesProgressCount(int done, int total) {
     return '$done / $total बने';
   }
+
+  @override
+  String get setDateLabel => 'तारीख';
+
+  @override
+  String get setScoreLabel => 'स्कोर';
+
+  @override
+  String scoreWithAttempts(String score, String max, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count प्रयास',
+      one: '1 प्रयास',
+    );
+    return '$score/$max ($_temp0)';
+  }
+
+  @override
+  String get paletteMarked => 'समीक्षा हेतु चिह्नित';
+
+  @override
+  String get paletteNotVisited => 'नहीं देखा';
+
+  @override
+  String paletteSummary(int answered, int total, int marked) {
+    return '$answered/$total उत्तर दिए · $marked चिह्नित';
+  }
+
+  @override
+  String get markForReview => 'समीक्षा हेतु चिह्नित करें';
+
+  @override
+  String get unmarkReview => 'चिह्न हटाएँ';
+
+  @override
+  String get reportQuestion => 'प्रश्न की रिपोर्ट करें';
+
+  @override
+  String get reportSent =>
+      'धन्यवाद — यह प्रश्न समीक्षा के लिए भेज दिया गया है।';
+
+  @override
+  String get reportWrongAnswer => 'उत्तर गलत लगता है';
+
+  @override
+  String get reportUnclear => 'प्रश्न स्पष्ट नहीं है';
+
+  @override
+  String get reportWrongLanguage => 'भाषा गलत है';
+
+  @override
+  String get reportWrongTopic => 'यह इस अध्याय का नहीं है';
+
+  @override
+  String get reportDuplicate => 'दोहराया गया प्रश्न';
+
+  @override
+  String get reportOther => 'कुछ और';
+
+  @override
+  String get subjectWisePerformance => 'विषयवार प्रदर्शन';
+
+  @override
+  String subjectStatLine(
+    int correct,
+    int incorrect,
+    int skipped,
+    int accuracy,
+  ) {
+    return '$correct सही · $incorrect गलत · $skipped छोड़े · $accuracy% सटीकता';
+  }
+
+  @override
+  String get mockExam => 'परीक्षा';
+
+  @override
+  String get mockLanguage => 'भाषा';
+
+  @override
+  String get mockFullLength => 'पूर्ण मॉक टेस्ट';
+
+  @override
+  String get mockFullLengthSub => 'आधिकारिक पैटर्न के अनुसार पूरी परीक्षा';
+
+  @override
+  String get mockSubjectWise => 'विषयवार टेस्ट';
+
+  @override
+  String get mockSubjectWiseSub => 'एक विषय के सभी अध्याय';
+
+  @override
+  String get mockChapterWise => 'अध्यायवार टेस्ट';
+
+  @override
+  String get mockChapterWiseSub => 'एक अध्याय पर ध्यान दें';
+
+  @override
+  String get mockCustom => 'कस्टम टेस्ट';
+
+  @override
+  String get mockCustomSub => 'विषय, अध्याय, प्रश्न और समय चुनें';
+
+  @override
+  String mockAvailable(int count) {
+    return '$count स्वीकृत प्रश्न उपलब्ध';
+  }
+
+  @override
+  String mockPatternLine(int questions, int minutes, String marks) {
+    return '$questions प्रश्न · $minutes मिनट · $marks अंक';
+  }
+
+  @override
+  String mockSectionLine(int questions, int available) {
+    return '$questions प्रश्न · $available उपलब्ध';
+  }
+
+  @override
+  String mockMarking(String marks, String negative) {
+    return 'प्रति प्रश्न +$marks / −$negative';
+  }
+
+  @override
+  String get mockPatternUnverified =>
+      'इस परीक्षा का आधिकारिक पैटर्न अभी सत्यापित नहीं हो सका है, इसलिए पूर्ण टेस्ट बंद है। विषयवार, अध्यायवार और कस्टम टेस्ट उपलब्ध हैं।';
+
+  @override
+  String get mockPatternUnmapped =>
+      'इस परीक्षा पैटर्न का एक भाग (जैसे शाखा का पेपर) अभी पाठ्यक्रम में नहीं है, इसलिए पूर्ण टेस्ट बंद है।';
+
+  @override
+  String get mockNoPattern =>
+      'इस परीक्षा के लिए अभी कोई आधिकारिक पैटर्न नहीं है। विषयवार, अध्यायवार या कस्टम टेस्ट दें।';
+
+  @override
+  String get mockPatternNotReady =>
+      'कुछ भागों में अभी पर्याप्त स्वीकृत प्रश्न नहीं हैं। पूर्ण टेस्ट कभी कम प्रश्नों के साथ शुरू नहीं होता।';
+
+  @override
+  String get mockStartTest => 'टेस्ट शुरू करें';
+
+  @override
+  String get mockStarting => 'आपका टेस्ट तैयार हो रहा है…';
+
+  @override
+  String get mockResumeTitle => 'अधूरा मॉक टेस्ट';
+
+  @override
+  String get mockResumeBody =>
+      'जहाँ छोड़ा था वहीं से जारी रखें। आपके उत्तर सहेजे गए थे।';
+
+  @override
+  String get mockResume => 'जारी रखें';
+
+  @override
+  String get mockRecent => 'हाल के मॉक टेस्ट';
+
+  @override
+  String get mockHistory => 'टेस्ट इतिहास';
+
+  @override
+  String get mockRetake => 'फिर से दें';
+
+  @override
+  String get mockNotAttempted => 'प्रयास नहीं किया';
+
+  @override
+  String mockScore(String score, String max) {
+    return 'अंक $score/$max';
+  }
+
+  @override
+  String get mockSelectSubject => 'विषय चुनें';
+
+  @override
+  String get mockSelectSubjects => 'विषय चुनें';
+
+  @override
+  String get mockSelectChapter => 'अध्याय चुनें';
+
+  @override
+  String get mockSelectChaptersOptional =>
+      'अध्याय (वैकल्पिक — पूरे विषय के लिए खाली छोड़ें)';
+
+  @override
+  String get mockMixed => 'मिश्रित';
+
+  @override
+  String get mockQuestionCount => 'प्रश्नों की संख्या';
+
+  @override
+  String get mockDuration => 'अवधि';
+
+  @override
+  String mockMinutes(int minutes) {
+    return '$minutes मिनट';
+  }
+
+  @override
+  String mockSelectionAvailable(int count) {
+    return '$count स्वीकृत प्रश्न मेल खाते हैं';
+  }
+
+  @override
+  String get mockInsufficientTitle => 'पर्याप्त प्रश्न नहीं हैं';
+
+  @override
+  String mockInsufficientBody(int available, int requested) {
+    return 'आपके चयन से केवल $available स्वीकृत प्रश्न मेल खाते हैं (आपने $requested माँगे)। जैसे-जैसे विद्यार्थी प्रश्न बनाते हैं और वे समीक्षा में पास होते हैं, साझा प्रश्न बैंक बढ़ता है।';
+  }
+
+  @override
+  String mockStartWith(int count) {
+    return '$count प्रश्नों के साथ शुरू करें';
+  }
+
+  @override
+  String get mockTryOther => 'दूसरा टेस्ट चुनें';
+
+  @override
+  String get mockNoQuestionsYet =>
+      'इस भाषा में इस परीक्षा के लिए अभी कोई स्वीकृत प्रश्न नहीं है। पहले अभ्यास प्रश्न बनाएँ — अच्छे प्रश्न समीक्षा के बाद साझा बैंक में जुड़ते हैं।';
+
+  @override
+  String get mockGeneratePractice => 'अभ्यास प्रश्न बनाएँ';
+
+  @override
+  String get mockFullConfirmTitle => 'पूर्ण टेस्ट शुरू करें?';
+
+  @override
+  String mockFullConfirmBody(int questions, int minutes) {
+    return '$questions प्रश्न, $minutes मिनट। टाइमर अभी शुरू होगा और समय समाप्त होने पर टेस्ट अपने-आप जमा हो जाएगा।';
+  }
+
+  @override
+  String mockPatternSource(String note) {
+    return 'स्रोत: $note';
+  }
+
+  @override
+  String get mockCancel => 'रद्द करें';
+
+  @override
+  String get navRevision => 'रिवीजन';
+
+  @override
+  String get mockMarkingUnverified =>
+      'भाग-वार पैटर्न आधिकारिक है, पर अंकन योजना अभी अधिसूचना से सत्यापित नहीं हुई है, इसलिए पूर्ण टेस्ट बंद है। विषयवार, अध्यायवार और कस्टम टेस्ट उपलब्ध हैं।';
+
+  @override
+  String get revisionSearchHint => 'अध्याय और रिवीजन सामग्री खोजें';
+
+  @override
+  String get revisionNoSyllabus =>
+      'इस परीक्षा का पाठ्यक्रम अभी उपलब्ध नहीं है।';
+
+  @override
+  String get revisionRecent => 'हाल ही में देखे गए';
+
+  @override
+  String get revisionBookmarked => 'बुकमार्क किए गए';
+
+  @override
+  String get revisionAll => 'सभी';
+
+  @override
+  String get revisionSubjects => 'विषय';
+
+  @override
+  String revisionProgress(int revised, int total) {
+    return '$revised/$total अध्याय दोहराए गए';
+  }
+
+  @override
+  String get revisionRevised => 'दोहराया गया';
+
+  @override
+  String get revisionReady => 'पढ़ने के लिए तैयार';
+
+  @override
+  String get revisionNotReadyShort => 'पहली बार खोलने पर तैयार होगा';
+
+  @override
+  String get revisionNoResults => 'कुछ नहीं मिला। कोई दूसरा शब्द आज़माएँ।';
+
+  @override
+  String get revisionLibraryEmpty =>
+      'अभी कोई रिवीजन अध्याय नहीं है। क्विक रिवीजन में कोई भी अध्याय खोलें, वह यहाँ दिखेगा।';
+
+  @override
+  String get revisionBookmark => 'अध्याय बुकमार्क करें';
+
+  @override
+  String get revisionRemoveBookmark => 'बुकमार्क हटाएँ';
+
+  @override
+  String get revisionNotReadyTitle => 'इस अध्याय का रिवीजन अभी तैयार नहीं है';
+
+  @override
+  String get revisionNotReadyBody =>
+      'इसे अभी तैयार करें: यह इस अध्याय और विषय के लिए लिखा जाता है, स्वतः जाँचा जाता है और फिर सभी विद्यार्थियों के साथ साझा होता है — अगली बार यह तुरंत खुलेगा।';
+
+  @override
+  String get revisionNotPublished =>
+      'रिवीजन पूरी तरह तैयार नहीं हो सका, इसलिए कुछ भी प्रकाशित नहीं किया गया। कृपया फिर से प्रयास करें।';
+
+  @override
+  String get revisionPrepare => 'रिवीजन तैयार करें';
+
+  @override
+  String get revisionPreparing => 'आपका रिवीजन तैयार हो रहा है…';
+
+  @override
+  String get revisionPreparingHint =>
+      'सूत्र, उदाहरण और मुख्य बिंदु लिखे और जाँचे जा रहे हैं। इसमें एक मिनट लग सकता है।';
+
+  @override
+  String get revisionReviewed => 'समीक्षित';
+
+  @override
+  String get revisionAutoChecked => 'स्वतः जाँचा गया';
+
+  @override
+  String get revisionMarkRevised => 'अध्याय को दोहराया गया चिह्नित करें';
+
+  @override
+  String get revisionRevisedDone => 'दोहराया गया — वापस लेने के लिए टैप करें';
+
+  @override
+  String revisionLibraryTitle(String category) {
+    return '$category क्विक रिवीजन';
+  }
+
+  @override
+  String revisionCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count अध्याय',
+      one: '1 अध्याय',
+      zero: 'कोई अध्याय नहीं',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get revOverview => 'अध्याय परिचय';
+
+  @override
+  String get revDefinitions => 'महत्वपूर्ण परिभाषाएँ';
+
+  @override
+  String get revConcepts => 'मुख्य अवधारणाएँ और नियम';
+
+  @override
+  String get revRules => 'व्याकरण के नियम';
+
+  @override
+  String get revFormulas => 'महत्वपूर्ण सूत्र';
+
+  @override
+  String get revReactions => 'महत्वपूर्ण अभिक्रियाएँ';
+
+  @override
+  String get revSolvedExamples => 'हल किए गए उदाहरण';
+
+  @override
+  String get revDifferences => 'महत्वपूर्ण अंतर';
+
+  @override
+  String get revDiagram => 'नामांकित चित्र';
+
+  @override
+  String get revImportantFacts => 'महत्वपूर्ण तथ्य';
+
+  @override
+  String get revVocabulary => 'शब्दावली';
+
+  @override
+  String get revTricks => 'ट्रिक्स और शॉर्टकट';
+
+  @override
+  String get revConfusions => 'अक्सर भ्रमित होने वाले';
+
+  @override
+  String get revMistakes => 'सामान्य गलतियाँ';
+
+  @override
+  String get revExamPoints => 'परीक्षा उपयोगी बिंदु';
+
+  @override
+  String get revLastMinute => 'अंतिम समय रिवीजन';
+
+  @override
+  String get revQuiz => 'त्वरित रिवीजन क्विज़';
+
+  @override
+  String revQuizScore(int correct, int answered) {
+    return '$answered में से $correct सही';
+  }
+
+  @override
+  String get revMeaning => 'अर्थ';
+
+  @override
+  String get revSymbols => 'प्रतीक';
+
+  @override
+  String get revConditions => 'शर्तें';
+
+  @override
+  String get revExample => 'उदाहरण';
+
+  @override
+  String get revAnswer => 'उत्तर';
+
+  @override
+  String get revShortcut => 'शॉर्टकट';
 }

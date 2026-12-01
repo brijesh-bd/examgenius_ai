@@ -32,8 +32,7 @@ class DashboardScreen extends ConsumerWidget {
         subtitle: l10n.mockTestsSub,
         icon: Icons.assignment_turned_in_rounded,
         color: AppColors.mockTests,
-        // Mock test engine not built yet; the old Tests tab is now Saved.
-        onTap: () => context.openComingSoon(l10n.mockTests),
+        onTap: () => context.push(AppRoutes.mockTests),
       ),
       ExamTile(
         title: l10n.aiStudyNotes,

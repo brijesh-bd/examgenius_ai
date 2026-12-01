@@ -120,7 +120,8 @@ void main() {
         .items
         .map((i) => i.label)
         .toList();
-    expect(labels, ['Home', 'Practice', 'Library', 'Analytics']);
+    // Quick Revision replaced the Analytics placeholder tab (Milestone B).
+    expect(labels, ['Home', 'Practice', 'Library', 'Revision']);
   });
 
   testWidgets('Library tab opens My Learning Library (empty state)', (

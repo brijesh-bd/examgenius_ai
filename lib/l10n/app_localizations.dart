@@ -4177,6 +4177,708 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{done} / {total} generated'**
   String notesProgressCount(int done, int total);
+
+  /// No description provided for @setDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get setDateLabel;
+
+  /// No description provided for @setScoreLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Score'**
+  String get setScoreLabel;
+
+  /// No description provided for @scoreWithAttempts.
+  ///
+  /// In en, this message translates to:
+  /// **'{score}/{max} ({count, plural, =1{1 Attempt} other{{count} Attempts}})'**
+  String scoreWithAttempts(String score, String max, int count);
+
+  /// No description provided for @paletteMarked.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked for Review'**
+  String get paletteMarked;
+
+  /// No description provided for @paletteNotVisited.
+  ///
+  /// In en, this message translates to:
+  /// **'Not Visited'**
+  String get paletteNotVisited;
+
+  /// No description provided for @paletteSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{answered}/{total} answered · {marked} marked'**
+  String paletteSummary(int answered, int total, int marked);
+
+  /// No description provided for @markForReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark for Review'**
+  String get markForReview;
+
+  /// No description provided for @unmarkReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Unmark'**
+  String get unmarkReview;
+
+  /// No description provided for @reportQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Report question'**
+  String get reportQuestion;
+
+  /// No description provided for @reportSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks — this question was sent for review.'**
+  String get reportSent;
+
+  /// No description provided for @reportWrongAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'The answer seems wrong'**
+  String get reportWrongAnswer;
+
+  /// No description provided for @reportUnclear.
+  ///
+  /// In en, this message translates to:
+  /// **'The question is unclear'**
+  String get reportUnclear;
+
+  /// No description provided for @reportWrongLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong language'**
+  String get reportWrongLanguage;
+
+  /// No description provided for @reportWrongTopic.
+  ///
+  /// In en, this message translates to:
+  /// **'Not from this chapter'**
+  String get reportWrongTopic;
+
+  /// No description provided for @reportDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeated question'**
+  String get reportDuplicate;
+
+  /// No description provided for @reportOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get reportOther;
+
+  /// No description provided for @subjectWisePerformance.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject-wise performance'**
+  String get subjectWisePerformance;
+
+  /// No description provided for @subjectStatLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{correct} correct · {incorrect} wrong · {skipped} skipped · {accuracy}% accuracy'**
+  String subjectStatLine(int correct, int incorrect, int skipped, int accuracy);
+
+  /// No description provided for @mockExam.
+  ///
+  /// In en, this message translates to:
+  /// **'Examination'**
+  String get mockExam;
+
+  /// No description provided for @mockLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get mockLanguage;
+
+  /// No description provided for @mockFullLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Full-Length Mock Test'**
+  String get mockFullLength;
+
+  /// No description provided for @mockFullLengthSub.
+  ///
+  /// In en, this message translates to:
+  /// **'The complete exam, as per the official pattern'**
+  String get mockFullLengthSub;
+
+  /// No description provided for @mockSubjectWise.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject-Wise Test'**
+  String get mockSubjectWise;
+
+  /// No description provided for @mockSubjectWiseSub.
+  ///
+  /// In en, this message translates to:
+  /// **'All chapters of one subject'**
+  String get mockSubjectWiseSub;
+
+  /// No description provided for @mockChapterWise.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter-Wise Test'**
+  String get mockChapterWise;
+
+  /// No description provided for @mockChapterWiseSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus on one chapter'**
+  String get mockChapterWiseSub;
+
+  /// No description provided for @mockCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom Test'**
+  String get mockCustom;
+
+  /// No description provided for @mockCustomSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose subjects, chapters, questions and time'**
+  String get mockCustomSub;
+
+  /// No description provided for @mockAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} approved questions available'**
+  String mockAvailable(int count);
+
+  /// No description provided for @mockPatternLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{questions} questions · {minutes} min · {marks} marks'**
+  String mockPatternLine(int questions, int minutes, String marks);
+
+  /// No description provided for @mockSectionLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{questions} Q · {available} available'**
+  String mockSectionLine(int questions, int available);
+
+  /// No description provided for @mockMarking.
+  ///
+  /// In en, this message translates to:
+  /// **'+{marks} / −{negative} per question'**
+  String mockMarking(String marks, String negative);
+
+  /// No description provided for @mockPatternUnverified.
+  ///
+  /// In en, this message translates to:
+  /// **'The official pattern for this exam could not be verified yet, so the full-length test is off. Subject-wise, chapter-wise and custom tests are available.'**
+  String get mockPatternUnverified;
+
+  /// No description provided for @mockPatternUnmapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Part of this exam pattern (for example a branch paper) is not in the syllabus yet, so the full-length test is off.'**
+  String get mockPatternUnmapped;
+
+  /// No description provided for @mockNoPattern.
+  ///
+  /// In en, this message translates to:
+  /// **'No official pattern is set up for this exam yet. Use subject-wise, chapter-wise or custom tests.'**
+  String get mockNoPattern;
+
+  /// No description provided for @mockPatternNotReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Some sections do not have enough approved questions yet. A full-length test is never started with fewer questions.'**
+  String get mockPatternNotReady;
+
+  /// No description provided for @mockStartTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Test'**
+  String get mockStartTest;
+
+  /// No description provided for @mockStarting.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing your test…'**
+  String get mockStarting;
+
+  /// No description provided for @mockResumeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unfinished mock test'**
+  String get mockResumeTitle;
+
+  /// No description provided for @mockResumeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue where you left off. Your answers were saved.'**
+  String get mockResumeBody;
+
+  /// No description provided for @mockResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get mockResume;
+
+  /// No description provided for @mockRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent mock tests'**
+  String get mockRecent;
+
+  /// No description provided for @mockHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Test history'**
+  String get mockHistory;
+
+  /// No description provided for @mockRetake.
+  ///
+  /// In en, this message translates to:
+  /// **'Retake'**
+  String get mockRetake;
+
+  /// No description provided for @mockNotAttempted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not attempted'**
+  String get mockNotAttempted;
+
+  /// No description provided for @mockScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Score {score}/{max}'**
+  String mockScore(String score, String max);
+
+  /// No description provided for @mockSelectSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Select subject'**
+  String get mockSelectSubject;
+
+  /// No description provided for @mockSelectSubjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Select subjects'**
+  String get mockSelectSubjects;
+
+  /// No description provided for @mockSelectChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'Select chapter'**
+  String get mockSelectChapter;
+
+  /// No description provided for @mockSelectChaptersOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapters (optional — leave empty for whole subjects)'**
+  String get mockSelectChaptersOptional;
+
+  /// No description provided for @mockMixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Mixed'**
+  String get mockMixed;
+
+  /// No description provided for @mockQuestionCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of questions'**
+  String get mockQuestionCount;
+
+  /// No description provided for @mockDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get mockDuration;
+
+  /// No description provided for @mockMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String mockMinutes(int minutes);
+
+  /// No description provided for @mockSelectionAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} approved questions match'**
+  String mockSelectionAvailable(int count);
+
+  /// No description provided for @mockInsufficientTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough questions'**
+  String get mockInsufficientTitle;
+
+  /// No description provided for @mockInsufficientBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {available} approved questions match your selection (you asked for {requested}). The shared bank grows as students generate questions that pass review.'**
+  String mockInsufficientBody(int available, int requested);
+
+  /// No description provided for @mockStartWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with {count} questions'**
+  String mockStartWith(int count);
+
+  /// No description provided for @mockTryOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another test'**
+  String get mockTryOther;
+
+  /// No description provided for @mockNoQuestionsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No approved questions for this exam in this language yet. Generate practice questions first — good questions join the shared bank after review.'**
+  String get mockNoQuestionsYet;
+
+  /// No description provided for @mockGeneratePractice.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate practice questions'**
+  String get mockGeneratePractice;
+
+  /// No description provided for @mockFullConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start full-length test?'**
+  String get mockFullConfirmTitle;
+
+  /// No description provided for @mockFullConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{questions} questions, {minutes} minutes. The timer starts now and the test submits automatically when time is up.'**
+  String mockFullConfirmBody(int questions, int minutes);
+
+  /// No description provided for @mockPatternSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source: {note}'**
+  String mockPatternSource(String note);
+
+  /// No description provided for @mockCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get mockCancel;
+
+  /// No description provided for @navRevision.
+  ///
+  /// In en, this message translates to:
+  /// **'Revision'**
+  String get navRevision;
+
+  /// No description provided for @mockMarkingUnverified.
+  ///
+  /// In en, this message translates to:
+  /// **'The section pattern is official, but the marking scheme has not been verified from the notification yet, so the full-length test is off. Subject-wise, chapter-wise and custom tests are available.'**
+  String get mockMarkingUnverified;
+
+  /// No description provided for @revisionSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search chapters and revision content'**
+  String get revisionSearchHint;
+
+  /// No description provided for @revisionNoSyllabus.
+  ///
+  /// In en, this message translates to:
+  /// **'No syllabus is available for this exam yet.'**
+  String get revisionNoSyllabus;
+
+  /// No description provided for @revisionRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently viewed'**
+  String get revisionRecent;
+
+  /// No description provided for @revisionBookmarked.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmarked'**
+  String get revisionBookmarked;
+
+  /// No description provided for @revisionAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get revisionAll;
+
+  /// No description provided for @revisionSubjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Subjects'**
+  String get revisionSubjects;
+
+  /// No description provided for @revisionProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{revised}/{total} chapters revised'**
+  String revisionProgress(int revised, int total);
+
+  /// No description provided for @revisionRevised.
+  ///
+  /// In en, this message translates to:
+  /// **'Revised'**
+  String get revisionRevised;
+
+  /// No description provided for @revisionReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to read'**
+  String get revisionReady;
+
+  /// No description provided for @revisionNotReadyShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare on first open'**
+  String get revisionNotReadyShort;
+
+  /// No description provided for @revisionNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found. Try another word.'**
+  String get revisionNoResults;
+
+  /// No description provided for @revisionLibraryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No revision chapters yet. Open any chapter in Quick Revision and it appears here.'**
+  String get revisionLibraryEmpty;
+
+  /// No description provided for @revisionBookmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmark chapter'**
+  String get revisionBookmark;
+
+  /// No description provided for @revisionRemoveBookmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove bookmark'**
+  String get revisionRemoveBookmark;
+
+  /// No description provided for @revisionNotReadyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Revision for this chapter is not ready yet'**
+  String get revisionNotReadyTitle;
+
+  /// No description provided for @revisionNotReadyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare it now: it is written for this chapter and subject, checked automatically, and then shared with every student — next time it opens instantly.'**
+  String get revisionNotReadyBody;
+
+  /// No description provided for @revisionNotPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'The revision could not be prepared completely, so nothing was published. Please try again.'**
+  String get revisionNotPublished;
+
+  /// No description provided for @revisionPrepare.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare revision'**
+  String get revisionPrepare;
+
+  /// No description provided for @revisionPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing your revision…'**
+  String get revisionPreparing;
+
+  /// No description provided for @revisionPreparingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing and checking formulas, examples and key points. This can take a minute.'**
+  String get revisionPreparingHint;
+
+  /// No description provided for @revisionReviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewed'**
+  String get revisionReviewed;
+
+  /// No description provided for @revisionAutoChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatically checked'**
+  String get revisionAutoChecked;
+
+  /// No description provided for @revisionMarkRevised.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark chapter as revised'**
+  String get revisionMarkRevised;
+
+  /// No description provided for @revisionRevisedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Revised — tap to undo'**
+  String get revisionRevisedDone;
+
+  /// No description provided for @revisionLibraryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{category} Quick Revision'**
+  String revisionLibraryTitle(String category);
+
+  /// No description provided for @revisionCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No chapters} =1{1 chapter} other{{count} chapters}}'**
+  String revisionCount(int count);
+
+  /// No description provided for @revOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter overview'**
+  String get revOverview;
+
+  /// No description provided for @revDefinitions.
+  ///
+  /// In en, this message translates to:
+  /// **'Important definitions'**
+  String get revDefinitions;
+
+  /// No description provided for @revConcepts.
+  ///
+  /// In en, this message translates to:
+  /// **'Key concepts and rules'**
+  String get revConcepts;
+
+  /// No description provided for @revRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Grammar rules'**
+  String get revRules;
+
+  /// No description provided for @revFormulas.
+  ///
+  /// In en, this message translates to:
+  /// **'Important formulas'**
+  String get revFormulas;
+
+  /// No description provided for @revReactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Important reactions'**
+  String get revReactions;
+
+  /// No description provided for @revSolvedExamples.
+  ///
+  /// In en, this message translates to:
+  /// **'Solved examples'**
+  String get revSolvedExamples;
+
+  /// No description provided for @revDifferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Important differences'**
+  String get revDifferences;
+
+  /// No description provided for @revDiagram.
+  ///
+  /// In en, this message translates to:
+  /// **'Labelled diagram'**
+  String get revDiagram;
+
+  /// No description provided for @revImportantFacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Important facts'**
+  String get revImportantFacts;
+
+  /// No description provided for @revVocabulary.
+  ///
+  /// In en, this message translates to:
+  /// **'Vocabulary'**
+  String get revVocabulary;
+
+  /// No description provided for @revTricks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tricks and shortcuts'**
+  String get revTricks;
+
+  /// No description provided for @revConfusions.
+  ///
+  /// In en, this message translates to:
+  /// **'Commonly confused'**
+  String get revConfusions;
+
+  /// No description provided for @revMistakes.
+  ///
+  /// In en, this message translates to:
+  /// **'Common mistakes'**
+  String get revMistakes;
+
+  /// No description provided for @revExamPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam-oriented points'**
+  String get revExamPoints;
+
+  /// No description provided for @revLastMinute.
+  ///
+  /// In en, this message translates to:
+  /// **'Last-minute revision'**
+  String get revLastMinute;
+
+  /// No description provided for @revQuiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Rapid revision quiz'**
+  String get revQuiz;
+
+  /// No description provided for @revQuizScore.
+  ///
+  /// In en, this message translates to:
+  /// **'{correct} of {answered} correct'**
+  String revQuizScore(int correct, int answered);
+
+  /// No description provided for @revMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Meaning'**
+  String get revMeaning;
+
+  /// No description provided for @revSymbols.
+  ///
+  /// In en, this message translates to:
+  /// **'Symbols'**
+  String get revSymbols;
+
+  /// No description provided for @revConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'Conditions'**
+  String get revConditions;
+
+  /// No description provided for @revExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Example'**
+  String get revExample;
+
+  /// No description provided for @revAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer'**
+  String get revAnswer;
+
+  /// No description provided for @revShortcut.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortcut'**
+  String get revShortcut;
 }
 
 class _AppLocalizationsDelegate

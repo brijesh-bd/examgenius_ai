@@ -16,6 +16,10 @@ class PracticeQuestion {
     required this.topicName,
     required this.text,
     required this.options,
+    this.subjectName,
+    this.section,
+    this.marks,
+    this.negative,
   });
 
   final String id;
@@ -24,6 +28,12 @@ class PracticeQuestion {
   final String text;
   final List<String> options;
 
+  /// Mock tests only: subject, pattern section and marking of this question.
+  final String? subjectName;
+  final String? section;
+  final double? marks;
+  final double? negative;
+
   factory PracticeQuestion.fromJson(Map<String, dynamic> json) =>
       PracticeQuestion(
         id: json['id'] as String,
@@ -31,7 +41,113 @@ class PracticeQuestion {
         topicName: json['topicName'] as String,
         text: json['question'] as String,
         options: (json['options'] as List<dynamic>).cast<String>(),
+        subjectName: json['subjectName'] as String?,
+        section: json['section'] as String?,
+        marks: (json['marks'] as num?)?.toDouble(),
+        negative: (json['negative'] as num?)?.toDouble(),
       );
+}
+
+/// Kinds of mock test (backend `mock.kind`).
+enum MockKind {
+  full,
+  subject,
+  chapter,
+  custom;
+
+  static MockKind fromJson(String? v) =>
+      MockKind.values.firstWhere((k) => k.name == v, orElse: () => custom);
+}
+
+/// One section of a mock test (pattern section or subject group).
+@immutable
+class MockSection {
+  const MockSection({
+    required this.name,
+    required this.questions,
+    this.subjectId,
+    this.minutes,
+  });
+
+  final String name;
+  final String? subjectId;
+  final int questions;
+  final int? minutes;
+
+  factory MockSection.fromJson(Map<String, dynamic> json) => MockSection(
+    name: json['name'] as String,
+    subjectId: json['subjectId'] as String?,
+    questions: (json['questions'] as num).toInt(),
+    minutes: (json['minutes'] as num?)?.toInt(),
+  );
+}
+
+/// Mock-test details of a session (never contains answers).
+@immutable
+class MockInfo {
+  const MockInfo({
+    required this.kind,
+    required this.sections,
+    required this.totalMarks,
+    this.patternId,
+    this.difficulty = 'mixed',
+  });
+
+  final MockKind kind;
+  final String? patternId;
+  final String difficulty;
+  final List<MockSection> sections;
+  final double totalMarks;
+
+  factory MockInfo.fromJson(Map<String, dynamic> json) => MockInfo(
+    kind: MockKind.fromJson(json['kind'] as String?),
+    patternId: json['patternId'] as String?,
+    difficulty: json['difficulty'] as String? ?? 'mixed',
+    totalMarks: (json['totalMarks'] as num? ?? 0).toDouble(),
+    sections: (json['sections'] as List<dynamic>? ?? const [])
+        .map((s) => MockSection.fromJson(s as Map<String, dynamic>))
+        .toList(),
+  );
+}
+
+/// Autosaved state of a mock test (resume after an interruption).
+@immutable
+class TestProgress {
+  const TestProgress({
+    this.answers = const {},
+    this.marked = const {},
+    this.visited = const {},
+    this.current = 0,
+    this.remainingSeconds,
+  });
+
+  final Map<String, int> answers;
+  final Set<String> marked;
+  final Set<String> visited;
+  final int current;
+  final int? remainingSeconds;
+
+  factory TestProgress.fromJson(Map<String, dynamic> json) => TestProgress(
+    answers: (json['answers'] as Map<String, dynamic>? ?? const {}).map(
+      (k, v) => MapEntry(k, (v as num).toInt()),
+    ),
+    marked: (json['marked'] as List<dynamic>? ?? const [])
+        .cast<String>()
+        .toSet(),
+    visited: (json['visited'] as List<dynamic>? ?? const [])
+        .cast<String>()
+        .toSet(),
+    current: (json['current'] as num? ?? 0).toInt(),
+    remainingSeconds: (json['remainingSeconds'] as num?)?.toInt(),
+  );
+
+  Map<String, dynamic> toJson() => {
+    'answers': answers,
+    'marked': marked.toList(),
+    'visited': visited.toList(),
+    'current': current,
+    'remainingSeconds': remainingSeconds,
+  };
 }
 
 /// A generated test, returned by `POST /api/v1/questions/generate`.
@@ -50,7 +166,17 @@ class PracticeSession {
     this.isPreview = false,
     this.setId,
     this.questionSource,
+    this.mock,
+    this.progress,
   });
+
+  /// Set for mock tests (kind, sections, marking); null for practice.
+  final MockInfo? mock;
+
+  /// Saved state when a mock test is resumed.
+  final TestProgress? progress;
+
+  bool get isMock => mock != null;
 
   /// Where the questions came from (null for retries / older sets).
   final QuestionSource? questionSource;
@@ -93,6 +219,12 @@ class PracticeSession {
         questionSource: json['questionSource'] == null
             ? null
             : QuestionSource.fromJson(json['questionSource'] as String),
+        mock: json['mock'] == null
+            ? null
+            : MockInfo.fromJson(json['mock'] as Map<String, dynamic>),
+        progress: json['progress'] == null
+            ? null
+            : TestProgress.fromJson(json['progress'] as Map<String, dynamic>),
       );
 }
 
@@ -147,6 +279,18 @@ final class LibrarySetSource extends SessionSource {
       other is LibrarySetSource && other.setId == setId;
   @override
   int get hashCode => setId.hashCode;
+}
+
+/// A session the backend already created (mock test start or resume).
+final class PreparedSource extends SessionSource {
+  const PreparedSource(this.session);
+  final PracticeSession session;
+
+  @override
+  bool operator ==(Object other) =>
+      other is PreparedSource && other.session.sessionId == session.sessionId;
+  @override
+  int get hashCode => session.sessionId.hashCode;
 }
 
 /// Re-attempt of selected questions from an earlier result.

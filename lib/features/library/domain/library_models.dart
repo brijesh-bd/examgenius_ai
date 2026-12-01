@@ -92,7 +92,12 @@ class LibrarySet {
     required this.createdAt,
     this.stats = const SetStats(),
     this.isPreview = false,
+    this.mockKind,
   });
+
+  /// Mock test sets: 'full' | 'subject' | 'chapter' | 'custom'; null = practice set.
+  final String? mockKind;
+  bool get isMock => mockKind != null;
 
   final String id;
 
@@ -130,6 +135,7 @@ class LibrarySet {
     createdAt: DateTime.parse(j['createdAt'] as String).toLocal(),
     stats: SetStats.fromJson((j['stats'] as Map<String, dynamic>?) ?? const {}),
     isPreview: j['isPreview'] as bool? ?? false,
+    mockKind: j['kind'] == 'mock' ? (j['mockKind'] as String? ?? 'custom') : null,
   );
 }
 

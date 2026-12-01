@@ -141,11 +141,58 @@ class TopicStat {
   );
 }
 
+/// Per-subject performance of a mock test (backend `subjectStats`).
+@immutable
+class SubjectStat {
+  const SubjectStat({
+    required this.subjectId,
+    required this.subjectName,
+    required this.total,
+    required this.correct,
+    required this.incorrect,
+    required this.score,
+    required this.maxScore,
+  });
+
+  final String subjectId;
+  final String subjectName;
+  final int total;
+  final int correct;
+  final int incorrect;
+  final double score;
+  final double maxScore;
+
+  int get attempted => correct + incorrect;
+  double get accuracy => attempted == 0 ? 0 : correct / attempted;
+
+  Map<String, dynamic> toJson() => {
+    'subjectId': subjectId,
+    'subjectName': subjectName,
+    'total': total,
+    'correct': correct,
+    'incorrect': incorrect,
+    'score': score,
+    'maxScore': maxScore,
+  };
+
+  factory SubjectStat.fromJson(Map<String, dynamic> json) => SubjectStat(
+    subjectId: json['subjectId'] as String,
+    subjectName: json['subjectName'] as String,
+    total: (json['total'] as num).toInt(),
+    correct: (json['correct'] as num).toInt(),
+    incorrect: (json['incorrect'] as num? ?? 0).toInt(),
+    score: (json['score'] as num? ?? 0).toDouble(),
+    maxScore: (json['maxScore'] as num? ?? 0).toDouble(),
+  );
+}
+
 /// Scorecard returned by the backend. The app displays it; it never
 /// computes scores itself.
 @immutable
 class PracticeResult {
   const PracticeResult({
+    this.subjectStats = const [],
+    this.mockKind,
     required this.resultId,
     required this.sessionId,
     required this.examName,
@@ -188,6 +235,12 @@ class PracticeResult {
   final List<QuestionReview> reviews;
   final List<TopicStat> topicStats;
   final bool autoSubmitted;
+
+  /// Mock tests: subject-wise performance (empty for practice sets).
+  final List<SubjectStat> subjectStats;
+
+  /// Mock tests: 'full' | 'subject' | 'chapter' | 'custom'; null for practice.
+  final String? mockKind;
 
   Duration get averagePerQuestion => total == 0
       ? Duration.zero
@@ -236,6 +289,8 @@ class PracticeResult {
     'autoSubmitted': autoSubmitted,
     'reviews': reviews.map((r) => r.toJson()).toList(),
     'topicStats': topicStats.map((t) => t.toJson()).toList(),
+    'subjectStats': subjectStats.map((s) => s.toJson()).toList(),
+    'mockKind': mockKind,
   };
 
   factory PracticeResult.fromJson(Map<String, dynamic> json) => PracticeResult(
@@ -261,6 +316,10 @@ class PracticeResult {
     topicStats: (json['topicStats'] as List<dynamic>)
         .map((t) => TopicStat.fromJson(t as Map<String, dynamic>))
         .toList(),
+    subjectStats: (json['subjectStats'] as List<dynamic>? ?? const [])
+        .map((s) => SubjectStat.fromJson(s as Map<String, dynamic>))
+        .toList(),
+    mockKind: json['mockKind'] as String?,
   );
 }
 

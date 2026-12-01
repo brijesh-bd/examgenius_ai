@@ -4,22 +4,29 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/utils/l10n_ext.dart';
 
-/// Status of one palette cell.
-enum PaletteStatus { current, answered, notAnswered }
+/// Status of one palette cell (exam-style colours):
+/// green answered · red visited but not answered · purple marked for review ·
+/// grey not visited. The current question gets a ring on top of its colour.
+enum PaletteStatus { answered, notAnswered, marked, notVisited }
 
-/// Numbered grid of all questions: green = answered, grey = not answered,
-/// blue = current. Tap a number to jump to it.
+/// Numbered grid of all questions. Tap a number to jump to it.
 class QuestionPalette extends StatelessWidget {
   const QuestionPalette({
     super.key,
     required this.total,
+    required this.current,
     required this.statusOf,
     required this.onTap,
+    this.answeredMarkedOf,
   });
 
   final int total;
+  final int current;
   final PaletteStatus Function(int index) statusOf;
   final ValueChanged<int> onTap;
+
+  /// Marked for review AND answered (counts as an answer): purple with a tick.
+  final bool Function(int index)? answeredMarkedOf;
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +41,13 @@ class QuestionPalette extends StatelessWidget {
           runSpacing: 10,
           children: [
             for (var i = 0; i < total; i++)
-              _Cell(number: i + 1, status: statusOf(i), onTap: () => onTap(i)),
+              _Cell(
+                number: i + 1,
+                status: statusOf(i),
+                isCurrent: i == current,
+                answered: answeredMarkedOf?.call(i) ?? false,
+                onTap: () => onTap(i),
+              ),
           ],
         ),
       ],
@@ -48,8 +61,7 @@ class PaletteLegend extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    Widget item(PaletteStatus s, String label) => Row(
+    Widget item(PaletteStatus s) => Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         Container(
@@ -61,25 +73,32 @@ class PaletteLegend extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 6),
-        Text(label, style: AppTextStyles.bodySmall),
+        Text(paletteLabel(context, s), style: AppTextStyles.bodySmall),
       ],
     );
     return Wrap(
       spacing: 16,
       runSpacing: 8,
-      children: [
-        item(PaletteStatus.answered, l10n.paletteAnswered),
-        item(PaletteStatus.notAnswered, l10n.paletteNotAnswered),
-        item(PaletteStatus.current, l10n.paletteCurrent),
-      ],
+      children: [for (final s in PaletteStatus.values) item(s)],
     );
   }
 }
 
+String paletteLabel(BuildContext context, PaletteStatus s) {
+  final l10n = context.l10n;
+  return switch (s) {
+    PaletteStatus.answered => l10n.paletteAnswered,
+    PaletteStatus.notAnswered => l10n.paletteNotAnswered,
+    PaletteStatus.marked => l10n.paletteMarked,
+    PaletteStatus.notVisited => l10n.paletteNotVisited,
+  };
+}
+
 Color paletteColor(BuildContext context, PaletteStatus s) => switch (s) {
-  PaletteStatus.current => AppColors.primary,
   PaletteStatus.answered => AppColors.success,
-  PaletteStatus.notAnswered => Theme.of(
+  PaletteStatus.notAnswered => AppColors.error,
+  PaletteStatus.marked => AppColors.accent,
+  PaletteStatus.notVisited => Theme.of(
     context,
   ).colorScheme.surfaceContainerHighest,
 };
@@ -88,37 +107,39 @@ class _Cell extends StatelessWidget {
   const _Cell({
     required this.number,
     required this.status,
+    required this.isCurrent,
+    required this.answered,
     required this.onTap,
   });
 
   final int number;
   final PaletteStatus status;
+  final bool isCurrent;
+  final bool answered;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final color = paletteColor(context, status);
-    final onColor = status == PaletteStatus.notAnswered
+    final onColor = status == PaletteStatus.notVisited
         ? Theme.of(context).colorScheme.onSurfaceVariant
         : AppColors.white;
-    final label = switch (status) {
-      PaletteStatus.current => l10n.paletteCurrent,
-      PaletteStatus.answered => l10n.paletteAnswered,
-      PaletteStatus.notAnswered => l10n.paletteNotAnswered,
-    };
+    final label = [
+      paletteLabel(context, status),
+      if (answered) l10n.paletteAnswered,
+      if (isCurrent) l10n.paletteCurrent,
+    ].join(', ');
     return Semantics(
       button: true,
+      selected: isCurrent,
       label: '${l10n.questionNumber(number)}, $label',
       child: ExcludeSemantics(
         child: Material(
           color: color,
           shape: CircleBorder(
-            side: status == PaletteStatus.current
-                ? BorderSide(
-                    color: AppColors.primary.withValues(alpha: 0.35),
-                    width: 4,
-                  )
+            side: isCurrent
+                ? const BorderSide(color: AppColors.primary, width: 3)
                 : BorderSide.none,
           ),
           child: InkWell(
@@ -126,11 +147,24 @@ class _Cell extends StatelessWidget {
             onTap: onTap,
             child: SizedBox.square(
               dimension: 48,
-              child: Center(
-                child: Text(
-                  '$number',
-                  style: AppTextStyles.labelBold.copyWith(color: onColor),
-                ),
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  Text(
+                    '$number',
+                    style: AppTextStyles.labelBold.copyWith(color: onColor),
+                  ),
+                  if (answered)
+                    const Positioned(
+                      right: 6,
+                      bottom: 6,
+                      child: Icon(
+                        Icons.check_circle,
+                        size: 14,
+                        color: AppColors.success,
+                      ),
+                    ),
+                ],
               ),
             ),
           ),
@@ -145,8 +179,11 @@ class _Cell extends StatelessWidget {
 Future<void> showQuestionPaletteSheet(
   BuildContext context, {
   required int total,
+  required int current,
   required PaletteStatus Function(int index) statusOf,
   required ValueChanged<int> onTap,
+  bool Function(int index)? answeredMarkedOf,
+  Widget? summary,
 }) {
   return showModalBottomSheet<void>(
     context: context,
@@ -166,10 +203,13 @@ Future<void> showQuestionPaletteSheet(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(context.l10n.questionPalette, style: AppTextStyles.h3),
+              if (summary != null) ...[const SizedBox(height: 8), summary],
               const SizedBox(height: 14),
               QuestionPalette(
                 total: total,
+                current: current,
                 statusOf: statusOf,
+                answeredMarkedOf: answeredMarkedOf,
                 onTap: (i) {
                   Navigator.of(sheetContext).pop();
                   onTap(i);

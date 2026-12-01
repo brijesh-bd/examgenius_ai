@@ -2360,4 +2360,424 @@ class AppLocalizationsEn extends AppLocalizations {
   String notesProgressCount(int done, int total) {
     return '$done / $total generated';
   }
+
+  @override
+  String get setDateLabel => 'Date';
+
+  @override
+  String get setScoreLabel => 'Score';
+
+  @override
+  String scoreWithAttempts(String score, String max, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Attempts',
+      one: '1 Attempt',
+    );
+    return '$score/$max ($_temp0)';
+  }
+
+  @override
+  String get paletteMarked => 'Marked for Review';
+
+  @override
+  String get paletteNotVisited => 'Not Visited';
+
+  @override
+  String paletteSummary(int answered, int total, int marked) {
+    return '$answered/$total answered · $marked marked';
+  }
+
+  @override
+  String get markForReview => 'Mark for Review';
+
+  @override
+  String get unmarkReview => 'Unmark';
+
+  @override
+  String get reportQuestion => 'Report question';
+
+  @override
+  String get reportSent => 'Thanks — this question was sent for review.';
+
+  @override
+  String get reportWrongAnswer => 'The answer seems wrong';
+
+  @override
+  String get reportUnclear => 'The question is unclear';
+
+  @override
+  String get reportWrongLanguage => 'Wrong language';
+
+  @override
+  String get reportWrongTopic => 'Not from this chapter';
+
+  @override
+  String get reportDuplicate => 'Repeated question';
+
+  @override
+  String get reportOther => 'Something else';
+
+  @override
+  String get subjectWisePerformance => 'Subject-wise performance';
+
+  @override
+  String subjectStatLine(
+    int correct,
+    int incorrect,
+    int skipped,
+    int accuracy,
+  ) {
+    return '$correct correct · $incorrect wrong · $skipped skipped · $accuracy% accuracy';
+  }
+
+  @override
+  String get mockExam => 'Examination';
+
+  @override
+  String get mockLanguage => 'Language';
+
+  @override
+  String get mockFullLength => 'Full-Length Mock Test';
+
+  @override
+  String get mockFullLengthSub =>
+      'The complete exam, as per the official pattern';
+
+  @override
+  String get mockSubjectWise => 'Subject-Wise Test';
+
+  @override
+  String get mockSubjectWiseSub => 'All chapters of one subject';
+
+  @override
+  String get mockChapterWise => 'Chapter-Wise Test';
+
+  @override
+  String get mockChapterWiseSub => 'Focus on one chapter';
+
+  @override
+  String get mockCustom => 'Custom Test';
+
+  @override
+  String get mockCustomSub => 'Choose subjects, chapters, questions and time';
+
+  @override
+  String mockAvailable(int count) {
+    return '$count approved questions available';
+  }
+
+  @override
+  String mockPatternLine(int questions, int minutes, String marks) {
+    return '$questions questions · $minutes min · $marks marks';
+  }
+
+  @override
+  String mockSectionLine(int questions, int available) {
+    return '$questions Q · $available available';
+  }
+
+  @override
+  String mockMarking(String marks, String negative) {
+    return '+$marks / −$negative per question';
+  }
+
+  @override
+  String get mockPatternUnverified =>
+      'The official pattern for this exam could not be verified yet, so the full-length test is off. Subject-wise, chapter-wise and custom tests are available.';
+
+  @override
+  String get mockPatternUnmapped =>
+      'Part of this exam pattern (for example a branch paper) is not in the syllabus yet, so the full-length test is off.';
+
+  @override
+  String get mockNoPattern =>
+      'No official pattern is set up for this exam yet. Use subject-wise, chapter-wise or custom tests.';
+
+  @override
+  String get mockPatternNotReady =>
+      'Some sections do not have enough approved questions yet. A full-length test is never started with fewer questions.';
+
+  @override
+  String get mockStartTest => 'Start Test';
+
+  @override
+  String get mockStarting => 'Preparing your test…';
+
+  @override
+  String get mockResumeTitle => 'Unfinished mock test';
+
+  @override
+  String get mockResumeBody =>
+      'Continue where you left off. Your answers were saved.';
+
+  @override
+  String get mockResume => 'Resume';
+
+  @override
+  String get mockRecent => 'Recent mock tests';
+
+  @override
+  String get mockHistory => 'Test history';
+
+  @override
+  String get mockRetake => 'Retake';
+
+  @override
+  String get mockNotAttempted => 'Not attempted';
+
+  @override
+  String mockScore(String score, String max) {
+    return 'Score $score/$max';
+  }
+
+  @override
+  String get mockSelectSubject => 'Select subject';
+
+  @override
+  String get mockSelectSubjects => 'Select subjects';
+
+  @override
+  String get mockSelectChapter => 'Select chapter';
+
+  @override
+  String get mockSelectChaptersOptional =>
+      'Chapters (optional — leave empty for whole subjects)';
+
+  @override
+  String get mockMixed => 'Mixed';
+
+  @override
+  String get mockQuestionCount => 'Number of questions';
+
+  @override
+  String get mockDuration => 'Duration';
+
+  @override
+  String mockMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String mockSelectionAvailable(int count) {
+    return '$count approved questions match';
+  }
+
+  @override
+  String get mockInsufficientTitle => 'Not enough questions';
+
+  @override
+  String mockInsufficientBody(int available, int requested) {
+    return 'Only $available approved questions match your selection (you asked for $requested). The shared bank grows as students generate questions that pass review.';
+  }
+
+  @override
+  String mockStartWith(int count) {
+    return 'Start with $count questions';
+  }
+
+  @override
+  String get mockTryOther => 'Choose another test';
+
+  @override
+  String get mockNoQuestionsYet =>
+      'No approved questions for this exam in this language yet. Generate practice questions first — good questions join the shared bank after review.';
+
+  @override
+  String get mockGeneratePractice => 'Generate practice questions';
+
+  @override
+  String get mockFullConfirmTitle => 'Start full-length test?';
+
+  @override
+  String mockFullConfirmBody(int questions, int minutes) {
+    return '$questions questions, $minutes minutes. The timer starts now and the test submits automatically when time is up.';
+  }
+
+  @override
+  String mockPatternSource(String note) {
+    return 'Source: $note';
+  }
+
+  @override
+  String get mockCancel => 'Cancel';
+
+  @override
+  String get navRevision => 'Revision';
+
+  @override
+  String get mockMarkingUnverified =>
+      'The section pattern is official, but the marking scheme has not been verified from the notification yet, so the full-length test is off. Subject-wise, chapter-wise and custom tests are available.';
+
+  @override
+  String get revisionSearchHint => 'Search chapters and revision content';
+
+  @override
+  String get revisionNoSyllabus =>
+      'No syllabus is available for this exam yet.';
+
+  @override
+  String get revisionRecent => 'Recently viewed';
+
+  @override
+  String get revisionBookmarked => 'Bookmarked';
+
+  @override
+  String get revisionAll => 'All';
+
+  @override
+  String get revisionSubjects => 'Subjects';
+
+  @override
+  String revisionProgress(int revised, int total) {
+    return '$revised/$total chapters revised';
+  }
+
+  @override
+  String get revisionRevised => 'Revised';
+
+  @override
+  String get revisionReady => 'Ready to read';
+
+  @override
+  String get revisionNotReadyShort => 'Prepare on first open';
+
+  @override
+  String get revisionNoResults => 'Nothing found. Try another word.';
+
+  @override
+  String get revisionLibraryEmpty =>
+      'No revision chapters yet. Open any chapter in Quick Revision and it appears here.';
+
+  @override
+  String get revisionBookmark => 'Bookmark chapter';
+
+  @override
+  String get revisionRemoveBookmark => 'Remove bookmark';
+
+  @override
+  String get revisionNotReadyTitle =>
+      'Revision for this chapter is not ready yet';
+
+  @override
+  String get revisionNotReadyBody =>
+      'Prepare it now: it is written for this chapter and subject, checked automatically, and then shared with every student — next time it opens instantly.';
+
+  @override
+  String get revisionNotPublished =>
+      'The revision could not be prepared completely, so nothing was published. Please try again.';
+
+  @override
+  String get revisionPrepare => 'Prepare revision';
+
+  @override
+  String get revisionPreparing => 'Preparing your revision…';
+
+  @override
+  String get revisionPreparingHint =>
+      'Writing and checking formulas, examples and key points. This can take a minute.';
+
+  @override
+  String get revisionReviewed => 'Reviewed';
+
+  @override
+  String get revisionAutoChecked => 'Automatically checked';
+
+  @override
+  String get revisionMarkRevised => 'Mark chapter as revised';
+
+  @override
+  String get revisionRevisedDone => 'Revised — tap to undo';
+
+  @override
+  String revisionLibraryTitle(String category) {
+    return '$category Quick Revision';
+  }
+
+  @override
+  String revisionCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count chapters',
+      one: '1 chapter',
+      zero: 'No chapters',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get revOverview => 'Chapter overview';
+
+  @override
+  String get revDefinitions => 'Important definitions';
+
+  @override
+  String get revConcepts => 'Key concepts and rules';
+
+  @override
+  String get revRules => 'Grammar rules';
+
+  @override
+  String get revFormulas => 'Important formulas';
+
+  @override
+  String get revReactions => 'Important reactions';
+
+  @override
+  String get revSolvedExamples => 'Solved examples';
+
+  @override
+  String get revDifferences => 'Important differences';
+
+  @override
+  String get revDiagram => 'Labelled diagram';
+
+  @override
+  String get revImportantFacts => 'Important facts';
+
+  @override
+  String get revVocabulary => 'Vocabulary';
+
+  @override
+  String get revTricks => 'Tricks and shortcuts';
+
+  @override
+  String get revConfusions => 'Commonly confused';
+
+  @override
+  String get revMistakes => 'Common mistakes';
+
+  @override
+  String get revExamPoints => 'Exam-oriented points';
+
+  @override
+  String get revLastMinute => 'Last-minute revision';
+
+  @override
+  String get revQuiz => 'Rapid revision quiz';
+
+  @override
+  String revQuizScore(int correct, int answered) {
+    return '$correct of $answered correct';
+  }
+
+  @override
+  String get revMeaning => 'Meaning';
+
+  @override
+  String get revSymbols => 'Symbols';
+
+  @override
+  String get revConditions => 'Conditions';
+
+  @override
+  String get revExample => 'Example';
+
+  @override
+  String get revAnswer => 'Answer';
+
+  @override
+  String get revShortcut => 'Shortcut';
 }

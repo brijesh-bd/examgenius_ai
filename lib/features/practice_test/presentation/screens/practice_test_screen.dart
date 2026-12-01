@@ -16,6 +16,9 @@ import '../../domain/practice_models.dart';
 import '../../../subscription/domain/subscription_models.dart';
 import '../../../subscription/presentation/providers/subscription_providers.dart';
 import '../../../subscription/presentation/widgets/upgrade_sheet.dart';
+import '../../../mock_test/domain/mock_test_models.dart';
+import '../../../mock_test/presentation/providers/mock_test_providers.dart';
+import '../../../mock_test/presentation/widgets/mock_widgets.dart';
 import '../providers/practice_providers.dart';
 import '../widgets/practice_question_card.dart';
 import '../widgets/question_palette.dart';
@@ -36,6 +39,7 @@ class PracticeTestScreen extends ConsumerWidget {
     GenerateSource(:final request) => request.examName,
     RetrySource(:final result) => result.examName,
     LibrarySetSource(:final examName) => examName,
+    PreparedSource(:final session) => session.examName,
   };
 
   @override
@@ -255,18 +259,83 @@ class _TestViewState extends ConsumerState<_TestView> {
 
   void _openPalette(PracticeTestState state) {
     final controller = ref.read(practiceTestProvider(session).notifier);
+    final l10n = context.l10n;
     showQuestionPaletteSheet(
       context,
       total: state.total,
+      current: state.current,
       statusOf: (i) {
         final st = ref.read(practiceTestProvider(session));
-        if (i == st.current) return PaletteStatus.current;
-        return st.isAnswered(i)
-            ? PaletteStatus.answered
-            : PaletteStatus.notAnswered;
+        if (st.isMarked(i)) return PaletteStatus.marked;
+        if (st.isAnswered(i)) return PaletteStatus.answered;
+        return st.isVisited(i) || i == st.current
+            ? PaletteStatus.notAnswered
+            : PaletteStatus.notVisited;
       },
+      answeredMarkedOf: (i) {
+        final st = ref.read(practiceTestProvider(session));
+        return st.isMarked(i) && st.isAnswered(i);
+      },
+      summary: Text(
+        l10n.paletteSummary(
+          state.answeredCount,
+          state.total,
+          state.markedCount,
+        ),
+        style: AppTextStyles.bodySmall,
+      ),
       onTap: controller.goTo,
     );
+  }
+
+  /// Mock tests: report a doubtful question (wrong key, unclear, ...).
+  Future<void> _report(PracticeTestState state) async {
+    final l10n = context.l10n;
+    final reason = await showModalBottomSheet<ReportReason>(
+      context: context,
+      showDragHandle: true,
+      builder: (c) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+              child: Text(l10n.reportQuestion, style: AppTextStyles.h3),
+            ),
+            for (final r in ReportReason.values)
+              ListTile(
+                title: Text(reportReasonText(l10n, r)),
+                onTap: () => Navigator.pop(c, r),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (reason == null || !mounted) return;
+    try {
+      await ref
+          .read(mockTestRepositoryProvider)
+          .report(
+            sessionId: session.sessionId,
+            questionId: state.question.id,
+            reason: reason,
+          );
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          behavior: SnackBarBehavior.floating,
+          content: Text(l10n.reportSent),
+        ),
+      );
+    } on Object catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          behavior: SnackBarBehavior.floating,
+          content: Text(apiErrorText(l10n, e)),
+        ),
+      );
+    }
   }
 
   @override
@@ -332,6 +401,12 @@ class _TestViewState extends ConsumerState<_TestView> {
             icon: const Icon(Icons.grid_view_rounded),
             onPressed: () => _openPalette(state),
           ),
+          if (session.isMock)
+            IconButton(
+              tooltip: l10n.reportQuestion,
+              icon: const Icon(Icons.flag_outlined),
+              onPressed: state.locked ? null : () => _report(state),
+            ),
         ],
       ),
       body: SafeArea(
@@ -398,12 +473,23 @@ class _TestViewState extends ConsumerState<_TestView> {
                             ),
                             const Spacer(),
                             TextButton.icon(
-                              onPressed: () => _openPalette(state),
-                              icon: const Icon(
-                                Icons.grid_view_rounded,
+                              onPressed: state.locked
+                                  ? null
+                                  : controller.toggleMark,
+                              style: TextButton.styleFrom(
+                                foregroundColor: AppColors.accent,
+                              ),
+                              icon: Icon(
+                                state.isMarked(state.current)
+                                    ? Icons.bookmark_rounded
+                                    : Icons.bookmark_border_rounded,
                                 size: 18,
                               ),
-                              label: Text(l10n.questionPalette),
+                              label: Text(
+                                state.isMarked(state.current)
+                                    ? l10n.unmarkReview
+                                    : l10n.markForReview,
+                              ),
                             ),
                           ],
                         ),
@@ -444,7 +530,8 @@ class _BottomBar extends StatelessWidget {
     final l10n = context.l10n;
     final scheme = Theme.of(context).colorScheme;
     final left = state.total - state.answeredCount;
-    final canSubmit = state.allAnswered && !state.timeUp;
+    final canSubmit = state.canSubmit;
+    final mock = state.session.isMock;
 
     return Material(
       elevation: 8,
@@ -488,10 +575,20 @@ class _BottomBar extends StatelessWidget {
             ),
             const SizedBox(height: 10),
             Text(
-              canSubmit ? l10n.allAnsweredReady : l10n.answerAllToSubmit(left),
+              mock
+                  ? l10n.paletteSummary(
+                      state.answeredCount,
+                      state.total,
+                      state.markedCount,
+                    )
+                  : canSubmit
+                  ? l10n.allAnsweredReady
+                  : l10n.answerAllToSubmit(left),
               textAlign: TextAlign.center,
               style: AppTextStyles.caption.copyWith(
-                color: canSubmit ? AppColors.success : scheme.onSurfaceVariant,
+                color: canSubmit && !mock
+                    ? AppColors.success
+                    : scheme.onSurfaceVariant,
               ),
             ),
             const SizedBox(height: 6),

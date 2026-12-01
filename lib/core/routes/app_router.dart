@@ -36,6 +36,12 @@ import '../../features/study_notes/presentation/screens/revision_screens.dart';
 import '../../features/study_notes/presentation/screens/outline_screen.dart';
 import '../../features/study_notes/presentation/screens/section_reader_screen.dart';
 import '../../features/study_notes/domain/note_outline.dart';
+import '../../features/mock_test/presentation/screens/mock_setup_screen.dart';
+import '../../features/mock_test/presentation/screens/mock_test_dashboard_screen.dart';
+import '../../features/quick_revision/domain/revision_models.dart';
+import '../../features/quick_revision/presentation/screens/quick_revision_screen.dart';
+import '../../features/quick_revision/presentation/screens/revision_library_screen.dart';
+import '../../features/quick_revision/presentation/screens/revision_reader_screen.dart';
 import 'app_routes.dart';
 
 final _rootKey = GlobalKey<NavigatorState>(debugLabel: 'root');
@@ -130,6 +136,32 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           source: s.extra is LibrarySetSource
               ? s.extra as LibrarySetSource
               : null,
+        ),
+      ),
+      GoRoute(path: AppRoutes.analytics, redirect: (_, _) => AppRoutes.revision),
+      GoRoute(
+        path: AppRoutes.revisionRead,
+        parentNavigatorKey: _rootKey,
+        builder: (_, s) => RevisionReaderScreen(
+          revisionKey: s.extra is RevisionKey ? s.extra as RevisionKey : null,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.mockTests,
+        parentNavigatorKey: _rootKey,
+        builder: (_, _) => const MockTestDashboardScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.mockSetup,
+        parentNavigatorKey: _rootKey,
+        builder: (_, s) =>
+            MockSetupScreen(kind: s.extra is MockKind ? s.extra as MockKind : null),
+      ),
+      GoRoute(
+        path: AppRoutes.mockTest,
+        parentNavigatorKey: _rootKey,
+        builder: (_, s) => PracticeTestScreen(
+          source: s.extra is PreparedSource ? s.extra as PreparedSource : null,
         ),
       ),
       GoRoute(
@@ -276,6 +308,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                 builder: (_, _) => const LibraryScreen(),
                 routes: [
                   GoRoute(
+                    path: AppRoutes.libraryRevision,
+                    builder: (_, s) => RevisionLibraryScreen(
+                      category: s.pathParameters['category'] ?? '',
+                    ),
+                  ),
+                  GoRoute(
                     path: AppRoutes.libraryNotes,
                     builder: (_, s) => CategoryNotesScreen(
                       category: s.pathParameters['category'] ?? '',
@@ -291,10 +329,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               ),
             ],
           ),
-          _branch(
-            AppRoutes.analytics,
-            const PlaceholderTab(tab: ShellTab.analytics),
-          ),
+          _branch(AppRoutes.revision, const QuickRevisionHomeScreen()),
         ],
       ),
     ],

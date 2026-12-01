@@ -92,6 +92,9 @@ abstract final class AppColors {
     colors: [primary, accent],
   );
 
+  /// Library set card button colour.
+  static const Color libraryIndigo = Color(0xFF4338CA);
+
   static const LinearGradient aiBadgeGradient = LinearGradient(
     colors: [accentLight, accent],
   );

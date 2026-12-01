@@ -10,7 +10,12 @@ abstract final class AppRoutes {
 
   static const home = '/home';
   static const practice = '/practice';
+  /// Old Analytics tab path: redirects to Quick Revision (analytics data is kept on the server).
   static const analytics = '/analytics';
+
+  /// Quick Revision tab; the reader takes a RevisionKey as extra.
+  static const revision = '/revision';
+  static const revisionRead = '/revision/read';
   static const profile = '/profile';
 
   /// Placeholder for modules scheduled in later phases.
@@ -52,8 +57,18 @@ abstract final class AppRoutes {
   static const libraryNotes = 'notes/:category';
   static String libraryNotesFor(String category) => '/saved/notes/$category';
 
+  /// My Library → Quick Revision of one category, e.g. `/saved/revision/ssc`.
+  static const libraryRevision = 'revision/:category';
+  static String libraryRevisionFor(String category) => '/saved/revision/$category';
+
   /// Practice Again on a Library set; a LibrarySetSource is passed as `extra`.
   static const libraryPractice = '/practice/set';
+
+  /// Universal mock tests (any exam). Setup takes a MockKind as extra; the
+  /// test route takes a PreparedSource (session already created).
+  static const mockTests = '/mock';
+  static const mockSetup = '/mock/setup';
+  static const mockTest = '/mock/test';
 
   // ── AI Study Notes ──
   /// Category picker (Home → AI Study Notes).

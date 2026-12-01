@@ -9,6 +9,7 @@ import '../../../../core/network/api_client.dart';
 import '../../../../core/network/api_config.dart';
 import '../../../../localization/settings_providers.dart';
 import '../../../library/presentation/providers/library_providers.dart';
+import '../../../mock_test/presentation/providers/mock_test_providers.dart';
 import '../../data/api_practice_repository.dart';
 import '../../data/mock_practice_repository.dart';
 import '../../domain/practice_models.dart';
@@ -41,6 +42,7 @@ final practiceSessionProvider = FutureProvider.autoDispose
           result,
           questionIds,
         ),
+        PreparedSource(:final session) => Future.value(session),
       };
     });
 
@@ -62,6 +64,8 @@ class PracticeTestState {
     required this.session,
     this.current = 0,
     this.answers = const {},
+    this.marked = const {},
+    this.visited = const {},
     this.remaining,
     this.timeUp = false,
     this.submitting = false,
@@ -76,6 +80,12 @@ class PracticeTestState {
 
   /// questionId → selected option index.
   final Map<String, int> answers;
+
+  /// Question ids marked for review.
+  final Set<String> marked;
+
+  /// Question ids the student has opened.
+  final Set<String> visited;
 
   /// Time left, or `null` for an untimed test.
   final Duration? remaining;
@@ -102,12 +112,21 @@ class PracticeTestState {
   int? get selected => answers[question.id];
   bool isAnswered(int index) =>
       answers.containsKey(session.questions[index].id);
+  bool isMarked(int index) => marked.contains(session.questions[index].id);
+  bool isVisited(int index) => visited.contains(session.questions[index].id);
+  int get markedCount => marked.length;
+
+  /// Mock tests can be submitted at any time (like the real exam); practice
+  /// sets keep the rule that every question must be answered.
+  bool get canSubmit => !timeUp && (session.isMock ? total > 0 : allAnswered);
   bool get isFirst => current == 0;
   bool get isLast => current == total - 1;
 
   PracticeTestState copyWith({
     int? current,
     Map<String, int>? answers,
+    Set<String>? marked,
+    Set<String>? visited,
     Duration? remaining,
     bool? timeUp,
     bool? submitting,
@@ -118,6 +137,8 @@ class PracticeTestState {
     session: session,
     current: current ?? this.current,
     answers: answers ?? this.answers,
+    marked: marked ?? this.marked,
+    visited: visited ?? this.visited,
     remaining: remaining ?? this.remaining,
     timeUp: timeUp ?? this.timeUp,
     submitting: submitting ?? this.submitting,
@@ -132,16 +153,68 @@ class PracticeTestController extends Notifier<PracticeTestState> {
 
   final PracticeSession session;
   Timer? _ticker;
+  Timer? _autosave;
   final _stopwatch = Stopwatch()..start();
 
   @override
   PracticeTestState build() {
-    ref.onDispose(() => _ticker?.cancel());
-    final limit = session.timeLimit;
+    ref.onDispose(() {
+      _ticker?.cancel();
+      // Leaving mid-test: save once more so it can be resumed.
+      if (_autosave?.isActive ?? false) {
+        _autosave!.cancel();
+        _saveNow();
+      }
+    });
+    final saved = session.progress;
+    final limit = saved?.remainingSeconds != null
+        ? Duration(seconds: saved!.remainingSeconds!)
+        : session.timeLimit;
     if (limit != null) {
       _ticker = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
     }
-    return PracticeTestState(session: session, remaining: limit);
+    final ids = session.questions.map((q) => q.id).toSet();
+    final start = (saved?.current ?? 0).clamp(0, session.questions.length - 1);
+    return PracticeTestState(
+      session: session,
+      remaining: limit,
+      current: session.questions.isEmpty ? 0 : start,
+      answers: {
+        for (final e in (saved?.answers ?? const <String, int>{}).entries)
+          if (ids.contains(e.key)) e.key: e.value,
+      },
+      marked: (saved?.marked ?? const <String>{}).intersection(ids),
+      visited: {
+        ...(saved?.visited ?? const <String>{}).intersection(ids),
+        if (session.questions.isNotEmpty) session.questions[start].id,
+      },
+    );
+  }
+
+  /// Mock tests: save answers / marks / time a moment after each change
+  /// (and every 30 s of the clock), so an interrupted test can be resumed.
+  void _scheduleSave() {
+    if (!session.isMock || state.locked) return;
+    _autosave?.cancel();
+    _autosave = Timer(const Duration(seconds: 2), _saveNow);
+  }
+
+  void _saveNow() {
+    if (!session.isMock || state.result != null) return;
+    final st = state;
+    ref
+        .read(mockTestRepositoryProvider)
+        .saveProgress(
+          session.sessionId,
+          TestProgress(
+            answers: st.answers,
+            marked: st.marked,
+            visited: st.visited,
+            current: st.current,
+            remainingSeconds: st.remaining?.inSeconds,
+          ),
+        )
+        .catchError((Object _) {}); // best effort; the next change retries
   }
 
   void _tick() {
@@ -153,6 +226,7 @@ class PracticeTestController extends Notifier<PracticeTestState> {
       state = state.copyWith(remaining: Duration.zero, timeUp: true);
     } else {
       state = state.copyWith(remaining: next);
+      if (next.inSeconds % 30 == 0) _scheduleSave();
     }
   }
 
@@ -162,6 +236,7 @@ class PracticeTestController extends Notifier<PracticeTestState> {
     state = state.copyWith(
       answers: {...state.answers, state.question.id: optionIndex},
     );
+    _scheduleSave();
   }
 
   /// Removes the answer for the current question.
@@ -170,11 +245,26 @@ class PracticeTestController extends Notifier<PracticeTestState> {
     state = state.copyWith(
       answers: {...state.answers}..remove(state.question.id),
     );
+    _scheduleSave();
+  }
+
+  /// Mark / unmark the current question for review.
+  void toggleMark() {
+    if (state.locked) return;
+    final id = state.question.id;
+    final marked = {...state.marked};
+    if (!marked.remove(id)) marked.add(id);
+    state = state.copyWith(marked: marked);
+    _scheduleSave();
   }
 
   void goTo(int index) {
     if (index < 0 || index >= state.total) return;
-    state = state.copyWith(current: index);
+    state = state.copyWith(
+      current: index,
+      visited: {...state.visited, state.session.questions[index].id},
+    );
+    _scheduleSave();
   }
 
   void next() => goTo(state.current + 1);
@@ -186,6 +276,7 @@ class PracticeTestController extends Notifier<PracticeTestState> {
   Future<void> submit({bool auto = false}) async {
     if (state.submitting || state.result != null) return;
     _ticker?.cancel();
+    _autosave?.cancel();
     _stopwatch.stop();
     state = state.copyWith(submitting: true, clearError: true);
     final limit = session.timeLimit;

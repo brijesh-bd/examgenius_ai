@@ -55,6 +55,14 @@ class PracticeResultScreen extends StatelessWidget {
                     const SizedBox(height: 16),
                     _TimeRow(result: r),
                     const SizedBox(height: 16),
+                    if (r.subjectStats.isNotEmpty) ...[
+                      _Section(
+                        icon: Icons.view_list_rounded,
+                        title: l10n.subjectWisePerformance,
+                        child: _SubjectStats(stats: r.subjectStats),
+                      ),
+                      const SizedBox(height: 16),
+                    ],
                     _PerformanceSection(result: r),
                     const SizedBox(height: 20),
                     _Actions(result: r),
@@ -585,6 +593,71 @@ class _Section extends StatelessWidget {
           child,
         ],
       ),
+    );
+  }
+}
+
+/// Mock tests: marks and accuracy per subject / section.
+class _SubjectStats extends StatelessWidget {
+  const _SubjectStats({required this.stats});
+  final List<SubjectStat> stats;
+
+  static String _num(double v) =>
+      v == v.roundToDouble() ? v.toStringAsFixed(0) : v.toStringAsFixed(2);
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final scheme = Theme.of(context).colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final s in stats)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        s.subjectName,
+                        style: AppTextStyles.labelBold,
+                      ),
+                    ),
+                    Text(
+                      '${_num(s.score)} / ${_num(s.maxScore)}',
+                      style: AppTextStyles.labelBold,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(6),
+                  child: LinearProgressIndicator(
+                    value: s.total == 0 ? 0 : s.correct / s.total,
+                    minHeight: 8,
+                    color: AppColors.success,
+                    backgroundColor: scheme.surfaceContainerHighest,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  l10n.subjectStatLine(
+                    s.correct,
+                    s.incorrect,
+                    s.total - s.attempted,
+                    (s.accuracy * 100).round(),
+                  ),
+                  style: AppTextStyles.caption.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
+      ],
     );
   }
 }

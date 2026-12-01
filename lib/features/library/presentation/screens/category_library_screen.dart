@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/network/api_error_text.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/utils/l10n_ext.dart';
@@ -37,6 +38,9 @@ class _CategoryLibraryScreenState extends ConsumerState<CategoryLibraryScreen> {
 
   String get _cat => widget.category;
 
+  /// Category icon + colour for the set cards (set in build).
+  ({IconData icon, Color color, String label, String shortLabel})? _style;
+
   @override
   void dispose() {
     _debounce?.cancel();
@@ -62,6 +66,7 @@ class _CategoryLibraryScreenState extends ConsumerState<CategoryLibraryScreen> {
     final l10n = context.l10n;
     final catalog = ref.watch(examCatalogProvider).value;
     final category = catalog?.where((c) => c.id == _cat).firstOrNull;
+    _style = category == null ? null : categoryStyle(context, category);
     final label = category == null
         ? _cat
         : categoryStyle(context, category).shortLabel;
@@ -209,6 +214,8 @@ class _CategoryLibraryScreenState extends ConsumerState<CategoryLibraryScreen> {
             child: LibrarySetCard(
               key: ValueKey(set.id),
               set: set,
+              icon: _style?.icon ?? Icons.menu_book_rounded,
+              color: _style?.color ?? AppColors.accent,
               onReview: () => reviewLibrarySet(context, ref, set),
               onPracticeAgain: () => practiceLibrarySet(context, set),
               onHistory: () => openLibraryHistory(context, ref, set),

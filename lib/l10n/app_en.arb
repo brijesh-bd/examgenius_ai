@@ -1426,20 +1426,65 @@
   },
   "notesSelectionTitle": "Your selection",
   "notesSelTopics": "Topics: {n}",
-  "@notesSelTopics": {"placeholders":{"n":{"type":"int"}}},
+  "@notesSelTopics": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "notesSelSubtopics": "Subtopics: {n}",
-  "@notesSelSubtopics": {"placeholders":{"n":{"type":"int"}}},
+  "@notesSelSubtopics": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "notesSelMicro": "Micro-topics: {n}",
-  "@notesSelMicro": {"placeholders":{"n":{"type":"int"}}},
+  "@notesSelMicro": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "notesSelClear": "Clear selection",
   "notesSelTooMany": "Select up to {max} at a time: each one is a separate set of notes.",
-  "@notesSelTooMany": {"placeholders":{"max":{"type":"int"}}},
+  "@notesSelTooMany": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "notesGenerateForN": "Generate notes for {n} topics",
-  "@notesGenerateForN": {"placeholders":{"n":{"type":"int"}}},
+  "@notesGenerateForN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "notesBatchProgress": "Generating {done} of {total}…",
-  "@notesBatchProgress": {"placeholders":{"done":{"type":"int"},"total":{"type":"int"}}},
+  "@notesBatchProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "notesBatchRetry": "Retry failed ({n})",
-  "@notesBatchRetry": {"placeholders":{"n":{"type":"int"}}},
+  "@notesBatchRetry": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "notesBatchAllDone": "Notes for all selected topics are saved",
   "notesBatchOpen": "Open",
   "noteStatusGenerated": "Generated",
@@ -1447,5 +1492,161 @@
   "noteStatusFailed": "Failed",
   "noteStatusNotGenerated": "Not generated",
   "notesProgressCount": "{done} / {total} generated",
-  "@notesProgressCount": {"placeholders":{"done":{"type":"int"},"total":{"type":"int"}}}
+  "@notesProgressCount": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "setDateLabel": "Date",
+  "setScoreLabel": "Score",
+  "scoreWithAttempts": "{score}/{max} ({count, plural, =1{1 Attempt} other{{count} Attempts}})",
+  "@scoreWithAttempts": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "paletteMarked": "Marked for Review",
+  "paletteNotVisited": "Not Visited",
+  "paletteSummary": "{answered}/{total} answered · {marked} marked",
+  "@paletteSummary": {"placeholders":{"answered":{"type":"int"},"total":{"type":"int"},"marked":{"type":"int"}}},
+  "markForReview": "Mark for Review",
+  "unmarkReview": "Unmark",
+  "reportQuestion": "Report question",
+  "reportSent": "Thanks — this question was sent for review.",
+  "reportWrongAnswer": "The answer seems wrong",
+  "reportUnclear": "The question is unclear",
+  "reportWrongLanguage": "Wrong language",
+  "reportWrongTopic": "Not from this chapter",
+  "reportDuplicate": "Repeated question",
+  "reportOther": "Something else",
+  "subjectWisePerformance": "Subject-wise performance",
+  "subjectStatLine": "{correct} correct · {incorrect} wrong · {skipped} skipped · {accuracy}% accuracy",
+  "@subjectStatLine": {"placeholders":{"correct":{"type":"int"},"incorrect":{"type":"int"},"skipped":{"type":"int"},"accuracy":{"type":"int"}}},
+  "mockExam": "Examination",
+  "mockLanguage": "Language",
+  "mockFullLength": "Full-Length Mock Test",
+  "mockFullLengthSub": "The complete exam, as per the official pattern",
+  "mockSubjectWise": "Subject-Wise Test",
+  "mockSubjectWiseSub": "All chapters of one subject",
+  "mockChapterWise": "Chapter-Wise Test",
+  "mockChapterWiseSub": "Focus on one chapter",
+  "mockCustom": "Custom Test",
+  "mockCustomSub": "Choose subjects, chapters, questions and time",
+  "mockAvailable": "{count} approved questions available",
+  "@mockAvailable": {"placeholders":{"count":{"type":"int"}}},
+  "mockPatternLine": "{questions} questions · {minutes} min · {marks} marks",
+  "@mockPatternLine": {"placeholders":{"questions":{"type":"int"},"minutes":{"type":"int"},"marks":{"type":"String"}}},
+  "mockSectionLine": "{questions} Q · {available} available",
+  "@mockSectionLine": {"placeholders":{"questions":{"type":"int"},"available":{"type":"int"}}},
+  "mockMarking": "+{marks} / −{negative} per question",
+  "@mockMarking": {"placeholders":{"marks":{"type":"String"},"negative":{"type":"String"}}},
+  "mockPatternUnverified": "The official pattern for this exam could not be verified yet, so the full-length test is off. Subject-wise, chapter-wise and custom tests are available.",
+  "mockPatternUnmapped": "Part of this exam pattern (for example a branch paper) is not in the syllabus yet, so the full-length test is off.",
+  "mockNoPattern": "No official pattern is set up for this exam yet. Use subject-wise, chapter-wise or custom tests.",
+  "mockPatternNotReady": "Some sections do not have enough approved questions yet. A full-length test is never started with fewer questions.",
+  "mockStartTest": "Start Test",
+  "mockStarting": "Preparing your test…",
+  "mockResumeTitle": "Unfinished mock test",
+  "mockResumeBody": "Continue where you left off. Your answers were saved.",
+  "mockResume": "Resume",
+  "mockRecent": "Recent mock tests",
+  "mockHistory": "Test history",
+  "mockRetake": "Retake",
+  "mockNotAttempted": "Not attempted",
+  "mockScore": "Score {score}/{max}",
+  "@mockScore": {"placeholders":{"score":{"type":"String"},"max":{"type":"String"}}},
+  "mockSelectSubject": "Select subject",
+  "mockSelectSubjects": "Select subjects",
+  "mockSelectChapter": "Select chapter",
+  "mockSelectChaptersOptional": "Chapters (optional — leave empty for whole subjects)",
+  "mockMixed": "Mixed",
+  "mockQuestionCount": "Number of questions",
+  "mockDuration": "Duration",
+  "mockMinutes": "{minutes} min",
+  "@mockMinutes": {"placeholders":{"minutes":{"type":"int"}}},
+  "mockSelectionAvailable": "{count} approved questions match",
+  "@mockSelectionAvailable": {"placeholders":{"count":{"type":"int"}}},
+  "mockInsufficientTitle": "Not enough questions",
+  "mockInsufficientBody": "Only {available} approved questions match your selection (you asked for {requested}). The shared bank grows as students generate questions that pass review.",
+  "@mockInsufficientBody": {"placeholders":{"available":{"type":"int"},"requested":{"type":"int"}}},
+  "mockStartWith": "Start with {count} questions",
+  "@mockStartWith": {"placeholders":{"count":{"type":"int"}}},
+  "mockTryOther": "Choose another test",
+  "mockNoQuestionsYet": "No approved questions for this exam in this language yet. Generate practice questions first — good questions join the shared bank after review.",
+  "mockGeneratePractice": "Generate practice questions",
+  "mockFullConfirmTitle": "Start full-length test?",
+  "mockFullConfirmBody": "{questions} questions, {minutes} minutes. The timer starts now and the test submits automatically when time is up.",
+  "@mockFullConfirmBody": {"placeholders":{"questions":{"type":"int"},"minutes":{"type":"int"}}},
+  "mockPatternSource": "Source: {note}",
+  "@mockPatternSource": {"placeholders":{"note":{"type":"String"}}},
+  "mockCancel": "Cancel",
+  "navRevision": "Revision",
+  "mockMarkingUnverified": "The section pattern is official, but the marking scheme has not been verified from the notification yet, so the full-length test is off. Subject-wise, chapter-wise and custom tests are available.",
+  "revisionSearchHint": "Search chapters and revision content",
+  "revisionNoSyllabus": "No syllabus is available for this exam yet.",
+  "revisionRecent": "Recently viewed",
+  "revisionBookmarked": "Bookmarked",
+  "revisionAll": "All",
+  "revisionSubjects": "Subjects",
+  "revisionProgress": "{revised}/{total} chapters revised",
+  "@revisionProgress": {"placeholders":{"revised":{"type":"int"},"total":{"type":"int"}}},
+  "revisionRevised": "Revised",
+  "revisionReady": "Ready to read",
+  "revisionNotReadyShort": "Prepare on first open",
+  "revisionNoResults": "Nothing found. Try another word.",
+  "revisionLibraryEmpty": "No revision chapters yet. Open any chapter in Quick Revision and it appears here.",
+  "revisionBookmark": "Bookmark chapter",
+  "revisionRemoveBookmark": "Remove bookmark",
+  "revisionNotReadyTitle": "Revision for this chapter is not ready yet",
+  "revisionNotReadyBody": "Prepare it now: it is written for this chapter and subject, checked automatically, and then shared with every student — next time it opens instantly.",
+  "revisionNotPublished": "The revision could not be prepared completely, so nothing was published. Please try again.",
+  "revisionPrepare": "Prepare revision",
+  "revisionPreparing": "Preparing your revision…",
+  "revisionPreparingHint": "Writing and checking formulas, examples and key points. This can take a minute.",
+  "revisionReviewed": "Reviewed",
+  "revisionAutoChecked": "Automatically checked",
+  "revisionMarkRevised": "Mark chapter as revised",
+  "revisionRevisedDone": "Revised — tap to undo",
+  "revisionLibraryTitle": "{category} Quick Revision",
+  "@revisionLibraryTitle": {"placeholders":{"category":{"type":"String"}}},
+  "revisionCount": "{count, plural, =0{No chapters} =1{1 chapter} other{{count} chapters}}",
+  "@revisionCount": {"placeholders":{"count":{"type":"int"}}},
+  "revOverview": "Chapter overview",
+  "revDefinitions": "Important definitions",
+  "revConcepts": "Key concepts and rules",
+  "revRules": "Grammar rules",
+  "revFormulas": "Important formulas",
+  "revReactions": "Important reactions",
+  "revSolvedExamples": "Solved examples",
+  "revDifferences": "Important differences",
+  "revDiagram": "Labelled diagram",
+  "revImportantFacts": "Important facts",
+  "revVocabulary": "Vocabulary",
+  "revTricks": "Tricks and shortcuts",
+  "revConfusions": "Commonly confused",
+  "revMistakes": "Common mistakes",
+  "revExamPoints": "Exam-oriented points",
+  "revLastMinute": "Last-minute revision",
+  "revQuiz": "Rapid revision quiz",
+  "revQuizScore": "{correct} of {answered} correct",
+  "@revQuizScore": {"placeholders":{"correct":{"type":"int"},"answered":{"type":"int"}}},
+  "revMeaning": "Meaning",
+  "revSymbols": "Symbols",
+  "revConditions": "Conditions",
+  "revExample": "Example",
+  "revAnswer": "Answer",
+  "revShortcut": "Shortcut"
 }

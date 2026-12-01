@@ -19,6 +19,7 @@ import '../../../study_notes/domain/notes_library.dart';
 import '../../../study_notes/presentation/providers/study_notes_providers.dart';
 import '../../domain/library_models.dart';
 import '../providers/library_providers.dart';
+import '../../../quick_revision/presentation/providers/revision_providers.dart';
 
 /// My Learning Library (Saved tab): totals, one library per category,
 /// recently generated sets. Category data is only shown inside its own
@@ -101,6 +102,9 @@ class LibraryScreen extends ConsumerWidget {
                       const SizedBox(height: AppSpacing.lg),
                       SectionHeader(title: l10n.myStudyNotes),
                       _NotesSection(categories: catalog.value, notes: notes),
+                      const SizedBox(height: AppSpacing.lg),
+                      SectionHeader(title: l10n.quickRevision),
+                      _RevisionSection(categories: catalog.value),
                       const SizedBox(height: AppSpacing.lg),
                       if (s.totalSets == 0 && (notes.value?.total ?? 0) == 0)
                         StateMessage(
@@ -467,6 +471,45 @@ class _NotesSection extends ConsumerWidget {
           subtitle: count,
           semanticCount: count,
           onTap: () => context.push(AppRoutes.libraryNotesFor(cat.id)),
+        );
+      },
+    );
+  }
+}
+
+/// My Library → Quick Revision: chapters the student opened, per category.
+class _RevisionSection extends ConsumerWidget {
+  const _RevisionSection({required this.categories});
+  final List<ExamCategory>? categories;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final cats = categories;
+    final summary = ref.watch(revisionLibrarySummaryProvider);
+    if (summary case AsyncError(:final error) when !summary.isLoading) {
+      return StateMessage(
+        icon: Icons.wifi_off_rounded,
+        title: apiErrorText(l10n, error),
+        actionLabel: l10n.retry,
+        onAction: () => ref.invalidate(revisionLibrarySummaryProvider),
+      );
+    }
+    final counts = summary.value;
+    if (cats == null || counts == null) {
+      return const Skeleton(height: 120, radius: AppSpacing.tileRadius);
+    }
+    return _CategoryGrid(
+      categories: cats,
+      card: (cat) {
+        final style = categoryStyle(context, cat);
+        final count = l10n.revisionCount(counts[cat.id] ?? 0);
+        return _CategoryCard(
+          category: cat,
+          title: l10n.revisionLibraryTitle(style.shortLabel),
+          subtitle: count,
+          semanticCount: count,
+          onTap: () => context.push(AppRoutes.libraryRevisionFor(cat.id)),
         );
       },
     );
