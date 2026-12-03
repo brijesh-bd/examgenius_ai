@@ -8,8 +8,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Hierarchical topic selection for AI Study Notes: chapters are navigation
-/// only, topics and deeper are selectable, one note per selected node.
+/// Hierarchical topic selection for AI Study Notes: parents (chapters, topics
+/// with children) only expand; exactly ONE final-level subtopic is selected.
 
 ConceptNode _n(String id, String type, [List<ConceptNode> kids = const []]) =>
     ConceptNode(
@@ -136,125 +136,164 @@ void main() {
     NotesStudioController ctl() =>
         container.read(notesStudioProvider(args).notifier);
 
-    test(
-      'nothing selected → nothing to generate (expanding selects nothing)',
-      () {
-        expect(state().selection, isEmpty);
+    test('nothing selected → Generate off; parents (chapter, topic, '
+        'intermediate subtopic) can never be selected', () {
+      expect(state().leaf, isNull);
+      expect(state().canGenerate, isFalse);
+      for (final parent in [
+        'gs.physics', // chapter
+        'gs.physics.units', // topic with children
+        'gs.physics.units.si', // intermediate subtopic with children
+      ]) {
+        ctl().selectLeaf(_tree, parent);
+        expect(state().leaf, isNull, reason: parent);
+        expect(state().selection, isEmpty, reason: 'no children selected');
         expect(state().canGenerate, isFalse);
-        expect(state().canGenerateBatch, isFalse);
-        ctl().toggleNode(_tree, 'gs.physics'); // chapter: ignored
-        expect(state().selection, isEmpty);
+      }
+    });
+
+    test('strict single selection: a second leaf replaces the first; '
+        'tapping the selected leaf or Clear deselects', () {
+      ctl().selectLeaf(_tree, 'gs.physics.units.si.quantities');
+      expect(state().selection, {'gs.physics.units.si.quantities'});
+      expect(state().targetId, 'gs.physics.units.si.quantities');
+      expect(state().canGenerate, isTrue);
+
+      ctl().selectLeaf(_tree, 'gs.chemistry.atom'); // a topic that is a leaf
+      expect(state().selection, {'gs.chemistry.atom'}, reason: 'exactly one');
+      expect(state().leaf!.subtopicId, 'gs.chemistry.atom');
+
+      ctl().selectLeaf(_tree, 'gs.chemistry.atom'); // same leaf → off
+      expect(state().selection, isEmpty);
+      expect(state().canGenerate, isFalse);
+
+      ctl().selectLeaf(_tree, 'gs.physics.units.errors.types');
+      ctl().clearSelection();
+      expect(state().leaf, isNull);
+      expect(state().targetId, isNull);
+    });
+
+    test(
+      'the leaf carries its hierarchy (subject, chapter, topic, subtopic)',
+      () {
+        ctl().selectLeaf(_tree, 'gs.physics.units.errors.least_count');
+        final leaf = state().leaf!;
+        expect(leaf.toJson(), {
+          'subjectId': 'general_science',
+          'chapterId': 'gs.physics',
+          'topicId': 'gs.physics.units',
+          'subtopicId': 'gs.physics.units.errors.least_count',
+        });
+        ctl().selectLeaf(_tree, 'gs.physics.vectors'); // leaf at topic level
+        expect(state().leaf!.toJson(), {
+          'subjectId': 'general_science',
+          'chapterId': 'gs.physics',
+          'topicId': 'gs.physics.vectors',
+          'subtopicId': 'gs.physics.vectors',
+        });
       },
     );
 
-    test('one node → single-topic flow; two → batch; over the limit → off', () {
-      ctl().toggleNode(_tree, 'gs.physics.units.si.quantities');
-      expect(state().targetId, 'gs.physics.units.si.quantities');
-      expect(state().canGenerate, isTrue);
-      ctl().toggleNode(_tree, 'gs.chemistry.atom');
-      expect(state().targetId, isNull);
-      expect(state().canGenerateBatch, isTrue);
-      for (final id in [
-        'gs.physics.units.si.derived',
-        'gs.physics.units.errors.least_count',
-        'gs.physics.units.errors.types',
-        'gs.physics.vectors',
-      ]) {
-        ctl().toggleNode(_tree, id);
-      }
-      // All of Units collapsed to the topic: 3 nodes, within the limit.
-      expect(state().selection, {
-        'gs.physics.units',
-        'gs.physics.vectors',
-        'gs.chemistry.atom',
-      });
-      expect(state().canGenerateBatch, isTrue);
-    });
-
-    test('batch: only the selected nodes, one note each; failures retry '
-        'with the same key and never duplicate', () async {
-      ctl()
-        ..toggleNode(_tree, 'gs.physics.units.errors')
-        ..toggleNode(_tree, 'gs.physics.vectors')
-        ..toggleNode(_tree, 'gs.chemistry.atom');
-      repo.failTopics.add('gs.physics.vectors');
-      await ctl().generateBatch(state().selection.toList());
-
-      expect(repo.saved.map((n) => n.topicId), [
-        'gs.physics.units.errors',
-        'gs.chemistry.atom',
-      ], reason: 'exactly the selection; nothing for the whole chapter');
-      expect(state().batch.map((b) => b.status), [
-        NoteGenStatus.generated,
-        NoteGenStatus.failed,
-        NoteGenStatus.generated,
-      ]);
-      expect(state().batch.first.noteId, isNotNull);
-      expect(state().batchRunning, isFalse);
-
-      // Retry: generated items are skipped, the failed one is generated.
-      repo.failTopics.clear();
-      await ctl().generateBatch(state().selection.toList());
-      expect(
-        state().batch.every((b) => b.status == NoteGenStatus.generated),
-        isTrue,
-      );
-      expect(repo.saved, hasLength(3), reason: 'no duplicates');
-      expect(await repo.notedNodes('rrb_group_d', 'general_science'), {
-        'gs.physics.units.errors',
-        'gs.physics.vectors',
-        'gs.chemistry.atom',
-      });
-
-      // Changing the selection starts a new batch.
-      ctl().toggleNode(_tree, 'gs.chemistry.atom');
-      expect(state().batch, isEmpty);
-    });
-
-    test('old links to a chapter open its overview but never select it', () {
-      final c2 = ProviderContainer(
-        overrides: [
-          sharedPreferencesProvider.overrideWithValue(
-            container.read(sharedPreferencesProvider),
-          ),
-          studyNotesRepositoryProvider.overrideWithValue(repo),
-        ],
-      );
-      addTearDown(c2.dispose);
-      const chapter = (
-        categoryId: null,
-        examId: 'rrb_group_d',
-        subjectId: 'general_science',
-        targetId: 'gs.physics',
-        language: 'en',
-      );
-      const topic = (
-        categoryId: null,
-        examId: 'rrb_group_d',
-        subjectId: 'general_science',
-        targetId: 'gs.physics.units',
-        language: 'en',
-      );
-      expect(c2.read(notesStudioProvider(chapter)).selection, isEmpty);
-      expect(c2.read(notesStudioProvider(chapter)).targetId, 'gs.physics');
-      expect(c2.read(notesStudioProvider(topic)).selection, {
-        'gs.physics.units',
-      });
-    });
-  });
-
-  test('NotesRequest for a batch item is the existing complete request', () {
-    final r = NotesRequest.complete(
-      examId: 'rrb_group_d',
-      topicId: 'gs.physics.units.errors',
-      language: 'hi',
+    test(
+      'generate: notes only for the ONE selected leaf, with its hierarchy',
+      () async {
+        ctl().selectLeaf(_tree, 'gs.physics.units.errors.least_count');
+        final note = await ctl().generate();
+        expect(note, isNotNull);
+        expect(repo.saved.map((n) => n.topicId), [
+          'gs.physics.units.errors.least_count',
+        ], reason: 'no sibling, parent or chapter notes');
+        expect(
+          repo.lastRequest?.leaf?.subtopicId,
+          'gs.physics.units.errors.least_count',
+        );
+        expect(repo.lastRequest?.toJson()['selection'], {
+          'subjectId': 'general_science',
+          'chapterId': 'gs.physics',
+          'topicId': 'gs.physics.units',
+          'subtopicId': 'gs.physics.units.errors.least_count',
+        });
+      },
     );
-    expect(r.toJson(), {
-      'examId': 'rrb_group_d',
-      'nodeId': 'gs.physics.units.errors',
-      'language': 'hi',
-      'level': 'exam',
-      'coverage': 'complete',
+
+    test(
+      'changing the syllabus context (subject / exam) clears the selection',
+      () {
+        ctl().selectLeaf(_tree, 'gs.physics.vectors');
+        ctl().selectSubject('reasoning');
+        expect(state().leaf, isNull);
+        expect(state().selection, isEmpty);
+        ctl().selectSubject('general_science');
+        ctl().selectLeaf(_tree, 'gs.physics.vectors');
+        ctl().selectExam('rrb_alp');
+        expect(state().leaf, isNull);
+      },
+    );
+
+    test('old links: a leaf is restored as the selection; a parent only '
+        'opens its overview and is never selected', () {
+      ProviderContainer fresh() {
+        final c = ProviderContainer(
+          overrides: [
+            sharedPreferencesProvider.overrideWithValue(
+              container.read(sharedPreferencesProvider),
+            ),
+            studyNotesRepositoryProvider.overrideWithValue(repo),
+          ],
+        );
+        addTearDown(c.dispose);
+        return c;
+      }
+
+      ({
+        String? categoryId,
+        String? examId,
+        String? subjectId,
+        String? targetId,
+        String? language,
+      })
+      link(String id) => (
+        categoryId: null,
+        examId: 'rrb_group_d',
+        subjectId: 'general_science',
+        targetId: id,
+        language: 'en',
+      );
+      final c1 = fresh();
+      final parent = link('gs.physics.units');
+      c1.listen(notesStudioProvider(parent), (_, _) {});
+      c1.read(notesStudioProvider(parent).notifier).restoreLeaf(_tree);
+      expect(c1.read(notesStudioProvider(parent)).targetId, 'gs.physics.units');
+      expect(c1.read(notesStudioProvider(parent)).leaf, isNull);
+      expect(c1.read(notesStudioProvider(parent)).canGenerate, isFalse);
+
+      final c2 = fresh();
+      final leafLink = link('gs.physics.units.si.derived');
+      c2.listen(notesStudioProvider(leafLink), (_, _) {});
+      c2.read(notesStudioProvider(leafLink).notifier).restoreLeaf(_tree);
+      expect(
+        c2.read(notesStudioProvider(leafLink)).leaf?.subtopicId,
+        'gs.physics.units.si.derived',
+      );
+      expect(c2.read(notesStudioProvider(leafLink)).canGenerate, isTrue);
     });
   });
+
+  test(
+    'NotesRequest without a leaf is unchanged (flat topics, old callers)',
+    () {
+      const r = NotesRequest.complete(
+        examId: 'rrb_group_d',
+        topicId: 'gs.physics.units.errors',
+        language: 'hi',
+      );
+      expect(r.toJson(), {
+        'examId': 'rrb_group_d',
+        'nodeId': 'gs.physics.units.errors',
+        'language': 'hi',
+        'level': 'exam',
+        'coverage': 'complete',
+      });
+    },
+  );
 }

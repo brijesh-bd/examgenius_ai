@@ -19,6 +19,7 @@ class MockRevisionRepository implements RevisionRepository {
       [
         ('quant.percentage', 'Percentage'),
         ('quant.profit_loss', 'Profit and Loss'),
+        ('quant.time_work', 'Time and Work'),
       ],
     ),
     (
@@ -28,6 +29,11 @@ class MockRevisionRepository implements RevisionRepository {
       [('computer.networking', 'Computer Networks')],
     ),
   ];
+
+  /// Chapters split into learning units (parents: only the units open).
+  static const _units = {
+    'quant.time_work': [('quant.time_work.basics', 'Work and Efficiency')],
+  };
 
   Future<void> _wait() => Future<void>.delayed(latency);
   String _k(RevisionKey k) => '${k.examId}|${k.itemId}|${k.language}';
@@ -42,8 +48,8 @@ class MockRevisionRepository implements RevisionRepository {
               formula: 'Percentage = (Value ÷ Total) × 100',
               meaning: 'How much of the total the value is, out of 100.',
               symbols: [
-                (symbol: 'Value', meaning: 'the part obtained'),
-                (symbol: 'Total', meaning: 'the whole'),
+                (symbol: 'Value', meaning: 'the part obtained', unit: ''),
+                (symbol: 'Total', meaning: 'the whole', unit: ''),
               ],
               conditions: 'Total ≠ 0',
               exampleProblem: '400 marks out of 500?',
@@ -82,15 +88,27 @@ class MockRevisionRepository implements RevisionRepository {
     for (final (_, sname, kind, chapters) in _subjects) {
       for (final (id, name) in chapters) {
         if (id == itemId) return (sname, kind, name);
+        for (final (uid, uname) in _units[id] ?? const <(String, String)>[]) {
+          if (uid == itemId) return (sname, kind, '$name › $uname');
+        }
       }
     }
     return null;
   }
 
-  RevisionCopy _make(RevisionKey key, {String source = 'cache'}) {
+  /// Tests: a copy written by an older revision format (served, outdated).
+  void seedOutdated(RevisionKey key) =>
+      _copies[_k(key)] = _make(key, outdated: true);
+
+  RevisionCopy _make(
+    RevisionKey key, {
+    String source = 'cache',
+    bool outdated = false,
+  }) {
     final f = _find(key.itemId)!;
     return RevisionCopy(
-      id: 'rev_${key.itemId}_${key.language}',
+      outdated: outdated,
+      id: 'rev_${key.itemId}_${key.language}${outdated ? '_v1' : ''}',
       examId: key.examId,
       itemId: key.itemId,
       chapter: f.$3,
@@ -141,7 +159,11 @@ class MockRevisionRepository implements RevisionRepository {
         RevisionKey(examId: examId, itemId: 'quant.percentage', language: 'en'),
       ),
     );
-    RevisionNode node(String id, String name) {
+    RevisionNode node(
+      String id,
+      String name, [
+      List<RevisionNode> units = const [],
+    ]) {
       final key = RevisionKey(examId: examId, itemId: id, language: language);
       final p = _progress[_k(key)];
       return RevisionNode(
@@ -150,6 +172,7 @@ class MockRevisionRepository implements RevisionRepository {
         available: _copies.containsKey(_k(key)),
         bookmarked: p?.bookmarked ?? false,
         revised: p?.revised ?? false,
+        units: units,
       );
     }
 
@@ -163,7 +186,14 @@ class MockRevisionRepository implements RevisionRepository {
             id: id,
             name: name,
             kind: RevisionKind.fromJson(kind),
-            chapters: [for (final (cid, cname) in chapters) node(cid, cname)],
+            chapters: [
+              for (final (cid, cname) in chapters)
+                node(cid, cname, [
+                  for (final (uid, uname)
+                      in _units[cid] ?? const <(String, String)>[])
+                    node(uid, uname),
+                ]),
+            ],
           ),
       ],
       recent: _progress.values.where((e) => e.examId == examId).toList(),
@@ -183,7 +213,8 @@ class MockRevisionRepository implements RevisionRepository {
   Future<RevisionCopy> generate(RevisionKey key) async {
     await _wait();
     var c = _copies[_k(key)];
-    if (c == null) {
+    // Like the backend: no current-format copy (none, or only an outdated one) → new AI copy.
+    if (c == null || c.outdated) {
       generateCalls++;
       c = _copies[_k(key)] = _make(key, source: 'ai');
     }

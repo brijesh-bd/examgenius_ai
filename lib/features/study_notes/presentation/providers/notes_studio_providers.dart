@@ -58,7 +58,12 @@ class NotesStudio {
     this.selection = const {},
     this.batch = const [],
     this.batchRunning = false,
+    this.leaf,
   });
+
+  /// Tree subjects: the ONE selected final-level subtopic (strict single
+  /// selection; parents only expand / collapse). Null = nothing selected.
+  final NotesLeaf? leaf;
 
   final String? categoryId;
   final String? examId;
@@ -101,14 +106,13 @@ class NotesStudio {
 
   bool get busy => generating || batchRunning;
 
-  bool get canGenerate => examId != null && targetId != null && !busy;
-
-  /// Two or more nodes selected (one note each), within the batch limit.
-  bool get canGenerateBatch =>
+  /// Exactly one valid target: a selected leaf (tree subjects) or a topic
+  /// chip (subjects without a tree, where the topic is the leaf).
+  bool get canGenerate =>
       examId != null &&
-      selection.length > 1 &&
-      selection.length <= kMaxNotesBatch &&
-      !busy;
+      targetId != null &&
+      !busy &&
+      (!isConceptNode(targetId!) || leaf?.subtopicId == targetId);
 
   NotesStudio copyWith({
     String? Function()? categoryId,
@@ -128,25 +132,33 @@ class NotesStudio {
     Set<String>? selection,
     List<NoteBatchItem>? batch,
     bool? batchRunning,
-  }) => NotesStudio(
-    categoryId: categoryId == null ? this.categoryId : categoryId(),
-    examId: examId == null ? this.examId : examId(),
-    subjectId: subjectId == null ? this.subjectId : subjectId(),
-    targetId: targetId == null ? this.targetId : targetId(),
-    language: language ?? this.language,
-    variant: variant ?? this.variant,
-    generating: generating ?? this.generating,
-    startedAt: startedAt == null ? this.startedAt : startedAt(),
-    error: error == null ? this.error : error(),
-    stage: stage == null ? this.stage : stage(),
-    joined: joined ?? this.joined,
-    partial: partial == null ? this.partial : partial(),
-    result: result == null ? this.result : result(),
-    resultSource: resultSource == null ? this.resultSource : resultSource(),
-    selection: selection ?? this.selection,
-    batch: batch ?? this.batch,
-    batchRunning: batchRunning ?? this.batchRunning,
-  );
+    NotesLeaf? Function()? leaf,
+  }) {
+    final nextTarget = targetId == null ? this.targetId : targetId();
+    return NotesStudio(
+      categoryId: categoryId == null ? this.categoryId : categoryId(),
+      examId: examId == null ? this.examId : examId(),
+      subjectId: subjectId == null ? this.subjectId : subjectId(),
+      targetId: nextTarget,
+      // The leaf always matches the target: any other target change drops it.
+      leaf: leaf != null
+          ? leaf()
+          : (this.leaf?.subtopicId == nextTarget ? this.leaf : null),
+      language: language ?? this.language,
+      variant: variant ?? this.variant,
+      generating: generating ?? this.generating,
+      startedAt: startedAt == null ? this.startedAt : startedAt(),
+      error: error == null ? this.error : error(),
+      stage: stage == null ? this.stage : stage(),
+      joined: joined ?? this.joined,
+      partial: partial == null ? this.partial : partial(),
+      result: result == null ? this.result : result(),
+      resultSource: resultSource == null ? this.resultSource : resultSource(),
+      selection: selection ?? this.selection,
+      batch: batch ?? this.batch,
+      batchRunning: batchRunning ?? this.batchRunning,
+    );
+  }
 }
 
 class NotesStudioController extends Notifier<NotesStudio> {
@@ -158,25 +170,15 @@ class NotesStudioController extends Notifier<NotesStudio> {
   /// failure or timeout reuses the idempotency key (never a duplicate note).
   NotesRequest? _pending;
 
-  /// Batch requests by node id, kept until the selection or language
-  /// changes: retrying a failed item reuses its key (never a duplicate note).
-  final Map<String, NotesRequest> _batchRequests = {};
-
   @override
   NotesStudio build() => NotesStudio(
     categoryId: args.categoryId,
     examId: args.examId,
     subjectId: args.subjectId,
+    // Old links preselect one node: its overview opens; it becomes the
+    // selected leaf once the tree has loaded and confirms it is a leaf
+    // (restoreLeaf). A parent node is never selected.
     targetId: args.targetId,
-    // Old links preselect one node: show it ticked. A chapter link (old
-    // single-pick allowed chapters) still opens its overview, but is never
-    // put into the selection (chapter ids are "<prefix>.<slug>").
-    selection: {
-      if (args.targetId != null &&
-          isConceptNode(args.targetId!) &&
-          '.'.allMatches(args.targetId!).length >= 2)
-        args.targetId!,
-    },
     language:
         args.language ??
         (ref.read(localeProvider).languageCode == 'hi' ? 'hi' : 'en'),
@@ -185,7 +187,6 @@ class NotesStudioController extends Notifier<NotesStudio> {
   void _set(NotesStudio next) {
     if (state.busy) return; // selection is locked while generating
     _pending = null;
-    _batchRequests.clear();
     state = next.copyWith(error: () => null, batch: const []);
   }
 
@@ -231,18 +232,34 @@ class NotesStudioController extends Notifier<NotesStudio> {
   void pick(String id) =>
       _set(state.copyWith(targetId: () => id == state.targetId ? null : id));
 
-  /// Tree subjects: checks / unchecks a topic, subtopic or micro-topic (and
-  /// everything under it). Chapters are navigation only and never selected.
-  void toggleNode(ConceptHierarchy tree, String id) {
+  /// Tree subjects — strict single selection of a final-level subtopic:
+  /// selecting a leaf replaces the previous one; tapping the selected leaf
+  /// again clears it; parents (chapters, topics with children) are ignored.
+  void selectLeaf(ConceptHierarchy tree, String id) {
     if (state.busy) return;
-    final next = tree.toggle(id, state.selection, lockChapters: true);
-    final ordered = tree.ordered(next);
+    final node = tree.node(id);
+    if (node == null || !node.isLeaf) return;
+    if (state.leaf?.subtopicId == id) return clearSelection();
+    final path = [for (final n in tree.pathOf(id)) n.id];
     _set(
       state.copyWith(
-        selection: next,
-        targetId: () => ordered.length == 1 ? ordered.single : null,
+        targetId: () => id,
+        selection: {id},
+        leaf: () => NotesLeaf.fromPath(
+          state.subjectId ?? conceptSubjectOf(id) ?? '',
+          path,
+        ),
       ),
     );
+  }
+
+  /// Old links: once the tree is loaded, a preselected LEAF becomes the
+  /// selection (a preselected parent is left as an overview only).
+  void restoreLeaf(ConceptHierarchy tree) {
+    final id = state.targetId;
+    if (id == null || state.leaf != null || state.busy) return;
+    if (tree.node(id)?.isLeaf != true) return;
+    selectLeaf(tree, id);
   }
 
   /// Clears the whole selection.
@@ -268,6 +285,7 @@ class NotesStudioController extends Notifier<NotesStudio> {
       topicId: state.targetId!,
       language: state.language,
       variant: state.variant,
+      leaf: state.leaf,
     );
     state = state.copyWith(
       generating: true,
@@ -328,71 +346,6 @@ class NotesStudioController extends Notifier<NotesStudio> {
         return null;
       }
     }
-  }
-
-  /// One note per selected node ([orderedIds] in syllabus order), one after
-  /// another, through the same stream API as a single note. An item counts
-  /// as generated only once the server confirmed saving it. Running it again
-  /// skips generated items and retries failed ones with their own key.
-  Future<void> generateBatch(List<String> orderedIds) async {
-    if (!state.canGenerateBatch ||
-        orderedIds.length != state.selection.length) {
-      return;
-    }
-    final before = {for (final b in state.batch) b.id: b};
-    final items = [
-      for (final id in orderedIds)
-        before[id]?.status == NoteGenStatus.generated
-            ? before[id]!
-            : NoteBatchItem(id),
-    ];
-    state = state.copyWith(batchRunning: true, batch: items, error: () => null);
-    final repo = ref.read(studyNotesRepositoryProvider);
-    void update(int i, NoteBatchItem item) {
-      if (!ref.mounted) return;
-      final next = [...state.batch]..[i] = item;
-      state = state.copyWith(batch: next);
-    }
-
-    for (var i = 0; i < items.length; i++) {
-      if (!ref.mounted) return;
-      final id = items[i].id;
-      if (items[i].status == NoteGenStatus.generated) continue;
-      update(i, NoteBatchItem(id, status: NoteGenStatus.generating));
-      final request = _batchRequests[id] ??= NotesRequest.complete(
-        examId: state.examId!,
-        topicId: id,
-        language: state.language,
-      );
-      try {
-        StudyNote? note;
-        // One resume after a dropped connection (same key: no second note).
-        for (var attempt = 0; note == null; attempt++) {
-          try {
-            await for (final e in repo.generateStream(request)) {
-              if (e is NotesDone) note = e.note;
-            }
-            if (note == null) {
-              throw const ApiException('Connection lost', isNetwork: true);
-            }
-          } on ApiException catch (e) {
-            if (!e.isNetwork || attempt > 0 || !ref.mounted) rethrow;
-          }
-        }
-        if (!ref.mounted) return;
-        ref.read(notesRevisionProvider.notifier).bump();
-        update(
-          i,
-          NoteBatchItem(id, status: NoteGenStatus.generated, noteId: note.id),
-        );
-      } catch (e) {
-        update(i, NoteBatchItem(id, status: NoteGenStatus.failed, error: e));
-        // Quota used up / AI not configured: the next items would fail too.
-        final code = e is ApiException ? e.code : null;
-        if (code == 'AI_QUOTA_EXHAUSTED' || code == 'AI_NOT_CONFIGURED') break;
-      }
-    }
-    if (ref.mounted) state = state.copyWith(batchRunning: false);
   }
 
   /// Leaves the kept partial notes and goes back to the selection.

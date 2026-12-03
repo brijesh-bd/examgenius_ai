@@ -36,6 +36,9 @@ class MockStudyNotesRepository implements StudyNotesRepository {
 
   List<StudyNote> get saved => _notes.values.toList();
 
+  /// The last generation request (tests: single-leaf selection payload).
+  NotesRequest? lastRequest;
+
   /// Seeds a saved note (tests).
   void add(StudyNote note) => _notes[note.id] = note;
 
@@ -117,6 +120,7 @@ class MockStudyNotesRepository implements StudyNotesRepository {
 
   @override
   Future<StudyNote> generate(NotesRequest request) async {
+    lastRequest = request;
     await Future<void>.delayed(latency);
     if (fail || failTopics.contains(request.topicId)) {
       throw const ApiException(
@@ -249,6 +253,7 @@ class MockStudyNotesRepository implements StudyNotesRepository {
     bool regenerate = false,
   }) async* {
     streamCalls++;
+    lastRequest = request;
     yield const NotesStatus(NotesStage.checking);
     final savedId = _byRequest[request];
     if (savedId != null && _notes[savedId] != null) {

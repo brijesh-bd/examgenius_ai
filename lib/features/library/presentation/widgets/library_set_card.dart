@@ -183,10 +183,7 @@ class LibrarySetCard extends StatelessWidget {
                       value: date,
                     ),
                   ),
-                  VerticalDivider(
-                    width: 20,
-                    color: scheme.outlineVariant,
-                  ),
+                  VerticalDivider(width: 20, color: scheme.outlineVariant),
                   Expanded(
                     child: st.attempted
                         ? _LabelledValue(

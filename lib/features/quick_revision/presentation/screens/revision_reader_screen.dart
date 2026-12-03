@@ -86,6 +86,8 @@ class RevisionReaderScreen extends ConsumerWidget {
           if (s.copy != null) {
             return _Document(
               copy: s.copy!,
+              upgrading: s.generating,
+              onUpgrade: () => flag(reader.upgrade),
               onToggleRevised: () => flag(reader.toggleRevised),
             );
           }
@@ -165,12 +167,73 @@ class _Generating extends StatelessWidget {
   );
 }
 
+/// Older-format copy: still readable; the student may ask for the update
+/// (one AI generation, shared with everyone afterwards).
+class _OutdatedBanner extends StatelessWidget {
+  const _OutdatedBanner({required this.upgrading, required this.onUpgrade});
+  final bool upgrading;
+  final VoidCallback onUpgrade;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final scheme = Theme.of(context).colorScheme;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 4),
+      decoration: BoxDecoration(
+        color: scheme.secondaryContainer.withValues(alpha: 0.5),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(Icons.update_rounded, size: 20, color: scheme.secondary),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  upgrading ? l10n.revisionUpdating : l10n.revisionOutdated,
+                  style: AppTextStyles.bodySmall,
+                ),
+              ),
+            ],
+          ),
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: upgrading
+                ? const Padding(
+                    padding: EdgeInsets.all(12),
+                    child: SizedBox.square(
+                      dimension: 20,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    ),
+                  )
+                : TextButton(
+                    onPressed: onUpgrade,
+                    child: Text(l10n.revisionUpdateFormat),
+                  ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 enum _Jump { formulas, facts, lastMinute, quiz }
 
 class _Document extends StatefulWidget {
-  const _Document({required this.copy, required this.onToggleRevised});
+  const _Document({
+    required this.copy,
+    required this.onToggleRevised,
+    required this.onUpgrade,
+    this.upgrading = false,
+  });
   final RevisionCopy copy;
   final VoidCallback onToggleRevised;
+  final VoidCallback onUpgrade;
+  final bool upgrading;
 
   @override
   State<_Document> createState() => _DocumentState();
@@ -217,12 +280,13 @@ class _DocumentState extends State<_Document> {
           Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              for (final x in c.concepts) ...[
-                Text(x.heading, style: AppTextStyles.labelBold),
-                const SizedBox(height: 4),
-                NoteText(x.body),
-                const SizedBox(height: 12),
-              ],
+              for (final x in c.concepts)
+                RevisionRule(
+                  heading: x.heading,
+                  body: x.body,
+                  correct: x.correct,
+                  incorrect: x.incorrect,
+                ),
             ],
           ),
           null,
@@ -313,6 +377,7 @@ class _DocumentState extends State<_Document> {
           Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              if (c.asOf.isNotEmpty) AsOfNote(date: c.asOf),
               for (final t in c.timeline)
                 TimelineRow(when: t.when, event: t.event),
               if (c.timeline.isNotEmpty && c.facts.isNotEmpty)
@@ -410,6 +475,13 @@ class _DocumentState extends State<_Document> {
                 color: scheme.onSurfaceVariant,
               ),
             ),
+            if (copy.outdated) ...[
+              const SizedBox(height: 12),
+              _OutdatedBanner(
+                upgrading: widget.upgrading,
+                onUpgrade: widget.onUpgrade,
+              ),
+            ],
             if (jumps.isNotEmpty) ...[
               const SizedBox(height: 12),
               Wrap(

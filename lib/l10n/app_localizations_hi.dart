@@ -2182,7 +2182,13 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get notesTopicHint =>
-      'जिन विषयों, उपविषयों या सूक्ष्म-विषयों के नोट्स चाहिए उन पर टिक करें। अध्याय केवल खुलते और बंद होते हैं।';
+      'कोई अध्याय और विषय खोलें, फिर अंतिम-स्तर का केवल एक उपविषय चुनें। अध्याय और विषय केवल खुलते और बंद होते हैं।';
+
+  @override
+  String get notesSelectedSubtopic => 'चुना गया उपविषय';
+
+  @override
+  String get revisionChooseUnit => 'एक इकाई चुनें';
 
   @override
   String get notesNoTreeHint => 'एक विषय चुनें।';
@@ -2223,7 +2229,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get notesSelectTopicFirst =>
-      'नोट्स बनाने के लिए कम से कम एक विषय चुनें';
+      'नोट्स बनाने के लिए अंतिम-स्तर का एक उपविषय चुनें';
 
   @override
   String genElapsed(String time) {
@@ -2755,6 +2761,27 @@ class AppLocalizationsHi extends AppLocalizations {
   String revQuizScore(int correct, int answered) {
     return '$answered में से $correct सही';
   }
+
+  @override
+  String get revisionOutdated =>
+      'यह रिवीज़न पुराने प्रारूप में तैयार किया गया था। आप इसे पढ़ते रह सकते हैं या अपडेटेड संस्करण पा सकते हैं।';
+
+  @override
+  String get revisionUpdateFormat => 'अपडेटेड संस्करण पाएँ';
+
+  @override
+  String get revisionUpdating => 'अपडेटेड संस्करण तैयार हो रहा है…';
+
+  @override
+  String revAsOf(String date) {
+    return 'समय-संवेदी तथ्य $date की स्थिति के अनुसार';
+  }
+
+  @override
+  String get revCorrectExample => 'सही';
+
+  @override
+  String get revIncorrectExample => 'गलत';
 
   @override
   String get revMeaning => 'अर्थ';

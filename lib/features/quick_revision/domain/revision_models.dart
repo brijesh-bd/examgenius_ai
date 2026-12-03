@@ -208,7 +208,9 @@ class RevisionFormula {
   final String name;
   final String formula;
   final String meaning;
-  final List<({String symbol, String meaning})> symbols;
+
+  /// [unit] = SI unit (physics), empty when not given or dimensionless.
+  final List<({String symbol, String meaning, String unit})> symbols;
   final String conditions;
   final String exampleProblem;
   final List<String> exampleSteps;
@@ -227,6 +229,7 @@ class RevisionFormula {
           (
             symbol: s['symbol'] as String? ?? '',
             meaning: s['meaning'] as String? ?? '',
+            unit: s['unit'] as String? ?? '',
           ),
       ],
       conditions: j['conditions'] as String? ?? '',
@@ -274,6 +277,7 @@ class RevisionTableData {
 class RevisionContent {
   const RevisionContent({
     required this.overview,
+    this.asOf = '',
     this.definitions = const [],
     this.concepts = const [],
     this.formulas = const [],
@@ -294,8 +298,14 @@ class RevisionContent {
   });
 
   final String overview;
+
+  /// Reference date of time-sensitive facts ("March 2025"); empty when none.
+  final String asOf;
   final List<({String term, String definition})> definitions;
-  final List<({String heading, String body})> concepts;
+
+  /// [correct] / [incorrect]: example sentences for grammar rules (v2+; empty otherwise).
+  final List<({String heading, String body, String correct, String incorrect})>
+  concepts;
   final List<RevisionFormula> formulas;
   final List<({String equation, String note})> reactions;
   final List<RevisionExample> examples;
@@ -316,6 +326,7 @@ class RevisionContent {
     final d = j['diagram'] as Map<String, dynamic>?;
     return RevisionContent(
       overview: j['overview'] as String? ?? '',
+      asOf: j['asOf'] as String? ?? '',
       definitions: [
         for (final m in _maps(j['definitions']))
           (
@@ -328,6 +339,8 @@ class RevisionContent {
           (
             heading: m['heading'] as String? ?? '',
             body: m['body'] as String? ?? '',
+            correct: m['correct'] as String? ?? '',
+            incorrect: m['incorrect'] as String? ?? '',
           ),
       ],
       formulas: [
@@ -419,6 +432,7 @@ class RevisionCopy {
     this.revised = false,
     this.source = 'cache',
     this.updatedAt,
+    this.outdated = false,
   });
 
   final String id;
@@ -440,6 +454,10 @@ class RevisionCopy {
   final String source;
   final DateTime? updatedAt;
 
+  /// Written by an older revision format; still readable. The student may ask
+  /// for the current format (`POST /revision/generate`); never automatic.
+  final bool outdated;
+
   RevisionCopy withFlags({bool? bookmarked, bool? revised}) => RevisionCopy(
     id: id,
     examId: examId,
@@ -453,6 +471,7 @@ class RevisionCopy {
     content: content,
     source: source,
     updatedAt: updatedAt,
+    outdated: outdated,
     bookmarked: bookmarked ?? this.bookmarked,
     revised: revised ?? this.revised,
   );
@@ -471,6 +490,7 @@ class RevisionCopy {
     bookmarked: j['bookmarked'] as bool? ?? false,
     revised: j['revised'] as bool? ?? false,
     source: j['source'] as String? ?? 'cache',
+    outdated: j['outdated'] as bool? ?? false,
     updatedAt: j['updatedAt'] == null
         ? null
         : DateTime.parse(j['updatedAt'] as String).toLocal(),

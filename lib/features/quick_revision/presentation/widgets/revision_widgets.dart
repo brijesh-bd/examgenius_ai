@@ -20,18 +20,130 @@ class RevisionSectionHeading extends StatelessWidget {
   Widget build(BuildContext context) => Semantics(
     header: true,
     child: Padding(
-      padding: const EdgeInsets.only(top: 22, bottom: 10),
+      padding: const EdgeInsets.only(top: 14, bottom: 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // Hairline between sections: clear separation, still one page.
+          if (number > 1)
+            Divider(
+              height: 22,
+              color: Theme.of(context).colorScheme.outlineVariant,
+            ),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                '$number.',
+                style: AppTextStyles.h3.copyWith(color: AppColors.primary),
+              ),
+              const SizedBox(width: 8),
+              Expanded(child: Text(title, style: AppTextStyles.h3)),
+            ],
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+/// A rule / concept; grammar rules also show a correct and an incorrect
+/// example (v2 copies), each marked with an icon and a label.
+class RevisionRule extends StatelessWidget {
+  const RevisionRule({
+    super.key,
+    required this.heading,
+    required this.body,
+    this.correct = '',
+    this.incorrect = '',
+  });
+  final String heading;
+  final String body;
+  final String correct;
+  final String incorrect;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    Widget example(String text, bool ok) => Padding(
+      padding: const EdgeInsets.only(top: 6),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            '$number.',
-            style: AppTextStyles.h3.copyWith(color: AppColors.primary),
+          Icon(
+            ok ? Icons.check_circle_outline_rounded : Icons.cancel_outlined,
+            size: 18,
+            color: ok ? AppColors.success : AppColors.error,
           ),
           const SizedBox(width: 8),
-          Expanded(child: Text(title, style: AppTextStyles.h3)),
+          Expanded(
+            child: Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(
+                    text:
+                        '${ok ? l10n.revCorrectExample : l10n.revIncorrectExample}: ',
+                    style: AppTextStyles.labelBold.copyWith(
+                      color: ok ? AppColors.success : AppColors.error,
+                    ),
+                  ),
+                  TextSpan(
+                    text: text,
+                    style: ok
+                        ? null
+                        : const TextStyle(
+                            decoration: TextDecoration.lineThrough,
+                          ),
+                  ),
+                ],
+              ),
+              style: AppTextStyles.body,
+            ),
+          ),
         ],
       ),
+    );
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(heading, style: AppTextStyles.labelBold),
+          const SizedBox(height: 4),
+          NoteText(body),
+          if (correct.isNotEmpty) example(correct, true),
+          if (incorrect.isNotEmpty) example(incorrect, false),
+        ],
+      ),
+    );
+  }
+}
+
+/// "Time-sensitive facts as of March 2025" — shown above dated facts.
+class AsOfNote extends StatelessWidget {
+  const AsOfNote({super.key, required this.date});
+  final String date;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 10),
+    child: Row(
+      children: [
+        Icon(
+          Icons.event_note_outlined,
+          size: 18,
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
+        ),
+        const SizedBox(width: 6),
+        Expanded(
+          child: Text(
+            context.l10n.revAsOf(date),
+            style: AppTextStyles.bodySmall.copyWith(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ),
+      ],
     ),
   );
 }
@@ -82,23 +194,71 @@ class FormulaCard extends StatelessWidget {
         NoteText(f.meaning),
         if (f.symbols.isNotEmpty) ...[
           label(l10n.revSymbols),
-          for (final s in f.symbols)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 4),
-              child: Text.rich(
-                TextSpan(
+          // Aligned symbol column → meaning (and SI unit when given).
+          Table(
+            columnWidths: const {
+              0: IntrinsicColumnWidth(),
+              1: FlexColumnWidth(),
+            },
+            defaultVerticalAlignment: TableCellVerticalAlignment.top,
+            children: [
+              for (final s in f.symbols)
+                TableRow(
                   children: [
-                    TextSpan(text: s.symbol, style: AppTextStyles.labelBold),
-                    TextSpan(text: ' = ${s.meaning}'),
+                    Padding(
+                      padding: const EdgeInsets.only(right: 12, bottom: 6),
+                      child: Text(
+                        s.symbol,
+                        style: AppTextStyles.labelBold.copyWith(
+                          fontFamily: 'monospace',
+                          color: AppColors.primary,
+                        ),
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 6),
+                      child: Text.rich(
+                        TextSpan(
+                          children: [
+                            TextSpan(text: s.meaning),
+                            if (s.unit.isNotEmpty)
+                              TextSpan(
+                                text: '  (${s.unit})',
+                                style: TextStyle(
+                                  color: scheme.onSurfaceVariant,
+                                ),
+                              ),
+                          ],
+                        ),
+                        style: AppTextStyles.body,
+                      ),
+                    ),
                   ],
                 ),
-                style: AppTextStyles.body,
-              ),
-            ),
+            ],
+          ),
         ],
         if (f.conditions.isNotEmpty) ...[
           label(l10n.revConditions),
-          NoteText(f.conditions),
+          Container(
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: scheme.outlineVariant),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(
+                  Icons.rule_rounded,
+                  size: 18,
+                  color: scheme.onSurfaceVariant,
+                ),
+                const SizedBox(width: 8),
+                Expanded(child: NoteText(f.conditions)),
+              ],
+            ),
+          ),
         ],
         label(l10n.revExample),
         SolvedExample(
@@ -389,49 +549,84 @@ class _RapidQuizState extends State<RapidQuiz> {
               style: AppTextStyles.labelBold,
             ),
           ),
-        for (final (i, q) in widget.items.indexed) ...[
-          Text('Q${i + 1}. ${q.question}', style: AppTextStyles.labelBold),
-          const SizedBox(height: 6),
-          for (final (j, o) in q.options.indexed)
-            Builder(
-              builder: (context) {
-                final picked = _picked[i];
-                final reveal = picked != null;
-                final isCorrect = j == q.correctIndex;
-                final color = !reveal
-                    ? scheme.outlineVariant
-                    : isCorrect
-                    ? AppColors.success
-                    : (picked == j ? AppColors.error : scheme.outlineVariant);
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: 6),
-                  child: OutlinedButton(
-                    style: OutlinedButton.styleFrom(
-                      alignment: Alignment.centerLeft,
-                      minimumSize: const Size.fromHeight(44),
-                      side: BorderSide(
-                        color: color,
-                        width: reveal && (isCorrect || picked == j) ? 2 : 1,
-                      ),
-                    ),
-                    onPressed: reveal
-                        ? null
-                        : () => setState(() => _picked[i] = j),
-                    child: Text(
-                      '${String.fromCharCode(65 + j)}. $o',
-                      style: AppTextStyles.body,
-                    ),
+        for (final (i, q) in widget.items.indexed)
+          Container(
+            margin: const EdgeInsets.only(bottom: 12),
+            padding: const EdgeInsets.fromLTRB(12, 12, 12, 6),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: scheme.outlineVariant),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  'Q${i + 1}. ${q.question}',
+                  style: AppTextStyles.labelBold,
+                ),
+                const SizedBox(height: 8),
+                for (final (j, o) in q.options.indexed)
+                  Builder(
+                    builder: (context) {
+                      final picked = _picked[i];
+                      final reveal = picked != null;
+                      final isCorrect = j == q.correctIndex;
+                      final mark = reveal && (isCorrect || picked == j);
+                      final color = !reveal
+                          ? scheme.outlineVariant
+                          : isCorrect
+                          ? AppColors.success
+                          : (picked == j
+                                ? AppColors.error
+                                : scheme.outlineVariant);
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 6),
+                        child: OutlinedButton(
+                          style: OutlinedButton.styleFrom(
+                            alignment: Alignment.centerLeft,
+                            minimumSize: const Size.fromHeight(48),
+                            side: BorderSide(color: color, width: mark ? 2 : 1),
+                          ),
+                          onPressed: reveal
+                              ? null
+                              : () => setState(() => _picked[i] = j),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  '${String.fromCharCode(65 + j)}. $o',
+                                  style: AppTextStyles.body,
+                                ),
+                              ),
+                              if (mark)
+                                Icon(
+                                  isCorrect
+                                      ? Icons.check_circle_rounded
+                                      : Icons.cancel_rounded,
+                                  size: 20,
+                                  color: color,
+                                ),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
                   ),
-                );
-              },
+                if (_picked[i] != null && q.explanation.isNotEmpty)
+                  Container(
+                    margin: const EdgeInsets.only(top: 2, bottom: 6),
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: scheme.surfaceContainerHighest.withValues(
+                        alpha: 0.5,
+                      ),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Text(q.explanation, style: AppTextStyles.bodySmall),
+                  ),
+              ],
             ),
-          if (_picked[i] != null && q.explanation.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 6),
-              child: Text(q.explanation, style: AppTextStyles.bodySmall),
-            ),
-          const SizedBox(height: 12),
-        ],
+          ),
       ],
     );
   }

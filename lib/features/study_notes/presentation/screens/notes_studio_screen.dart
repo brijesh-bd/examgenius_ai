@@ -288,36 +288,33 @@ class _SubjectTopics extends ConsumerWidget {
         [
           hint(l10n.notesTopicHint),
           if (!tree.hasOfficial) hint(l10n.syllabusUnverifiedNote),
+          _LeafRestorer(tree: tree, args: args),
           ConceptTree(
             key: ValueKey('tree_${examId}_${subject.id}'),
             tree: tree,
             languageCode: s.language,
-            selection: s.selection,
+            // Strict single selection: at most the one selected leaf is ticked.
+            selection: {if (s.leaf != null) s.leaf!.subtopicId},
             enabled: !s.busy,
-            onToggle: (id) => c.toggleNode(tree, id),
-            // Chapters are navigation only (no checkbox).
-            selectable: (n) => tree.isSelectable(n.id),
+            onToggle: (id) => c.selectLeaf(tree, id),
+            // Checkbox ONLY on final-level subtopics; every parent (chapter,
+            // topic, intermediate subtopic) only expands / collapses.
+            selectable: (n) => n.isLeaf,
             trailing: (n) => NodeProgressBadge(
               tree: tree,
               node: n,
               covered: tree.coveredBy(noted),
-              batch: s.batch,
+              batch: const [],
             ),
           ),
-          if (s.selection.isNotEmpty) ...[
+          if (s.leaf != null) ...[
             const SizedBox(height: AppSpacing.md),
-            NotesSelectionCard(
+            _SelectedLeafCard(
               tree: tree,
-              selection: s.selection,
+              leafId: s.leaf!.subtopicId,
               language: s.language,
-              enabled: !s.busy,
-              onRemove: (id) => c.toggleNode(tree, id),
-              onClear: c.clearSelection,
+              onClear: s.busy ? null : c.clearSelection,
             ),
-          ],
-          if (s.batch.isNotEmpty) ...[
-            const SizedBox(height: AppSpacing.md),
-            NotesBatchCard(tree: tree, batch: s.batch, language: s.language),
           ],
         ],
       AsyncData() => [
@@ -353,7 +350,7 @@ class _SubjectTopics extends ConsumerWidget {
         const SizedBox(height: AppSpacing.lg),
         SetupLabel(l10n.notesStepTopic),
         ...picker,
-        if (target != null || s.selection.isNotEmpty) ...[
+        if (target != null) ...[
           const SizedBox(height: AppSpacing.lg),
           SetupLabel(l10n.notesLanguageLabel),
           Align(
@@ -601,8 +598,6 @@ class _BottomBar extends ConsumerWidget {
     final l10n = context.l10n;
     final s = ref.watch(notesStudioProvider(args));
     if (s.generating) return _GenerationProgress(state: s);
-    // Two or more topics selected: one note each, one after another.
-    if (s.selection.length > 1) return _batchBar(context, ref, s);
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -627,75 +622,12 @@ class _BottomBar extends ConsumerWidget {
           ),
         GenerateBar(
           label: l10n.generateCompleteNotes,
-          hint: s.targetId == null ? l10n.notesSelectTopicFirst : null,
+          // Enabled only for exactly one valid leaf (see NotesStudio.canGenerate).
+          hint: s.canGenerate || s.busy ? null : l10n.notesSelectTopicFirst,
           busy: false,
           onPressed: s.canGenerate ? () => _generate(context, ref) : null,
         ),
       ],
-    );
-  }
-
-  Widget _batchBar(BuildContext context, WidgetRef ref, NotesStudio s) {
-    final l10n = context.l10n;
-    final c = ref.read(notesStudioProvider(args).notifier);
-    final ids = s.selection.toList(); // normalised = syllabus order
-    final byId = {for (final b in s.batch) b.id: b};
-    final failed = ids
-        .where((id) => byId[id]?.status == NoteGenStatus.failed)
-        .length;
-    final done = ids
-        .where((id) => byId[id]?.status == NoteGenStatus.generated)
-        .length;
-    if (s.batchRunning) {
-      final scheme = Theme.of(context).colorScheme;
-      final current =
-          s.batch.indexWhere((b) => b.status == NoteGenStatus.generating) + 1;
-      return Material(
-        key: const Key('batchProgress'),
-        elevation: 3,
-        color: scheme.surface,
-        child: SafeArea(
-          top: false,
-          child: ResponsiveCenter(
-            padding: const EdgeInsets.all(AppSpacing.page),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  l10n.notesBatchProgress(
-                    current == 0 ? done : current,
-                    ids.length,
-                  ),
-                  style: AppTextStyles.label,
-                ),
-                const SizedBox(height: AppSpacing.xs),
-                // Real count of saved notes (not an estimate).
-                LinearProgressIndicator(
-                  value: done / ids.length,
-                  minHeight: 4,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ],
-            ),
-          ),
-        ),
-      );
-    }
-    final allDone = done == ids.length;
-    return GenerateBar(
-      label: failed > 0
-          ? l10n.notesBatchRetry(failed)
-          : l10n.notesGenerateForN(ids.length),
-      hint: ids.length > kMaxNotesBatch
-          ? l10n.notesSelTooMany(kMaxNotesBatch)
-          : allDone
-          ? l10n.notesBatchAllDone
-          : null,
-      busy: false,
-      onPressed: s.canGenerateBatch && !allDone
-          ? () => c.generateBatch(ids)
-          : null,
     );
   }
 }
@@ -932,3 +864,88 @@ String noteVariantText(AppLocalizations l10n, String v) => switch (v) {
   'quick_revision' => l10n.notesStyleQuickRevision,
   _ => l10n.notesStyleStandard,
 };
+
+/// Old links: once the tree has loaded, a preselected node that is a leaf
+/// becomes the selected subtopic (a parent stays an overview only).
+class _LeafRestorer extends ConsumerWidget {
+  const _LeafRestorer({required this.tree, required this.args});
+  final ConceptHierarchy tree;
+  final NotesStudioArgs args;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final s = ref.watch(notesStudioProvider(args));
+    final id = s.targetId;
+    if (id != null && s.leaf == null && tree.node(id)?.isLeaf == true) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (context.mounted) {
+          ref.read(notesStudioProvider(args).notifier).restoreLeaf(tree);
+        }
+      });
+    }
+    return const SizedBox.shrink();
+  }
+}
+
+/// The ONE selected final-level subtopic with its path, and Clear.
+class _SelectedLeafCard extends StatelessWidget {
+  const _SelectedLeafCard({
+    required this.tree,
+    required this.leafId,
+    required this.language,
+    required this.onClear,
+  });
+  final ConceptHierarchy tree;
+  final String leafId;
+  final String language;
+  final VoidCallback? onClear;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final scheme = Theme.of(context).colorScheme;
+    final path = tree.pathOf(leafId);
+    return Container(
+      key: const Key('selectedLeaf'),
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.sm,
+        AppSpacing.sm,
+        AppSpacing.xs,
+        AppSpacing.sm,
+      ),
+      decoration: BoxDecoration(
+        color: scheme.primaryContainer.withValues(alpha: 0.45),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.check_circle_rounded, color: scheme.primary),
+          const SizedBox(width: AppSpacing.sm),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l10n.notesSelectedSubtopic, style: AppTextStyles.tiny),
+                Text(
+                  path.isEmpty ? leafId : path.last.title(language),
+                  style: AppTextStyles.label,
+                ),
+                if (path.length > 1)
+                  Text(
+                    [
+                      for (final n in path.take(path.length - 1))
+                        n.title(language),
+                    ].join(' › '),
+                    style: AppTextStyles.bodySmall.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          TextButton(onPressed: onClear, child: Text(l10n.notesSelClear)),
+        ],
+      ),
+    );
+  }
+}

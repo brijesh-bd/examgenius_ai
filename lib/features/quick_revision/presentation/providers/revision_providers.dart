@@ -131,6 +131,25 @@ class RevisionReader extends AsyncNotifier<RevisionReaderState> {
     }
   }
 
+  /// An [RevisionCopy.outdated] copy (older revision format) stays on screen
+  /// while the current format is prepared; on failure it is kept and the
+  /// error is rethrown for a snackbar. Only ever called by the student.
+  Future<void> upgrade() async {
+    final cur = state.value;
+    final old = cur?.copy;
+    if (cur == null || old == null || !old.outdated || cur.generating) return;
+    state = AsyncData(RevisionReaderState(copy: old, generating: true));
+    try {
+      final copy = await ref.read(revisionRepositoryProvider).generate(key);
+      if (!ref.mounted) return;
+      state = AsyncData(RevisionReaderState(copy: copy));
+      ref.read(revisionRevisionProvider.notifier).bump();
+    } on Object {
+      if (ref.mounted) state = AsyncData(RevisionReaderState(copy: old));
+      rethrow;
+    }
+  }
+
   Future<void> toggleBookmark() =>
       _flags(bookmarked: !(state.value?.copy?.bookmarked ?? false));
   Future<void> toggleRevised() =>

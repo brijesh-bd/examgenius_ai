@@ -6,6 +6,7 @@ import 'package:examgenius_ai/core/services/preferences_service.dart';
 import 'package:examgenius_ai/features/quick_revision/data/mock_revision_repository.dart';
 import 'package:examgenius_ai/features/quick_revision/domain/revision_models.dart';
 import 'package:examgenius_ai/features/quick_revision/presentation/providers/revision_providers.dart';
+import 'package:examgenius_ai/features/quick_revision/presentation/screens/revision_reader_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -123,7 +124,90 @@ void main() {
       RevisionKind.generalAwareness,
     );
     expect(RevisionKind.fromJson('something_new'), RevisionKind.general);
+    // A v1 copy (no unit / rule examples / asOf / outdated) gets safe defaults.
+    expect(c.content.formulas.single.symbols.single.unit, '');
+    expect(c.content.asOf, '');
+    expect(c.outdated, isFalse);
   });
+
+  test('v2 content JSON: symbol units, rule examples, asOf, outdated flag', () {
+    final c = RevisionCopy.fromJson({
+      'id': 'r2',
+      'examId': 'ssc_cgl',
+      'itemId': 'english.sva',
+      'chapter': 'Subject-verb agreement',
+      'kind': 'english',
+      'language': 'en',
+      'version': 1,
+      'status': 'published',
+      'outdated': true,
+      'content': {
+        'overview': 'o',
+        'asOf': 'March 2025',
+        'concepts': [
+          {
+            'heading': 'Singular subject',
+            'body': 'Takes a singular verb.',
+            'correct': 'He goes.',
+            'incorrect': 'He go.',
+          },
+          {'heading': 'Old shape', 'body': 'no examples'},
+        ],
+        'formulas': [
+          {
+            'name': 'Motion',
+            'formula': 'v = u + at',
+            'meaning': 'm',
+            'symbols': [
+              {'symbol': 'a', 'meaning': 'acceleration', 'unit': 'm/s²'},
+            ],
+            'example': {
+              'problem': 'p',
+              'steps': ['v = 14'],
+              'answer': '14 m/s',
+            },
+          },
+        ],
+      },
+    });
+    expect(c.outdated, isTrue);
+    expect(c.content.asOf, 'March 2025');
+    expect(c.content.concepts.first.correct, 'He goes.');
+    expect(c.content.concepts.first.incorrect, 'He go.');
+    expect(c.content.concepts.last.correct, '');
+    expect(c.content.formulas.single.symbols.single.unit, 'm/s²');
+    expect(c.withFlags(bookmarked: true).outdated, isTrue);
+  });
+
+  testWidgets(
+    'older-format copy stays readable; the update is prepared only when asked',
+    (tester) async {
+      final repo = MockRevisionRepository(latency: Duration.zero);
+      const key = RevisionKey(
+        examId: 'ssc_cgl',
+        itemId: 'quant.profit_loss',
+        language: 'en',
+        title: 'Profit and Loss',
+      );
+      repo.seedOutdated(key);
+      await _pump(tester, repo);
+      GoRouter.of(tester.element(find.byType(Scaffold).first))
+          .push(AppRoutes.revisionRead, extra: key);
+      await _settle(tester);
+
+      // Old copy is shown with the banner; nothing generated automatically.
+      expect(find.text('Important formulas'), findsWidgets);
+      expect(find.textContaining('older format'), findsOneWidget);
+      expect(repo.generateCalls, 0);
+
+      await tester.tap(find.text('Get updated version'));
+      await _settle(tester);
+      expect(repo.generateCalls, 1);
+      expect(find.textContaining('older format'), findsNothing);
+      expect(find.text('Important formulas'), findsWidgets);
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets(
     'Revision tab replaces Analytics; tree → reader with formulas; mark revised; quiz',
@@ -237,6 +321,36 @@ void main() {
         300,
         scrollable: find.byType(Scrollable).first,
       );
+      expect(tester.takeException(), isNull);
+    },
+  );
+  testWidgets(
+    'single-leaf rule: a chapter with units only expands; a unit opens revision',
+    (tester) async {
+      final repo = MockRevisionRepository(latency: Duration.zero);
+      await _pump(tester, repo);
+      await tester.tap(find.text('Revision'));
+      await _settle(tester);
+      await tester.tap(find.text('Quantitative Aptitude'));
+      await _settle(tester);
+      final parent = find.byKey(const ValueKey('revParent_quant.time_work'));
+      await tester.scrollUntilVisible(
+        parent,
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      // The unit is hidden until the parent is expanded; tapping the parent
+      // never opens a chapter-level revision.
+      expect(find.text('Work and Efficiency'), findsNothing);
+      await tester.tap(find.text('Time and Work'));
+      await _settle(tester);
+      expect(find.byType(RevisionReaderScreen), findsNothing);
+      expect(repo.generateCalls, 0);
+      expect(find.text('Work and Efficiency'), findsOneWidget);
+      // The unit (final-level item) opens its revision.
+      await tester.tap(find.text('Work and Efficiency'));
+      await _settle(tester);
+      expect(find.byType(RevisionReaderScreen), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

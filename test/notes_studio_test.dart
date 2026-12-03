@@ -97,11 +97,22 @@ Future<void> _pickPercentage(WidgetTester tester) async {
     _list,
     const Offset(0, -150),
   );
-  // The chapter only opens (navigation); the topic inside is selected.
-  await tester.tap(find.text('Percentage'));
-  await tester.pumpAndSettle();
-  await tester.tap(find.text('Percentage Change'));
-  await tester.pumpAndSettle();
+  // Chapter → topic → subtopic only open (navigation); the final-level
+  // subtopic is the one selectable item.
+  for (final label in [
+    'Percentage',
+    'Percentage Change',
+    'Increase and Decrease',
+    'Successive Percentage Change',
+  ]) {
+    await tester.dragUntilVisible(
+      find.text(label).hitTestable(),
+      _list,
+      const Offset(0, -100),
+    );
+    await tester.tap(find.text(label).hitTestable());
+    await tester.pumpAndSettle();
+  }
 }
 
 void main() {
@@ -178,7 +189,7 @@ void main() {
     expect(find.text('Subject'), findsNothing, reason: 'no exam chosen yet');
     expect(find.byKey(const Key('topicOverview')), findsNothing);
     expect(
-      find.text('Select at least one topic to generate notes'),
+      find.text('Select one final-level subtopic to generate notes'),
       findsOneWidget,
     );
   });

@@ -135,7 +135,9 @@ class LibrarySet {
     createdAt: DateTime.parse(j['createdAt'] as String).toLocal(),
     stats: SetStats.fromJson((j['stats'] as Map<String, dynamic>?) ?? const {}),
     isPreview: j['isPreview'] as bool? ?? false,
-    mockKind: j['kind'] == 'mock' ? (j['mockKind'] as String? ?? 'custom') : null,
+    mockKind: j['kind'] == 'mock'
+        ? (j['mockKind'] as String? ?? 'custom')
+        : null,
   );
 }
 

@@ -36,6 +36,17 @@ const kConceptPrefixes = {
   'ba': 'banking_awareness',
   'bc': 'computer',
   'pk': 'professional_it',
+  // Dedicated Computer Networks subject (old pk.computer_networks ids still resolve).
+  'cn': 'computer_networks',
+  // Dedicated science subjects (old gs.* ids still resolve).
+  'ph': 'physics',
+  'ch': 'chemistry',
+  'bi': 'biology',
+  // Dedicated IT subjects (old pk.* ids still resolve).
+  'os': 'operating_systems',
+  'db': 'dbms',
+  'ds': 'data_structures',
+  'al': 'algorithms',
 };
 
 String? conceptSubjectOf(String id) {

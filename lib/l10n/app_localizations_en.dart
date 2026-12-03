@@ -2188,7 +2188,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notesTopicHint =>
-      'Tick the topics, subtopics or micro-topics you want notes for. Chapters only open and close.';
+      'Open a chapter and topic, then select ONE final-level subtopic. Chapters and topics only open and close.';
+
+  @override
+  String get notesSelectedSubtopic => 'Selected subtopic';
+
+  @override
+  String get revisionChooseUnit => 'choose one unit';
 
   @override
   String get notesNoTreeHint => 'Select one topic.';
@@ -2229,7 +2235,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notesSelectTopicFirst =>
-      'Select at least one topic to generate notes';
+      'Select one final-level subtopic to generate notes';
 
   @override
   String genElapsed(String time) {
@@ -2762,6 +2768,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String revQuizScore(int correct, int answered) {
     return '$correct of $answered correct';
   }
+
+  @override
+  String get revisionOutdated =>
+      'This revision was prepared in an older format. You can keep reading it or get the updated version.';
+
+  @override
+  String get revisionUpdateFormat => 'Get updated version';
+
+  @override
+  String get revisionUpdating => 'Preparing the updated version…';
+
+  @override
+  String revAsOf(String date) {
+    return 'Time-sensitive facts as of $date';
+  }
+
+  @override
+  String get revCorrectExample => 'Correct';
+
+  @override
+  String get revIncorrectExample => 'Incorrect';
 
   @override
   String get revMeaning => 'Meaning';

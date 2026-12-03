@@ -361,6 +361,38 @@ void main() {
       expect(conceptSubjectOf('rr.analogy'), 'reasoning');
       expect(conceptSubjectOf('ga.history.ancient'), 'general_awareness');
       expect(conceptSubjectOf('gs.physics'), 'general_science');
+      // Dedicated Computer Networks subject; old professional_it ids unchanged.
+      expect(
+        conceptSubjectOf('cn.introduction.fundamentals.definition'),
+        'computer_networks',
+      );
+      expect(isConceptNode('cn.routing.link_state.ospf'), isTrue);
+      // Dedicated science subjects; old gs.* ids unchanged.
+      expect(
+        conceptSubjectOf('ph.light_optics.lenses.lens_formula'),
+        'physics',
+      );
+      expect(conceptSubjectOf('ch.mole_concept.mole.molar_mass'), 'chemistry');
+      expect(conceptSubjectOf('bi.cell_division.mitosis'), 'biology');
+      expect(conceptSubjectOf('gs.physics.light.eye'), 'general_science');
+      // Dedicated IT subjects (Stage 3a-1).
+      expect(
+        conceptSubjectOf('os.deadlocks.handling.bankers'),
+        'operating_systems',
+      );
+      expect(conceptSubjectOf('db.sql.joins.inner_join'), 'dbms');
+      expect(
+        conceptSubjectOf('ds.trees.binary_trees.traversals'),
+        'data_structures',
+      );
+      expect(
+        conceptSubjectOf('al.sorting.efficient_sorts.quick'),
+        'algorithms',
+      );
+      expect(
+        conceptSubjectOf('pk.computer_networks.network_layer.ipv4'),
+        'professional_it',
+      );
       expect(conceptSubjectOf('rm.percentage'), 'quant');
       expect(isConceptNode('reasoning.analogy'), isFalse);
     });

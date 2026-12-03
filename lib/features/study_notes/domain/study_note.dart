@@ -52,6 +52,39 @@ const kNoteVariants = [
   'quick_revision',
 ];
 
+/// The single selected final-level subtopic of a syllabus tree, with its
+/// hierarchy (sent as `selection`; the server validates it against the path).
+/// [subtopicId] is the leaf; [topicId] is its topic-level ancestor (the leaf
+/// itself when the leaf is a topic); null when the leaf is a chapter.
+class NotesLeaf {
+  const NotesLeaf({
+    required this.subjectId,
+    required this.chapterId,
+    required this.subtopicId,
+    this.topicId,
+  });
+
+  /// From a root-first syllabus path (chapter … leaf).
+  factory NotesLeaf.fromPath(String subjectId, List<String> path) => NotesLeaf(
+    subjectId: subjectId,
+    chapterId: path.first,
+    topicId: path.length > 1 ? path[1] : null,
+    subtopicId: path.last,
+  );
+
+  final String subjectId;
+  final String chapterId;
+  final String? topicId;
+  final String subtopicId;
+
+  Map<String, dynamic> toJson() => {
+    'subjectId': subjectId,
+    'chapterId': chapterId,
+    'topicId': topicId,
+    'subtopicId': subtopicId,
+  };
+}
+
 /// What the student asked for on the Create Notes screen.
 class NotesRequest {
   const NotesRequest({
@@ -62,7 +95,7 @@ class NotesRequest {
     required this.sections,
     this.complete = false,
     this.variant = 'standard',
-  });
+  }) : leaf = null;
 
   /// Complete topic coverage (redesigned AI Study Notes): no difficulty or
   /// section choice; the server writes every section for the whole topic.
@@ -71,9 +104,14 @@ class NotesRequest {
     required this.topicId,
     required this.language,
     this.variant = 'standard',
+    this.leaf,
   }) : level = NoteLevel.examStandard,
        sections = const {},
        complete = true;
+
+  /// The ONE selected final-level subtopic and its hierarchy (tree subjects).
+  /// The server checks it is a leaf on exactly this path.
+  final NotesLeaf? leaf;
 
   final String examId;
   final String topicId;
@@ -93,6 +131,7 @@ class NotesRequest {
     if (isConceptNode(topicId)) 'nodeId': topicId else 'topicId': topicId,
     'language': language,
     'level': level.wire,
+    if (leaf != null) 'selection': leaf!.toJson(),
     if (complete)
       'coverage': 'complete'
     else

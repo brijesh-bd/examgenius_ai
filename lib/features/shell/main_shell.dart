@@ -24,7 +24,11 @@ class MainShell extends StatelessWidget {
       (Icons.edit_outlined, Icons.edit_rounded, l10n.navPractice),
       (Icons.bookmarks_outlined, Icons.bookmarks_rounded, l10n.navSaved),
       // Quick Revision replaces the Analytics placeholder (analytics data is kept).
-      (Icons.auto_stories_outlined, Icons.auto_stories_rounded, l10n.navRevision),
+      (
+        Icons.auto_stories_outlined,
+        Icons.auto_stories_rounded,
+        l10n.navRevision,
+      ),
     ];
     final wide = MediaQuery.sizeOf(context).width >= 840;
 

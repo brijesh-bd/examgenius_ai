@@ -3899,8 +3899,20 @@ abstract class AppLocalizations {
   /// No description provided for @notesTopicHint.
   ///
   /// In en, this message translates to:
-  /// **'Tick the topics, subtopics or micro-topics you want notes for. Chapters only open and close.'**
+  /// **'Open a chapter and topic, then select ONE final-level subtopic. Chapters and topics only open and close.'**
   String get notesTopicHint;
+
+  /// No description provided for @notesSelectedSubtopic.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected subtopic'**
+  String get notesSelectedSubtopic;
+
+  /// No description provided for @revisionChooseUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'choose one unit'**
+  String get revisionChooseUnit;
 
   /// No description provided for @notesNoTreeHint.
   ///
@@ -3977,7 +3989,7 @@ abstract class AppLocalizations {
   /// No description provided for @notesSelectTopicFirst.
   ///
   /// In en, this message translates to:
-  /// **'Select at least one topic to generate notes'**
+  /// **'Select one final-level subtopic to generate notes'**
   String get notesSelectTopicFirst;
 
   /// No description provided for @genElapsed.
@@ -4843,6 +4855,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{correct} of {answered} correct'**
   String revQuizScore(int correct, int answered);
+
+  /// No description provided for @revisionOutdated.
+  ///
+  /// In en, this message translates to:
+  /// **'This revision was prepared in an older format. You can keep reading it or get the updated version.'**
+  String get revisionOutdated;
+
+  /// No description provided for @revisionUpdateFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Get updated version'**
+  String get revisionUpdateFormat;
+
+  /// No description provided for @revisionUpdating.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing the updated version…'**
+  String get revisionUpdating;
+
+  /// No description provided for @revAsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Time-sensitive facts as of {date}'**
+  String revAsOf(String date);
+
+  /// No description provided for @revCorrectExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct'**
+  String get revCorrectExample;
+
+  /// No description provided for @revIncorrectExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect'**
+  String get revIncorrectExample;
 
   /// No description provided for @revMeaning.
   ///

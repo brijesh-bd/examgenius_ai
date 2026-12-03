@@ -195,7 +195,8 @@ class _TreeView extends StatelessWidget {
         ],
         if (bookmarked.isNotEmpty) ...[
           SectionHeader(title: l10n.revisionBookmarked),
-          for (final (_, c) in bookmarked) _ChapterTile(node: c, scope: scope),
+          for (final (_, c) in bookmarked)
+            _ChapterTile(node: c, scope: scope, savedRecord: true),
           const SizedBox(height: 16),
         ],
         SectionHeader(title: l10n.revisionSubjects),
@@ -220,15 +221,21 @@ class _TreeView extends StatelessWidget {
   }
 }
 
+/// One syllabus row. Project-wide rule: only a final-level item (a unit, or
+/// a chapter without units) opens revision; a chapter split into units is a
+/// parent that only expands / collapses. [savedRecord]: the student's own
+/// bookmarked entry, which always opens its existing copy.
 class _ChapterTile extends StatelessWidget {
   const _ChapterTile({
     required this.node,
     required this.scope,
     this.indent = 0,
+    this.savedRecord = false,
   });
   final RevisionNode node;
   final RevisionScope scope;
   final double indent;
+  final bool savedRecord;
 
   @override
   Widget build(BuildContext context) {
@@ -273,11 +280,19 @@ class _ChapterTile extends StatelessWidget {
           : null,
       onTap: () => open(node),
     );
-    if (node.units.isEmpty) return tile;
-    // Topics with learning units: the whole chapter, or one unit.
-    return Column(
+    if (node.units.isEmpty || savedRecord) return tile;
+    // Parent chapter: navigation only (no chapter-level revision); its units
+    // are the selectable final-level items.
+    return ExpansionTile(
+      key: ValueKey('revParent_${node.id}'),
+      tilePadding: EdgeInsetsDirectional.only(start: 16 + indent, end: 12),
+      leading: Icon(Icons.folder_open_rounded, color: scheme.primary),
+      title: Text(node.name),
+      subtitle: Text(
+        '${node.units.length} · ${l10n.revisionChooseUnit}',
+        style: AppTextStyles.caption,
+      ),
       children: [
-        tile,
         for (final u in node.units)
           _ChapterTile(node: u, scope: scope, indent: indent + 24),
       ],
