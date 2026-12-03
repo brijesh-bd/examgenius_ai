@@ -70,6 +70,7 @@ abstract final class AppRoutes {
   /// test route takes a PreparedSource (session already created).
   static const mockTests = '/mock';
   static const currentAffairs = '/current-affairs';
+  static const syllabusAudit = '/admin/syllabus-audit';
   static const mockSetup = '/mock/setup';
   static const mockTest = '/mock/test';
 

@@ -3113,4 +3113,89 @@ class AppLocalizationsEn extends AppLocalizations {
   String limitDailyMocksBody(int max) {
     return 'Your plan allows $max mock test(s) per day. Upgrade to Pro for unlimited mock tests, or come back tomorrow.';
   }
+
+  @override
+  String get auditTitle => 'Syllabus audit';
+
+  @override
+  String get auditEntrySub =>
+      'Admin: coverage, gaps, titles, status and sources';
+
+  @override
+  String get auditAll => 'All';
+
+  @override
+  String get auditIssuesOnly => 'With issues';
+
+  @override
+  String get auditNothing => 'Nothing to show';
+
+  @override
+  String auditCounts(int chapters, int topics, int leaves) {
+    return '$chapters chapters · $topics topics · $leaves final units';
+  }
+
+  @override
+  String auditChapterCounts(int topics, int leaves) {
+    return '$topics topics · $leaves units';
+  }
+
+  @override
+  String get statusOfficial => 'Official';
+
+  @override
+  String get statusSupplementary => 'Supplementary';
+
+  @override
+  String get statusUnverified => 'Unverified';
+
+  @override
+  String get statusDraft => 'Draft';
+
+  @override
+  String get auditProblems => 'Structural problems';
+
+  @override
+  String get auditChapters => 'Mapped chapters';
+
+  @override
+  String get auditMissingChapters =>
+      'Library chapters not mapped for this exam';
+
+  @override
+  String get auditChaptersWithoutTopics => 'Chapters without topics';
+
+  @override
+  String get auditTopicsWithoutSubtopics => 'Topics without subtopics';
+
+  @override
+  String get auditTitleProblems => 'English / Hindi title problems';
+
+  @override
+  String get auditDuplicates => 'Repeated titles in a chapter (review)';
+
+  @override
+  String get auditRepeatsParent => 'Child repeats its parent’s title';
+
+  @override
+  String get auditRetired => 'Retired nodes (still resolve)';
+
+  @override
+  String get auditSuperseded => 'Superseded chapters';
+
+  @override
+  String get auditNone => 'None';
+
+  @override
+  String get auditSources => 'Sources';
+
+  @override
+  String get auditUnknownSource => 'Unknown source id';
+
+  @override
+  String get auditOfficialSource => 'Official notification';
+
+  @override
+  String get auditSecondarySource =>
+      'Secondary reference (not proof of official syllabus)';
 }

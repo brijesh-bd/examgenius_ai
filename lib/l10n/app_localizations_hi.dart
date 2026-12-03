@@ -3106,4 +3106,88 @@ class AppLocalizationsHi extends AppLocalizations {
   String limitDailyMocksBody(int max) {
     return 'आपकी योजना में प्रतिदिन $max मॉक टेस्ट शामिल हैं। असीमित मॉक टेस्ट के लिए Pro लें, या कल फिर आएँ।';
   }
+
+  @override
+  String get auditTitle => 'पाठ्यक्रम ऑडिट';
+
+  @override
+  String get auditEntrySub => 'एडमिन: कवरेज, कमियाँ, शीर्षक, स्थिति और स्रोत';
+
+  @override
+  String get auditAll => 'सभी';
+
+  @override
+  String get auditIssuesOnly => 'समस्याओं वाले';
+
+  @override
+  String get auditNothing => 'दिखाने के लिए कुछ नहीं';
+
+  @override
+  String auditCounts(int chapters, int topics, int leaves) {
+    return '$chapters अध्याय · $topics विषय · $leaves अंतिम इकाइयाँ';
+  }
+
+  @override
+  String auditChapterCounts(int topics, int leaves) {
+    return '$topics विषय · $leaves इकाइयाँ';
+  }
+
+  @override
+  String get statusOfficial => 'आधिकारिक';
+
+  @override
+  String get statusSupplementary => 'पूरक';
+
+  @override
+  String get statusUnverified => 'असत्यापित';
+
+  @override
+  String get statusDraft => 'मसौदा';
+
+  @override
+  String get auditProblems => 'संरचनात्मक समस्याएँ';
+
+  @override
+  String get auditChapters => 'जोड़े गए अध्याय';
+
+  @override
+  String get auditMissingChapters =>
+      'इस परीक्षा में न जोड़े गए लाइब्रेरी अध्याय';
+
+  @override
+  String get auditChaptersWithoutTopics => 'बिना विषयों वाले अध्याय';
+
+  @override
+  String get auditTopicsWithoutSubtopics => 'बिना उप-विषयों वाले विषय';
+
+  @override
+  String get auditTitleProblems => 'अंग्रेज़ी / हिंदी शीर्षक समस्याएँ';
+
+  @override
+  String get auditDuplicates => 'एक अध्याय में दोहराए गए शीर्षक (जाँचें)';
+
+  @override
+  String get auditRepeatsParent => 'उप-नोड में मूल नोड का शीर्षक दोहराया गया';
+
+  @override
+  String get auditRetired => 'सेवानिवृत्त नोड (अब भी खुलते हैं)';
+
+  @override
+  String get auditSuperseded => 'प्रतिस्थापित अध्याय';
+
+  @override
+  String get auditNone => 'कोई नहीं';
+
+  @override
+  String get auditSources => 'स्रोत';
+
+  @override
+  String get auditUnknownSource => 'अज्ञात स्रोत आईडी';
+
+  @override
+  String get auditOfficialSource => 'आधिकारिक अधिसूचना';
+
+  @override
+  String get auditSecondarySource =>
+      'द्वितीयक संदर्भ (आधिकारिक पाठ्यक्रम का प्रमाण नहीं)';
 }

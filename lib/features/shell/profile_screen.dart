@@ -3,8 +3,11 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_typography.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../core/routes/app_routes.dart';
 import '../../core/utils/l10n_ext.dart';
+import '../admin_audit/presentation/providers/audit_providers.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../localization/settings_providers.dart';
 import '../authentication/presentation/providers/auth_providers.dart';
@@ -56,6 +59,20 @@ class ProfileScreen extends ConsumerWidget {
                 ),
                 const SizedBox(height: 12),
                 const MyPlanCard(),
+                // Admin tools: shown only when the server says this user is an admin.
+                if (ref.watch(isAdminProvider).value ?? false) ...[
+                  const SizedBox(height: 12),
+                  Card(
+                    child: ListTile(
+                      key: const Key('syllabusAuditEntry'),
+                      leading: const Icon(Icons.fact_check_outlined),
+                      title: Text(l10n.auditTitle),
+                      subtitle: Text(l10n.auditEntrySub),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () => context.push(AppRoutes.syllabusAudit),
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 24),
                 SectionHeader(title: l10n.language),
                 SegmentedButton<String>(

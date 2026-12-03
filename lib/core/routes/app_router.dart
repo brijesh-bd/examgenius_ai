@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../features/admin_audit/presentation/screens/syllabus_audit_screen.dart';
 import '../../features/current_affairs/presentation/screens/current_affairs_screen.dart';
 import '../../features/learn_practice/presentation/screens/learn_practice_screen.dart';
 import '../../features/learn_practice/presentation/screens/learn_session_screen.dart';
@@ -153,6 +154,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (_, s) => RevisionReaderScreen(
           revisionKey: s.extra is RevisionKey ? s.extra as RevisionKey : null,
         ),
+      ),
+      GoRoute(
+        path: AppRoutes.syllabusAudit,
+        parentNavigatorKey: _rootKey,
+        builder: (_, _) => const SyllabusAuditScreen(),
       ),
       GoRoute(
         path: AppRoutes.currentAffairs,

@@ -5485,6 +5485,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your plan allows {max} mock test(s) per day. Upgrade to Pro for unlimited mock tests, or come back tomorrow.'**
   String limitDailyMocksBody(int max);
+
+  /// No description provided for @auditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Syllabus audit'**
+  String get auditTitle;
+
+  /// No description provided for @auditEntrySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin: coverage, gaps, titles, status and sources'**
+  String get auditEntrySub;
+
+  /// No description provided for @auditAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get auditAll;
+
+  /// No description provided for @auditIssuesOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'With issues'**
+  String get auditIssuesOnly;
+
+  /// No description provided for @auditNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to show'**
+  String get auditNothing;
+
+  /// No description provided for @auditCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{chapters} chapters · {topics} topics · {leaves} final units'**
+  String auditCounts(int chapters, int topics, int leaves);
+
+  /// No description provided for @auditChapterCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{topics} topics · {leaves} units'**
+  String auditChapterCounts(int topics, int leaves);
+
+  /// No description provided for @statusOfficial.
+  ///
+  /// In en, this message translates to:
+  /// **'Official'**
+  String get statusOfficial;
+
+  /// No description provided for @statusSupplementary.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplementary'**
+  String get statusSupplementary;
+
+  /// No description provided for @statusUnverified.
+  ///
+  /// In en, this message translates to:
+  /// **'Unverified'**
+  String get statusUnverified;
+
+  /// No description provided for @statusDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get statusDraft;
+
+  /// No description provided for @auditProblems.
+  ///
+  /// In en, this message translates to:
+  /// **'Structural problems'**
+  String get auditProblems;
+
+  /// No description provided for @auditChapters.
+  ///
+  /// In en, this message translates to:
+  /// **'Mapped chapters'**
+  String get auditChapters;
+
+  /// No description provided for @auditMissingChapters.
+  ///
+  /// In en, this message translates to:
+  /// **'Library chapters not mapped for this exam'**
+  String get auditMissingChapters;
+
+  /// No description provided for @auditChaptersWithoutTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapters without topics'**
+  String get auditChaptersWithoutTopics;
+
+  /// No description provided for @auditTopicsWithoutSubtopics.
+  ///
+  /// In en, this message translates to:
+  /// **'Topics without subtopics'**
+  String get auditTopicsWithoutSubtopics;
+
+  /// No description provided for @auditTitleProblems.
+  ///
+  /// In en, this message translates to:
+  /// **'English / Hindi title problems'**
+  String get auditTitleProblems;
+
+  /// No description provided for @auditDuplicates.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeated titles in a chapter (review)'**
+  String get auditDuplicates;
+
+  /// No description provided for @auditRepeatsParent.
+  ///
+  /// In en, this message translates to:
+  /// **'Child repeats its parent’s title'**
+  String get auditRepeatsParent;
+
+  /// No description provided for @auditRetired.
+  ///
+  /// In en, this message translates to:
+  /// **'Retired nodes (still resolve)'**
+  String get auditRetired;
+
+  /// No description provided for @auditSuperseded.
+  ///
+  /// In en, this message translates to:
+  /// **'Superseded chapters'**
+  String get auditSuperseded;
+
+  /// No description provided for @auditNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get auditNone;
+
+  /// No description provided for @auditSources.
+  ///
+  /// In en, this message translates to:
+  /// **'Sources'**
+  String get auditSources;
+
+  /// No description provided for @auditUnknownSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown source id'**
+  String get auditUnknownSource;
+
+  /// No description provided for @auditOfficialSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Official notification'**
+  String get auditOfficialSource;
+
+  /// No description provided for @auditSecondarySource.
+  ///
+  /// In en, this message translates to:
+  /// **'Secondary reference (not proof of official syllabus)'**
+  String get auditSecondarySource;
 }
 
 class _AppLocalizationsDelegate
