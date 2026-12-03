@@ -617,7 +617,7 @@
   "collapse": "बंद करें",
   "stepConcepts": "अध्याय और अवधारणाएँ",
   "conceptsSelected": "{count} अवधारणाएँ",
-  "selectConceptHint": "कम से कम एक अध्याय या अवधारणा चुनें",
+  "selectConceptHint": "अध्याय खोलें और एक अंतिम स्तर की अवधारणा चुनें",
   "notesExactConcept": "सटीक अवधारणा चुनें",
   "notesExactConceptBody": "रेलवे गणित के किसी एक अध्याय, विषय या अवधारणा के नोट्स",
   "notesConceptPickerTitle": "गणित की अवधारणाएँ",

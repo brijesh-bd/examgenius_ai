@@ -2133,7 +2133,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get selectConceptHint => 'Select at least one chapter or concept';
+  String get selectConceptHint =>
+      'Open a chapter and select one final-level concept';
 
   @override
   String get notesExactConcept => 'Choose an exact concept';

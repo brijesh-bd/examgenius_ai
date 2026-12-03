@@ -142,16 +142,18 @@ void main() {
       expect(form().isComplete, isTrue);
     });
 
-    test('multi-select across subjects, select all and clear per subject', () {
-      ctl().toggleTopic('math.a');
-      ctl().toggleTopic('gk.x');
-      ctl().toggleTopic('math.a');
-      expect(form().topicIds, {'gk.x'});
-      ctl().selectAllIn(subject);
-      expect(form().topicIds, {'math.a', 'math.b', 'math.c', 'gk.x'});
-      ctl().clearSubject(subject);
-      expect(form().topicIds, {'gk.x'});
-    });
+    test(
+      'single selection: a new topic replaces the old; same topic clears',
+      () {
+        ctl().toggleTopic('math.a');
+        ctl().toggleTopic('gk.x');
+        expect(form().topicIds, {'gk.x'});
+        ctl().toggleTopic('math.a');
+        expect(form().topicIds, {'math.a'});
+        ctl().toggleTopic('math.a');
+        expect(form().topicIds, isEmpty);
+      },
+    );
 
     test('source, mode and active subject survive other edits', () {
       ctl().setSource(QuestionSource.ai);
@@ -163,9 +165,8 @@ void main() {
       expect(form().activeSubjectId, 'math');
     });
 
-    test('select all only adds the topics visible in a search', () {
-      ctl().selectAllIn(subject, visible: ['math.b']);
-      expect(form().topicIds, {'math.b'});
+    test('clear topics empties the single selection', () {
+      ctl().toggleTopic(subject.topics.first.id);
       ctl().clearTopics();
       expect(form().topicIds, isEmpty);
     });

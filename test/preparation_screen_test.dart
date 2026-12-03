@@ -72,9 +72,28 @@ Future<void> _tap(WidgetTester tester, Finder f) async {
 }
 
 Future<void> _pickTopic(WidgetTester tester) async {
-  // Railway Mathematics uses the concept tree: pick one chapter.
+  // Railway Mathematics uses the concept tree: expand to ONE final-level leaf.
   await _tap(tester, find.widgetWithText(ChoiceChip, 'Mathematics'));
-  await _tap(tester, find.byKey(const ValueKey('check_rm.percentage')));
+  expect(
+    find.byKey(const ValueKey('check_rm.percentage')),
+    findsNothing,
+    reason: 'chapters are not selectable',
+  );
+  for (final id in [
+    'rm.percentage',
+    'rm.percentage.change',
+    'rm.percentage.change.increase_decrease',
+  ]) {
+    await _tap(tester, find.byKey(ValueKey('expand_$id')));
+  }
+  await _tap(
+    tester,
+    find.byKey(
+      const ValueKey(
+        'check_rm.percentage.change.increase_decrease.successive_change',
+      ),
+    ),
+  );
 }
 
 /// Lets the mock test generation and timers finish.
@@ -145,32 +164,29 @@ void main() {
     expect(_startEnabled(tester), isFalse);
   });
 
-  testWidgets('subject switch clears topics; select all and clear', (
-    tester,
-  ) async {
-    await _open(tester);
-    await _pickTopic(tester);
-    expect(find.text('Chapters & concepts · 1 concept'), findsOneWidget);
+  testWidgets(
+    'subject switch clears topics; one topic at a time, no select all',
+    (tester) async {
+      await _open(tester);
+      await _pickTopic(tester);
+      expect(find.text('Chapters & concepts · 1 concept'), findsOneWidget);
 
-    await _tap(tester, find.widgetWithText(ChoiceChip, 'General Awareness'));
-    expect(find.textContaining('selected'), findsNothing);
-    expect(find.textContaining('concept'), findsNothing);
-    expect(_startEnabled(tester), isFalse);
+      await _tap(tester, find.widgetWithText(ChoiceChip, 'General Awareness'));
+      expect(find.textContaining('selected'), findsNothing);
+      expect(find.textContaining('concept'), findsNothing);
+      expect(_startEnabled(tester), isFalse);
 
-    await _tap(tester, find.text('Select all'));
-    bool allOn() => tester
-        .widgetList<FilterChip>(find.byType(FilterChip))
-        .every((c) => c.selected);
-    expect(allOn(), isTrue);
-    expect(_startEnabled(tester), isTrue);
-    await _tap(tester, find.text('Clear'));
-    expect(
-      tester
-          .widgetList<FilterChip>(find.byType(FilterChip))
-          .any((c) => c.selected),
-      isFalse,
-    );
-  });
+      expect(find.text('Select all'), findsNothing);
+      await _tap(tester, find.widgetWithText(ChoiceChip, 'History'));
+      await _tap(tester, find.widgetWithText(ChoiceChip, 'Geography'));
+      expect(_chipSelected(tester, 'Geography'), isTrue);
+      expect(_chipSelected(tester, 'History'), isFalse, reason: 'replaced');
+      expect(_startEnabled(tester), isTrue);
+      await _tap(tester, find.text('Clear'));
+      expect(_chipSelected(tester, 'Geography'), isFalse);
+      expect(_startEnabled(tester), isFalse);
+    },
+  );
 
   testWidgets('Free: 5/10 open, 20/30/40 locked with upgrade', (tester) async {
     await _open(tester, setsUsed: 1);

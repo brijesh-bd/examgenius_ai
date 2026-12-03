@@ -1356,7 +1356,7 @@
       }
     }
   },
-  "selectConceptHint": "Select at least one chapter or concept",
+  "selectConceptHint": "Open a chapter and select one final-level concept",
   "notesExactConcept": "Choose an exact concept",
   "notesExactConceptBody": "Notes for one chapter, topic or concept of Railway Mathematics",
   "notesConceptPickerTitle": "Mathematics concepts",

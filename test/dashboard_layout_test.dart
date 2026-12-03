@@ -200,14 +200,34 @@ void main() {
     await tester.tap(find.widgetWithText(ChoiceChip, 'Mathematics'));
     await tester.pumpAndSettle();
     // Railway Mathematics: the concept tree replaces topic chips.
-    expect(find.text('Select at least one chapter or concept'), findsOneWidget);
-    final check = find.byKey(const ValueKey('check_rm.time_work'));
+    expect(
+      find.text('Open a chapter and select one final-level concept'),
+      findsOneWidget,
+    );
+    expect(find.byKey(const ValueKey('check_rm.time_work')), findsNothing);
+    for (final id in [
+      'rm.time_work',
+      'rm.time_work.combined',
+      'rm.time_work.combined.together',
+    ]) {
+      final e = find.byKey(ValueKey('expand_$id'));
+      await tester.ensureVisible(e);
+      await tester.pumpAndSettle();
+      await tester.tap(e);
+      await tester.pumpAndSettle();
+    }
+    final check = find.byKey(
+      const ValueKey('check_rm.time_work.combined.together.working_together'),
+    );
     await tester.ensureVisible(check);
     await tester.pumpAndSettle();
     await tester.tap(check);
     await tester.pumpAndSettle();
     expect(find.text('Chapters & concepts · 1 concept'), findsOneWidget);
-    expect(find.text('Select at least one chapter or concept'), findsNothing);
+    expect(
+      find.text('Open a chapter and select one final-level concept'),
+      findsNothing,
+    );
     expect(
       generateButton('Start Practice – 10 Questions').onPressed,
       isNotNull,

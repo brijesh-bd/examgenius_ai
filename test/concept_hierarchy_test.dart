@@ -123,19 +123,21 @@ void main() {
       addTearDown(container.dispose);
       final c = container.read(generatorFormProvider('rrb_je').notifier);
       c.selectSubject(kMathSubjectId);
-      c.toggleNode(t, 'rm.percentage');
+      c.toggleNode(t, 'rm.percentage'); // parent: ignored (expand only)
       c.toggleNode(t, _by3);
       c.toggleNode(t, _by3); // off again
+      c.toggleNode(t, _by11);
+      c.toggleNode(t, _by3); // replaces _by11 (one leaf at a time)
       c.toggleNode(t, _by11);
       final r = c.buildRequest(
         examName: 'RRB JE',
         syllabus: const Syllabus(examId: 'rrb_je', subjects: []),
         mathTree: t,
       )!;
-      expect(r.selectedNodeIds, [_by11, 'rm.percentage']);
+      expect(r.selectedNodeIds, [_by11]);
       final json = r.toJson();
       expect(json['subjectId'], 'quant');
-      expect(json['selectedNodeIds'], [_by11, 'rm.percentage']);
+      expect(json['selectedNodeIds'], [_by11]);
       // Changing subject (or exam = another form) resets the selection.
       c.selectSubject('reasoning');
       expect(container.read(generatorFormProvider('rrb_je')).nodeIds, isEmpty);
@@ -397,18 +399,13 @@ void main() {
       expect(isConceptNode('reasoning.analogy'), isFalse);
     });
 
-    test('whole-subject toggle and micro-concept request', () async {
+    test('no whole-subject selection; parents ignored; leaf request', () async {
       final t = (await reasoning('rrb_je'))!;
       final container = ProviderContainer();
       addTearDown(container.dispose);
       final c = container.read(generatorFormProvider('rrb_je').notifier);
       c.selectSubject('reasoning');
-      c.toggleWholeSubject(t);
-      expect(container.read(generatorFormProvider('rrb_je')).nodeIds, {
-        'rr.analogy',
-        'rr.number_series',
-      });
-      c.toggleWholeSubject(t);
+      c.toggleNode(t, 'rr.number_series'); // chapter: never selectable
       expect(container.read(generatorFormProvider('rrb_je')).nodeIds, isEmpty);
       c.toggleNode(t, 'rr.number_series.task.missing_term');
       final r = c.buildRequest(
@@ -509,8 +506,10 @@ void main() {
           mathTree: t,
         )!;
         expect(r.toJson()["subjectId"], "reasoning");
-        // Its only concept → normalised to the whole chapter (no duplicate child id).
-        expect(r.selectedNodeIds, ["sr.number_series"]);
+        // The leaf itself is sent (never collapsed to its chapter).
+        expect(r.selectedNodeIds, [
+          "sr.number_series.question_type.missing_term",
+        ]);
       },
     );
   });

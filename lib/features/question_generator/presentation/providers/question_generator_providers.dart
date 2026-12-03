@@ -69,11 +69,14 @@ class GeneratorFormController extends Notifier<GeneratorForm> {
 
   void setMode(PracticeMode mode) => state = state.copyWith(mode: mode);
 
-  void toggleTopic(String topicId) {
-    final next = {...state.topicIds};
-    if (!next.remove(topicId)) next.add(topicId);
-    state = state.copyWith(topicIds: next);
-  }
+  /// STRICT SINGLE SELECTION: picking a topic replaces the previous one;
+  /// picking the same topic again clears it.
+  void toggleTopic(String topicId) => state = state.copyWith(
+    topicIds: state.topicIds.length == 1 && state.topicIds.contains(topicId)
+        ? const {}
+        : {topicId},
+    nodeIds: const {},
+  );
 
   /// Shows [subjectId]'s topics (selection in other subjects is kept).
   void setActiveSubject(String subjectId) =>
@@ -87,40 +90,21 @@ class GeneratorFormController extends Notifier<GeneratorForm> {
     nodeIds: const {},
   );
 
-  /// Selects / clears a concept-tree node (parents include their children).
-  void toggleNode(ConceptHierarchy tree, String nodeId) =>
-      state = state.copyWith(nodeIds: tree.toggle(nodeId, state.nodeIds));
+  /// STRICT SINGLE LEAF: only a final-level node (no children) can be picked;
+  /// it replaces the previous leaf, and picking it again clears it. Parent
+  /// nodes only expand/collapse (ignored here).
+  void toggleNode(ConceptHierarchy tree, String nodeId) {
+    final n = tree.node(nodeId);
+    if (n == null || !n.isLeaf) return;
+    state = state.copyWith(
+      nodeIds: state.nodeIds.length == 1 && state.nodeIds.contains(nodeId)
+          ? const {}
+          : {nodeId},
+      topicIds: const {},
+    );
+  }
 
   void clearNodes() => state = state.copyWith(nodeIds: const {});
-
-  /// Selects / clears the whole subject (every chapter of [tree]).
-  void toggleWholeSubject(ConceptHierarchy tree) {
-    final all = {for (final c in tree.chapters) c.id};
-    final everything = tree.conceptsOf(all);
-    state = state.copyWith(
-      nodeIds: tree.conceptsOf(state.nodeIds).length == everything.length
-          ? const {}
-          : all,
-    );
-  }
-
-  /// Selects every topic of [subject] (or only [visible] ones while searching).
-  void selectAllIn(SyllabusSubject subject, {Iterable<String>? visible}) {
-    state = state.copyWith(
-      topicIds: {
-        ...state.topicIds,
-        ...(visible ?? subject.topics.map((t) => t.id)),
-      },
-    );
-  }
-
-  /// Clears the selection for [subject] only.
-  void clearSubject(SyllabusSubject subject) => state = state.copyWith(
-    topicIds: {
-      for (final id in state.topicIds)
-        if (subjectIdOf(id) != subject.id) id,
-    },
-  );
 
   void clearTopics() => state = state.copyWith(topicIds: const {});
 
@@ -147,7 +131,8 @@ class GeneratorFormController extends Notifier<GeneratorForm> {
         // Chapter-level ids keep bank stats/Last Practice meaningful.
         topicIds: const [],
         subjectId: mathTree.subjectId,
-        selectedNodeIds: mathTree.ordered(mathTree.normalise(state.nodeIds)),
+        // The leaf itself (never collapsed to its parent): the server checks it is a leaf.
+        selectedNodeIds: state.nodeIds.toList(),
         difficulty: state.difficulty,
         count: state.count,
         source: state.source,

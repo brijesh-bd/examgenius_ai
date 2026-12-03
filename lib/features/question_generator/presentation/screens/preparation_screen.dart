@@ -425,7 +425,6 @@ class _ExamPrepState extends ConsumerState<_ExamPrep> {
     final topics = subject?.topics ?? const <SyllabusTopic>[];
     final collapsed = !_showAllTopics && topics.length > kCollapsedTopicCount;
     final shown = collapsed ? topics.take(kCollapsedTopicCount) : topics;
-    final allPicked = subject != null && selected == topics.length;
 
     return [
       // 2. Subject (one at a time; changing it clears the topics)
@@ -478,18 +477,14 @@ class _ExamPrepState extends ConsumerState<_ExamPrep> {
           selected == 0
               ? l10n.stepConcepts
               : '${l10n.stepConcepts} · ${l10n.conceptsSelected(selected)}',
-          // Whole subject at once (parents include their descendants).
-          trailing: TextButton(
-            key: const Key('wholeSubject'),
-            onPressed: _busy
-                ? null
-                : () => controller.toggleWholeSubject(mathTree),
-            child: Text(
-              selected == mathTree.conceptCount
-                  ? l10n.clearTopics
-                  : l10n.selectAll,
-            ),
-          ),
+          // Single leaf only: no select-all; Clear when a leaf is picked.
+          trailing: form.nodeIds.isEmpty
+              ? null
+              : TextButton(
+                  key: const Key('clearLeaf'),
+                  onPressed: _busy ? null : controller.clearNodes,
+                  child: Text(l10n.clearTopics),
+                ),
         ),
         if (!mathTree.hasOfficial)
           Padding(
@@ -506,6 +501,8 @@ class _ExamPrepState extends ConsumerState<_ExamPrep> {
           languageCode: _language,
           selection: form.nodeIds,
           enabled: !_busy,
+          // Checkbox only on final-level nodes; parents expand/collapse.
+          selectable: (n) => n.isLeaf,
           onToggle: (id) => controller.toggleNode(mathTree, id),
         ),
         if (form.nodeIds.isNotEmpty)
@@ -517,7 +514,7 @@ class _ExamPrepState extends ConsumerState<_ExamPrep> {
         const SizedBox(height: AppSpacing.lg),
       ],
 
-      // 3. Topics of the selected subject (multi-select)
+      // 3. Topics of the selected subject (exactly one)
       if (subject != null &&
           (mathAsync == null || mathAsync is AsyncData<ConceptHierarchy?>) &&
           mathTree == null) ...[
@@ -525,19 +522,19 @@ class _ExamPrepState extends ConsumerState<_ExamPrep> {
           selected == 0
               ? l10n.stepTopics
               : '${l10n.stepTopics} · ${l10n.topicsSelected(selected)}',
-          trailing: TextButton(
-            onPressed: () => allPicked
-                ? controller.clearTopics()
-                : controller.selectAllIn(subject),
-            child: Text(allPicked ? l10n.clearTopics : l10n.selectAll),
-          ),
+          trailing: form.topicIds.isEmpty
+              ? null
+              : TextButton(
+                  onPressed: controller.clearTopics,
+                  child: Text(l10n.clearTopics),
+                ),
         ),
         Wrap(
           spacing: AppSpacing.xs,
           runSpacing: AppSpacing.xs,
           children: [
             for (final t in shown)
-              FilterChip(
+              ChoiceChip(
                 label: Text(t.name),
                 selected: form.topicIds.contains(t.id),
                 onSelected: (_) => controller.toggleTopic(t.id),

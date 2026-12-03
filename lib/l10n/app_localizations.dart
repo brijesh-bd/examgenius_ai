@@ -3803,7 +3803,7 @@ abstract class AppLocalizations {
   /// No description provided for @selectConceptHint.
   ///
   /// In en, this message translates to:
-  /// **'Select at least one chapter or concept'**
+  /// **'Open a chapter and select one final-level concept'**
   String get selectConceptHint;
 
   /// No description provided for @notesExactConcept.

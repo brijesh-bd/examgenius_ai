@@ -2127,7 +2127,8 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get selectConceptHint => 'कम से कम एक अध्याय या अवधारणा चुनें';
+  String get selectConceptHint =>
+      'अध्याय खोलें और एक अंतिम स्तर की अवधारणा चुनें';
 
   @override
   String get notesExactConcept => 'सटीक अवधारणा चुनें';
