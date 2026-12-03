@@ -49,6 +49,14 @@ class DashboardScreen extends ConsumerWidget {
         onTap: () => context.push(AppRoutes.notes),
       ),
       ExamTile(
+        title: l10n.currentAffairs,
+        subtitle: l10n.currentAffairsSub,
+        icon: Icons.newspaper_rounded,
+        watermark: Icons.public_rounded,
+        color: AppColors.currentAffairs,
+        onTap: () => context.push(AppRoutes.currentAffairs),
+      ),
+      ExamTile(
         title: l10n.previousYearPapers,
         subtitle: l10n.previousYearSub,
         icon: Icons.description_rounded,

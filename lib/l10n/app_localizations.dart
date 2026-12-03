@@ -5365,6 +5365,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back online'**
   String get backOnline;
+
+  /// No description provided for @currentAffairs.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Affairs'**
+  String get currentAffairs;
+
+  /// No description provided for @currentAffairsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest 6 months, verified'**
+  String get currentAffairsSub;
+
+  /// No description provided for @caArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get caArchive;
+
+  /// No description provided for @caLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get caLanguage;
+
+  /// No description provided for @caSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search current affairs'**
+  String get caSearchHint;
+
+  /// No description provided for @caClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get caClearSearch;
+
+  /// No description provided for @caLastSixMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 6 months'**
+  String get caLastSixMonths;
+
+  /// No description provided for @caWholeMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole month'**
+  String get caWholeMonth;
+
+  /// No description provided for @caWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {n}'**
+  String caWeek(int n);
+
+  /// No description provided for @caAllCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'All categories'**
+  String get caAllCategories;
+
+  /// No description provided for @caLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load current affairs'**
+  String get caLoadError;
+
+  /// No description provided for @caEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No current affairs here yet'**
+  String get caEmptyTitle;
+
+  /// No description provided for @caEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Only verified items with an official source are shown. Try another month or category.'**
+  String get caEmptyBody;
+
+  /// No description provided for @caArchiveEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No archived months yet'**
+  String get caArchiveEmpty;
+
+  /// No description provided for @caTranslationMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Hindi version not available yet — shown in English.'**
+  String get caTranslationMissing;
+
+  /// No description provided for @caSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get caSource;
+
+  /// No description provided for @caCopyLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy link'**
+  String get caCopyLink;
+
+  /// No description provided for @caLinkCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Link copied'**
+  String get caLinkCopied;
 }
 
 class _AppLocalizationsDelegate

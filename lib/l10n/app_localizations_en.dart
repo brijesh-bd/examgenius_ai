@@ -3046,4 +3046,62 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backOnline => 'Back online';
+
+  @override
+  String get currentAffairs => 'Current Affairs';
+
+  @override
+  String get currentAffairsSub => 'Latest 6 months, verified';
+
+  @override
+  String get caArchive => 'Archive';
+
+  @override
+  String get caLanguage => 'Language';
+
+  @override
+  String get caSearchHint => 'Search current affairs';
+
+  @override
+  String get caClearSearch => 'Clear search';
+
+  @override
+  String get caLastSixMonths => 'Last 6 months';
+
+  @override
+  String get caWholeMonth => 'Whole month';
+
+  @override
+  String caWeek(int n) {
+    return 'Week $n';
+  }
+
+  @override
+  String get caAllCategories => 'All categories';
+
+  @override
+  String get caLoadError => 'Could not load current affairs';
+
+  @override
+  String get caEmptyTitle => 'No current affairs here yet';
+
+  @override
+  String get caEmptyBody =>
+      'Only verified items with an official source are shown. Try another month or category.';
+
+  @override
+  String get caArchiveEmpty => 'No archived months yet';
+
+  @override
+  String get caTranslationMissing =>
+      'Hindi version not available yet — shown in English.';
+
+  @override
+  String get caSource => 'Source';
+
+  @override
+  String get caCopyLink => 'Copy link';
+
+  @override
+  String get caLinkCopied => 'Link copied';
 }

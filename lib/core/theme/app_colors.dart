@@ -56,6 +56,7 @@ abstract final class AppColors {
   /// Home "AI Study Notes" card (took the Daily Practice slot and colour).
   static const Color studyNotes = dailyPractice;
   static const Color previousYear = Color(0xFF0EA5B7);
+  static const Color currentAffairs = Color(0xFFDC2626);
 
   /// Cycled for syllabus subject / topic cards.
   static const List<Color> subjectPalette = [

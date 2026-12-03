@@ -3039,4 +3039,62 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get backOnline => 'फिर से ऑनलाइन';
+
+  @override
+  String get currentAffairs => 'समसामयिकी';
+
+  @override
+  String get currentAffairsSub => 'पिछले 6 महीने, सत्यापित';
+
+  @override
+  String get caArchive => 'संग्रह';
+
+  @override
+  String get caLanguage => 'भाषा';
+
+  @override
+  String get caSearchHint => 'समसामयिकी खोजें';
+
+  @override
+  String get caClearSearch => 'खोज साफ़ करें';
+
+  @override
+  String get caLastSixMonths => 'पिछले 6 महीने';
+
+  @override
+  String get caWholeMonth => 'पूरा महीना';
+
+  @override
+  String caWeek(int n) {
+    return 'सप्ताह $n';
+  }
+
+  @override
+  String get caAllCategories => 'सभी श्रेणियाँ';
+
+  @override
+  String get caLoadError => 'समसामयिकी लोड नहीं हो सकी';
+
+  @override
+  String get caEmptyTitle => 'यहाँ अभी कोई समसामयिकी नहीं है';
+
+  @override
+  String get caEmptyBody =>
+      'केवल आधिकारिक स्रोत वाली सत्यापित सामग्री दिखाई जाती है। कोई अन्य महीना या श्रेणी चुनें।';
+
+  @override
+  String get caArchiveEmpty => 'अभी कोई संग्रहित महीना नहीं';
+
+  @override
+  String get caTranslationMissing =>
+      'हिंदी संस्करण अभी उपलब्ध नहीं — अंग्रेज़ी में दिखाया गया।';
+
+  @override
+  String get caSource => 'स्रोत';
+
+  @override
+  String get caCopyLink => 'लिंक कॉपी करें';
+
+  @override
+  String get caLinkCopied => 'लिंक कॉपी हो गया';
 }

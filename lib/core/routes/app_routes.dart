@@ -69,6 +69,7 @@ abstract final class AppRoutes {
   /// Universal mock tests (any exam). Setup takes a MockKind as extra; the
   /// test route takes a PreparedSource (session already created).
   static const mockTests = '/mock';
+  static const currentAffairs = '/current-affairs';
   static const mockSetup = '/mock/setup';
   static const mockTest = '/mock/test';
 
