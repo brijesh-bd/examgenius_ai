@@ -3190,4 +3190,81 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get auditSecondarySource =>
       'द्वितीयक संदर्भ (आधिकारिक पाठ्यक्रम का प्रमाण नहीं)';
+
+  @override
+  String get caExam => 'परीक्षा';
+
+  @override
+  String get caRefresh => 'रीफ़्रेश करें';
+
+  @override
+  String get caCustomRange => 'तिथि सीमा चुनें';
+
+  @override
+  String get caRangeTooLong => 'तिथि सीमा अधिकतम 366 दिनों की हो सकती है।';
+
+  @override
+  String get caAllTopics => 'सभी विषय';
+
+  @override
+  String get caSelection => 'आपका चयन';
+
+  @override
+  String get caClearSelection => 'साफ़ करें';
+
+  @override
+  String caRecordCount(int count) {
+    return '$count सत्यापित रिकॉर्ड';
+  }
+
+  @override
+  String get caPeriodHint =>
+      'पढ़ने के लिए एक महीना, सप्ताह, कई महीने या तिथि सीमा चुनें।';
+
+  @override
+  String get caActionNotes => 'स्टडी नोट्स';
+
+  @override
+  String get caActionRevision => 'क्विक रिवीज़न';
+
+  @override
+  String get caActionPractice => 'अभ्यास प्रश्न';
+
+  @override
+  String get caActionMock => 'मॉक टेस्ट';
+
+  @override
+  String get caPreparing =>
+      'सत्यापित रिकॉर्ड से तैयार किया जा रहा है… इसमें एक मिनट लग सकता है।';
+
+  @override
+  String get caReusedNotes => 'पहले से उपलब्ध — सहेजे गए नोट्स खुल रहे हैं';
+
+  @override
+  String get caReusedRevision =>
+      'पहले से उपलब्ध — सहेजा गया रिवीज़न खुल रहा है';
+
+  @override
+  String get caReusedQuestions =>
+      'इस चयन के लिए पहले से तैयार प्रश्न उपयोग किए जा रहे हैं';
+
+  @override
+  String get caErrNoRecords =>
+      'इस चयन से कोई सत्यापित समसामयिकी मेल नहीं खाती।';
+
+  @override
+  String get caErrInsufficient =>
+      'इसके लिए पर्याप्त सत्यापित समसामयिकी नहीं है। लंबी अवधि या दूसरी श्रेणी चुनें।';
+
+  @override
+  String get caErrTooLarge =>
+      'इस चयन में बहुत अधिक रिकॉर्ड हैं। इसे एक सप्ताह, श्रेणी या विषय तक सीमित करें।';
+
+  @override
+  String get caErrNoNewQuestions =>
+      'आप इस चयन के सभी प्रश्नों का अभ्यास कर चुके हैं। दूसरी अवधि या श्रेणी चुनें।';
+
+  @override
+  String get caErrGenerating =>
+      'यह अभी किसी अन्य छात्र के लिए तैयार हो रहा है। कृपया एक मिनट बाद फिर प्रयास करें।';
 }

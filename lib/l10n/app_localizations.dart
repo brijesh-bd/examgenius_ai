@@ -5641,6 +5641,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Secondary reference (not proof of official syllabus)'**
   String get auditSecondarySource;
+
+  /// No description provided for @caExam.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam'**
+  String get caExam;
+
+  /// No description provided for @caRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get caRefresh;
+
+  /// No description provided for @caCustomRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom range'**
+  String get caCustomRange;
+
+  /// No description provided for @caRangeTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'A date range can cover at most 366 days.'**
+  String get caRangeTooLong;
+
+  /// No description provided for @caAllTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'All topics'**
+  String get caAllTopics;
+
+  /// No description provided for @caSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Your selection'**
+  String get caSelection;
+
+  /// No description provided for @caClearSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get caClearSelection;
+
+  /// No description provided for @caRecordCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} verified records'**
+  String caRecordCount(int count);
+
+  /// No description provided for @caPeriodHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a month, a week, several months or a date range to study.'**
+  String get caPeriodHint;
+
+  /// No description provided for @caActionNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Study Notes'**
+  String get caActionNotes;
+
+  /// No description provided for @caActionRevision.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Revision'**
+  String get caActionRevision;
+
+  /// No description provided for @caActionPractice.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice Questions'**
+  String get caActionPractice;
+
+  /// No description provided for @caActionMock.
+  ///
+  /// In en, this message translates to:
+  /// **'Mock Test'**
+  String get caActionMock;
+
+  /// No description provided for @caPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing from verified records… this can take a minute.'**
+  String get caPreparing;
+
+  /// No description provided for @caReusedNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Already available — loading saved notes'**
+  String get caReusedNotes;
+
+  /// No description provided for @caReusedRevision.
+  ///
+  /// In en, this message translates to:
+  /// **'Already available — loading saved revision'**
+  String get caReusedRevision;
+
+  /// No description provided for @caReusedQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Using questions already prepared for this selection'**
+  String get caReusedQuestions;
+
+  /// No description provided for @caErrNoRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'No verified current affairs match this selection.'**
+  String get caErrNoRecords;
+
+  /// No description provided for @caErrInsufficient.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough verified current affairs for this. Choose a wider period or another category.'**
+  String get caErrInsufficient;
+
+  /// No description provided for @caErrTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This selection has too many records. Narrow it to a week, a category or a topic.'**
+  String get caErrTooLarge;
+
+  /// No description provided for @caErrNoNewQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'You have already practised every question for this selection. Choose another period or category.'**
+  String get caErrNoNewQuestions;
+
+  /// No description provided for @caErrGenerating.
+  ///
+  /// In en, this message translates to:
+  /// **'This is being prepared for another student right now. Please try again in a minute.'**
+  String get caErrGenerating;
 }
 
 class _AppLocalizationsDelegate

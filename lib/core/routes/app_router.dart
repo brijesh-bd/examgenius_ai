@@ -153,6 +153,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         parentNavigatorKey: _rootKey,
         builder: (_, s) => RevisionReaderScreen(
           revisionKey: s.extra is RevisionKey ? s.extra as RevisionKey : null,
+          preloaded: s.extra is RevisionCopy ? s.extra as RevisionCopy : null,
         ),
       ),
       GoRoute(

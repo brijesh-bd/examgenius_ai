@@ -18,12 +18,33 @@ import '../widgets/revision_widgets.dart';
 /// tables, diagram, facts, last-minute points and a rapid quiz.
 /// Quick-access chips jump to formulas / facts / last-minute / quiz.
 class RevisionReaderScreen extends ConsumerWidget {
-  const RevisionReaderScreen({super.key, required this.revisionKey});
+  const RevisionReaderScreen({
+    super.key,
+    required this.revisionKey,
+    this.preloaded,
+  });
   final RevisionKey? revisionKey;
+
+  /// A copy that was not loaded by key (e.g. Current Affairs revision built
+  /// from verified records): shown as is, without bookmark/revised actions.
+  final RevisionCopy? preloaded;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final pre = preloaded;
+    if (pre != null) {
+      return Scaffold(
+        appBar: AppBar(
+          title: Text(
+            pre.chapter,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+        body: _Document(copy: pre, onUpgrade: () {}, onToggleRevised: null),
+      );
+    }
     final key = revisionKey;
     if (key == null) {
       return Scaffold(
@@ -231,7 +252,9 @@ class _Document extends StatefulWidget {
     this.upgrading = false,
   });
   final RevisionCopy copy;
-  final VoidCallback onToggleRevised;
+
+  /// Null = no "mark as revised" button (preloaded copies, e.g. Current Affairs).
+  final VoidCallback? onToggleRevised;
   final VoidCallback onUpgrade;
   final bool upgrading;
 
@@ -507,26 +530,27 @@ class _DocumentState extends State<_Document> {
               body,
             ],
             const SizedBox(height: 24),
-            copy.revised
-                ? OutlinedButton.icon(
-                    onPressed: widget.onToggleRevised,
-                    icon: const Icon(
-                      Icons.check_circle_rounded,
-                      color: AppColors.success,
+            if (widget.onToggleRevised != null)
+              copy.revised
+                  ? OutlinedButton.icon(
+                      onPressed: widget.onToggleRevised,
+                      icon: const Icon(
+                        Icons.check_circle_rounded,
+                        color: AppColors.success,
+                      ),
+                      label: Text(l10n.revisionRevisedDone),
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: const Size.fromHeight(48),
+                      ),
+                    )
+                  : FilledButton.icon(
+                      onPressed: widget.onToggleRevised,
+                      icon: const Icon(Icons.done_all_rounded),
+                      label: Text(l10n.revisionMarkRevised),
+                      style: FilledButton.styleFrom(
+                        minimumSize: const Size.fromHeight(48),
+                      ),
                     ),
-                    label: Text(l10n.revisionRevisedDone),
-                    style: OutlinedButton.styleFrom(
-                      minimumSize: const Size.fromHeight(48),
-                    ),
-                  )
-                : FilledButton.icon(
-                    onPressed: widget.onToggleRevised,
-                    icon: const Icon(Icons.done_all_rounded),
-                    label: Text(l10n.revisionMarkRevised),
-                    style: FilledButton.styleFrom(
-                      minimumSize: const Size.fromHeight(48),
-                    ),
-                  ),
           ],
         ),
       ),

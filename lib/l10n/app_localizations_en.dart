@@ -3198,4 +3198,80 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get auditSecondarySource =>
       'Secondary reference (not proof of official syllabus)';
+
+  @override
+  String get caExam => 'Exam';
+
+  @override
+  String get caRefresh => 'Refresh';
+
+  @override
+  String get caCustomRange => 'Custom range';
+
+  @override
+  String get caRangeTooLong => 'A date range can cover at most 366 days.';
+
+  @override
+  String get caAllTopics => 'All topics';
+
+  @override
+  String get caSelection => 'Your selection';
+
+  @override
+  String get caClearSelection => 'Clear';
+
+  @override
+  String caRecordCount(int count) {
+    return '$count verified records';
+  }
+
+  @override
+  String get caPeriodHint =>
+      'Choose a month, a week, several months or a date range to study.';
+
+  @override
+  String get caActionNotes => 'Study Notes';
+
+  @override
+  String get caActionRevision => 'Quick Revision';
+
+  @override
+  String get caActionPractice => 'Practice Questions';
+
+  @override
+  String get caActionMock => 'Mock Test';
+
+  @override
+  String get caPreparing =>
+      'Preparing from verified records… this can take a minute.';
+
+  @override
+  String get caReusedNotes => 'Already available — loading saved notes';
+
+  @override
+  String get caReusedRevision => 'Already available — loading saved revision';
+
+  @override
+  String get caReusedQuestions =>
+      'Using questions already prepared for this selection';
+
+  @override
+  String get caErrNoRecords =>
+      'No verified current affairs match this selection.';
+
+  @override
+  String get caErrInsufficient =>
+      'Not enough verified current affairs for this. Choose a wider period or another category.';
+
+  @override
+  String get caErrTooLarge =>
+      'This selection has too many records. Narrow it to a week, a category or a topic.';
+
+  @override
+  String get caErrNoNewQuestions =>
+      'You have already practised every question for this selection. Choose another period or category.';
+
+  @override
+  String get caErrGenerating =>
+      'This is being prepared for another student right now. Please try again in a minute.';
 }

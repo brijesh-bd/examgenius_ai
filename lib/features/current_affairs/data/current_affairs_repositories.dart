@@ -36,6 +36,53 @@ class ApiCurrentAffairsRepository implements CurrentAffairsRepository {
       total: r['total'] as int,
     );
   }
+
+  @override
+  Future<CaSelectionInfo> selection(CaQuery query) async {
+    final r = await _api.get(
+      '/current-affairs/selection?${Uri(queryParameters: query.selectionParams()).query}',
+    );
+    return CaSelectionInfo.fromJson(r);
+  }
+
+  @override
+  Future<CaLearnResult> learn(
+    CaLearnType type,
+    CaQuery query, {
+    required String examId,
+    int? count,
+    String? requestKey,
+  }) async {
+    final sel = Map<String, String>.of(query.selectionParams())
+      ..remove('examId');
+    final r = await _api.post(
+      '/current-affairs/learn/${type.path}',
+      {
+        'examId': examId,
+        'language': query.language,
+        'selection': sel,
+        'count': ?count,
+        'requestKey': ?requestKey,
+      },
+      // Generation can take a few minutes; the server waits for a concurrent copy.
+      const Duration(minutes: 6),
+    );
+    // 202: another request is preparing the same content (Dio treats it as success).
+    if (r['code'] == 'CA_GENERATING') {
+      throw ApiException(
+        r['error'] as String? ?? '',
+        statusCode: 202,
+        code: 'CA_GENERATING',
+      );
+    }
+    return CaLearnResult(
+      type: type,
+      source: r['source'] as String? ?? 'ai',
+      noteId: (r['note'] as Map?)?['id'] as String?,
+      revision: (r['copy'] as Map?)?.cast<String, dynamic>(),
+      session: (r['session'] as Map?)?.cast<String, dynamic>(),
+    );
+  }
 }
 
 /// Offline / test data. Clearly sample content: it is never shown by the
@@ -112,21 +159,76 @@ class MockCurrentAffairsRepository implements CurrentAffairsRepository {
     );
   }
 
-  @override
-  Future<CaPage> list(CaQuery query, {int page = 1}) async {
-    await Future<void>.delayed(const Duration(milliseconds: 80));
-    final m = query.month;
+  List<CaItem> _match(CaQuery query, {bool ignoreTopic = false}) {
     final q = query.q.trim().toLowerCase();
-    final items = _items.where((i) {
+    return _items.where((i) {
       final parts = i.publishedOn.split('-').map(int.parse).toList();
-      if (m != null && (parts[0] != m.year || parts[1] != m.month)) {
+      final date = DateTime(parts[0], parts[1], parts[2]);
+      if (query.isRange &&
+          (date.isBefore(query.from!) || date.isAfter(query.to!))) {
+        return false;
+      }
+      if (!query.isRange &&
+          query.months.isNotEmpty &&
+          !query.months.any((m) => m.year == parts[0] && m.month == parts[1])) {
         return false;
       }
       if (query.week != null && i.week != query.week) return false;
       if (query.category != null && i.category != query.category) return false;
+      if (!ignoreTopic && query.topic != null && i.topic != query.topic) {
+        return false;
+      }
       if (q.isNotEmpty && !i.title.toLowerCase().contains(q)) return false;
       return true;
     }).toList();
+  }
+
+  @override
+  Future<CaPage> list(CaQuery query, {int page = 1}) async {
+    await Future<void>.delayed(const Duration(milliseconds: 80));
+    final items = _match(query);
     return CaPage(items: items, total: items.length);
+  }
+
+  @override
+  Future<CaSelectionInfo> selection(CaQuery query) async {
+    await Future<void>.delayed(const Duration(milliseconds: 40));
+    final topics = <String, int>{};
+    for (final i in _match(query, ignoreTopic: true)) {
+      topics[i.topic] = (topics[i.topic] ?? 0) + 1;
+    }
+    return CaSelectionInfo(
+      total: _match(query).length,
+      topics: [for (final e in topics.entries) CaFacet(e.key, e.value)],
+    );
+  }
+
+  /// Tests: make the next [learn] call fail with this error.
+  Object? failWith;
+
+  /// Tests: what [learn] reports as its source ('ai', 'cache', 'saved').
+  String learnSource = 'ai';
+  final List<CaLearnType> learnCalls = [];
+
+  @override
+  Future<CaLearnResult> learn(
+    CaLearnType type,
+    CaQuery query, {
+    required String examId,
+    int? count,
+    String? requestKey,
+  }) async {
+    learnCalls.add(type);
+    await Future<void>.delayed(const Duration(milliseconds: 120));
+    final e = failWith;
+    if (e != null) {
+      failWith = null;
+      throw e;
+    }
+    return CaLearnResult(
+      type: type,
+      source: learnSource,
+      noteId: type == CaLearnType.notes ? 'sample-ca-note' : null,
+    );
   }
 }
