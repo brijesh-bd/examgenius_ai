@@ -93,6 +93,17 @@ void main() {
       )?.kind,
       PlanLimitKind.savedLimit,
     );
+    expect(
+      PlanLimitHit.from(
+        const ApiException(
+          'x',
+          statusCode: 403,
+          code: 'DAILY_MOCKS',
+          details: {'max': 2},
+        ),
+      )?.kind,
+      PlanLimitKind.dailyMocks,
+    );
     expect(PlanLimitHit.from(const ApiException('x', statusCode: 503)), isNull);
     expect(PlanLimitHit.from(Exception('boom')), isNull);
   });

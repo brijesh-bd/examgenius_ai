@@ -1756,5 +1756,8 @@
   "caSource": "Source",
   "caCopyLink": "Copy link",
   "caLinkCopied": "Link copied",
-  "@caWeek": {"placeholders":{"n":{"type":"int"}}}
+  "@caWeek": {"placeholders":{"n":{"type":"int"}}},
+  "limitDailyMocksTitle": "Daily mock tests used",
+  "limitDailyMocksBody": "Your plan allows {max} mock test(s) per day. Upgrade to Pro for unlimited mock tests, or come back tomorrow.",
+  "@limitDailyMocksBody": {"placeholders":{"max":{"type":"int"}}}
 }

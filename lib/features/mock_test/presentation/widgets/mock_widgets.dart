@@ -9,6 +9,8 @@ import '../../../../core/theme/app_typography.dart';
 import '../../../../core/utils/l10n_ext.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../practice_test/domain/practice_models.dart';
+import '../../../subscription/domain/subscription_models.dart';
+import '../../../subscription/presentation/widgets/upgrade_sheet.dart';
 import '../../domain/mock_test_models.dart';
 
 String reportReasonText(AppLocalizations l10n, ReportReason r) => switch (r) {
@@ -53,6 +55,12 @@ Future<bool> showMockStartError(
   int minCount = 5,
 }) async {
   final l10n = context.l10n;
+  // Daily mock limit of the plan → the shared upgrade sheet.
+  final limit = PlanLimitHit.from(error);
+  if (limit != null) {
+    await showUpgradeSheet(context, limit);
+    return false;
+  }
   if (error is ApiException && error.code == 'MOCK_INSUFFICIENT') {
     final available = (error.details['available'] as num? ?? 0).toInt();
     final requested = (error.details['requested'] as num? ?? 0).toInt();

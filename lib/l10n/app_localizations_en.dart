@@ -3105,4 +3105,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get caLinkCopied => 'Link copied';
+
+  @override
+  String get limitDailyMocksTitle => 'Daily mock tests used';
+
+  @override
+  String limitDailyMocksBody(int max) {
+    return 'Your plan allows $max mock test(s) per day. Upgrade to Pro for unlimited mock tests, or come back tomorrow.';
+  }
 }

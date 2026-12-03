@@ -151,6 +151,7 @@ class SubscriptionStatus {
 enum PlanLimitKind {
   dailySets,
   dailyAiSets,
+  dailyMocks,
   aiNotInPlan,
   dailyQuestions,
   setSize,
@@ -173,6 +174,7 @@ class PlanLimitHit {
     final kind = switch (error.code) {
       'DAILY_SETS' => PlanLimitKind.dailySets,
       'DAILY_AI_SETS' => PlanLimitKind.dailyAiSets,
+      'DAILY_MOCKS' => PlanLimitKind.dailyMocks,
       'AI_NOT_IN_PLAN' => PlanLimitKind.aiNotInPlan,
       'DAILY_QUESTIONS' => PlanLimitKind.dailyQuestions,
       'SET_SIZE' => PlanLimitKind.setSize,

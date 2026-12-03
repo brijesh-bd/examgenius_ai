@@ -25,6 +25,11 @@ import '../../domain/subscription_models.dart';
       body: l10n.limitDailyAiBody(max),
       icon: Icons.auto_awesome_rounded,
     ),
+    PlanLimitKind.dailyMocks => (
+      title: l10n.limitDailyMocksTitle,
+      body: l10n.limitDailyMocksBody(max),
+      icon: Icons.assignment_turned_in_rounded,
+    ),
     PlanLimitKind.aiNotInPlan => (
       title: l10n.limitAiNotInPlanTitle,
       body: l10n.limitAiNotInPlanBody,

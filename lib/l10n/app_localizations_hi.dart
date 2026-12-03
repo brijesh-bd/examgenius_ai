@@ -3098,4 +3098,12 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get caLinkCopied => 'लिंक कॉपी हो गया';
+
+  @override
+  String get limitDailyMocksTitle => 'आज के मॉक टेस्ट पूरे हुए';
+
+  @override
+  String limitDailyMocksBody(int max) {
+    return 'आपकी योजना में प्रतिदिन $max मॉक टेस्ट शामिल हैं। असीमित मॉक टेस्ट के लिए Pro लें, या कल फिर आएँ।';
+  }
 }

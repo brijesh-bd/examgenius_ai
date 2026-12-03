@@ -895,5 +895,7 @@
   "caTranslationMissing": "हिंदी संस्करण अभी उपलब्ध नहीं — अंग्रेज़ी में दिखाया गया।",
   "caSource": "स्रोत",
   "caCopyLink": "लिंक कॉपी करें",
-  "caLinkCopied": "लिंक कॉपी हो गया"
+  "caLinkCopied": "लिंक कॉपी हो गया",
+  "limitDailyMocksTitle": "आज के मॉक टेस्ट पूरे हुए",
+  "limitDailyMocksBody": "आपकी योजना में प्रतिदिन {max} मॉक टेस्ट शामिल हैं। असीमित मॉक टेस्ट के लिए Pro लें, या कल फिर आएँ।"
 }

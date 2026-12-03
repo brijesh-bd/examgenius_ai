@@ -5473,6 +5473,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Link copied'**
   String get caLinkCopied;
+
+  /// No description provided for @limitDailyMocksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily mock tests used'**
+  String get limitDailyMocksTitle;
+
+  /// No description provided for @limitDailyMocksBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan allows {max} mock test(s) per day. Upgrade to Pro for unlimited mock tests, or come back tomorrow.'**
+  String limitDailyMocksBody(int max);
 }
 
 class _AppLocalizationsDelegate
