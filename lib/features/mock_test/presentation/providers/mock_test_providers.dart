@@ -58,3 +58,11 @@ final mockDashboardProvider = FutureProvider.autoDispose
           .watch(mockTestRepositoryProvider)
           .dashboard(scope.examId, scope.language);
     });
+
+/// Post-submit analysis of one mock result (rule-based, plus an AI summary
+/// when the server has one). Failing here never affects the score shown.
+final mockAnalysisProvider = FutureProvider.autoDispose
+    .family<MockAnalysis, String>(
+      (ref, resultId) =>
+          ref.watch(mockTestRepositoryProvider).analysis(resultId),
+    );

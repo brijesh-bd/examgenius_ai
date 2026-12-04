@@ -80,6 +80,9 @@ abstract final class AppRoutes {
   static const mockExam = '/mock/exam';
   static const mockResult = '/mock/result';
 
+  /// Question-wise review of a mock result (PracticeResult as `extra`).
+  static const mockReview = '/mock/review';
+
   /// Learning practice session (Practice tab).
   static const learnSession = '/learn/:sessionId';
   static String learnSessionPath(String id) =>

@@ -203,6 +203,7 @@ class MockMockTestRepository implements MockTestRepository {
         ),
       ],
       insights: [AnalysisInsight('LOW_ACCURACY', 50)],
+      examId: 'ssc_cgl',
     );
   }
 

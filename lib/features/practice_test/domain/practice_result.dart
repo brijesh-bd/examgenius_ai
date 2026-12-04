@@ -46,7 +46,22 @@ class QuestionReview {
     this.formula,
     this.steps = const [],
     this.wrongReason,
+    this.subjectName,
+    this.marks,
+    this.negative,
   });
+
+  /// Mock tests only (null for practice): subject and this question's marking.
+  final String? subjectName;
+  final double? marks;
+  final double? negative;
+
+  /// Marks this answer earned under the attempt's marking (mock tests).
+  double? get marksAwarded {
+    if (marks == null) return null;
+    if (selectedIndex == null) return 0;
+    return selectedIndex == correctIndex ? marks : -(negative ?? 0);
+  }
 
   final String questionId;
   final String topicId;
@@ -106,6 +121,9 @@ class QuestionReview {
     formula: json['formula'] as String?,
     steps: (json['steps'] as List<dynamic>? ?? const []).cast<String>(),
     wrongReason: json['wrongReason'] as String?,
+    subjectName: json['subjectName'] as String?,
+    marks: (json['marks'] as num?)?.toDouble(),
+    negative: (json['negative'] as num?)?.toDouble(),
   );
 }
 

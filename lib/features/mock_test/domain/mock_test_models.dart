@@ -441,7 +441,11 @@ class MockAnalysis {
     this.timeUsedPct,
     this.aiSummary,
     this.aiTips = const [],
+    this.examId,
   });
+
+  /// Exam of the attempt (for Quick Revision / notes links).
+  final String? examId;
 
   final double negativeMarks;
   final double accuracy;
@@ -478,6 +482,7 @@ class MockAnalysis {
       insights: list('insights', AnalysisInsight.fromJson),
       aiSummary: ai?['summary'] as String?,
       aiTips: (ai?['tips'] as List<dynamic>? ?? const []).cast<String>(),
+      examId: j['examId'] as String?,
     );
   }
 }

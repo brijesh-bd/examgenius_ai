@@ -47,6 +47,7 @@ import '../../features/mock_test/presentation/screens/mock_test_dashboard_screen
 import '../../features/mock_test/presentation/screens/mock_exam_screen.dart';
 import '../../features/mock_test/presentation/screens/mock_instructions_screen.dart';
 import '../../features/mock_test/presentation/screens/mock_result_screen.dart';
+import '../../features/mock_test/presentation/screens/mock_review_screen.dart';
 import '../../features/quick_revision/domain/revision_models.dart';
 import '../../features/quick_revision/presentation/screens/quick_revision_screen.dart';
 import '../../features/quick_revision/presentation/screens/revision_library_screen.dart';
@@ -202,6 +203,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         parentNavigatorKey: _rootKey,
         builder: (_, s) => MockResultScreen(
           args: s.extra is MockResultArgs ? s.extra as MockResultArgs : null,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.mockReview,
+        parentNavigatorKey: _rootKey,
+        builder: (_, s) => MockReviewScreen(
+          result: s.extra is PracticeResult ? s.extra as PracticeResult : null,
         ),
       ),
       GoRoute(

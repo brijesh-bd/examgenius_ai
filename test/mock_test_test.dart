@@ -570,7 +570,8 @@ void main() {
         await tester.pumpAndSettle();
         expect(practice.last!.answers, {'q0_0': 1});
         expect(practice.last!.autoSubmitted, isFalse);
-        expect(find.text('Subject-wise performance'), findsOneWidget);
+        expect(find.byKey(const ValueKey('mock-final-score')), findsOneWidget);
+        expect(find.text('2 / 8'), findsOneWidget, reason: 'server score on the mock scorecard');
       },
     );
   });
