@@ -24,6 +24,14 @@ String adminErrorText(AppLocalizations l10n, Object? e) {
       case 'SUPER_ADMIN_ONLY':
         return l10n.adminErrNoPermission;
     }
+    // Paper Bank rules: the server explains exactly what blocked the action
+    // (validation errors, status, inventory settings).
+    if (e.code != null &&
+        e.statusCode != null &&
+        e.statusCode! < 500 &&
+        e.message.isNotEmpty) {
+      return e.message;
+    }
   }
   return apiErrorText(l10n, e);
 }
@@ -144,6 +152,27 @@ class AdminDashboardScreen extends ConsumerWidget {
                     route: AppRoutes.adminUsers,
                   ),
                 ],
+                if (access.can('papers')) ...[
+                  _NavTile(
+                    key: const Key('adminPapersEntry'),
+                    icon: Icons.library_books_outlined,
+                    title: l10n.paperBankTitle,
+                    subtitle: l10n.paperBankSub,
+                    route: AppRoutes.adminPapers,
+                  ),
+                  _NavTile(
+                    icon: Icons.work_history_outlined,
+                    title: l10n.paperJobsTitle,
+                    subtitle: l10n.paperJobsSub,
+                    route: AppRoutes.adminPaperJobs,
+                  ),
+                  _NavTile(
+                    icon: Icons.tune_rounded,
+                    title: l10n.paperAutomationTitle,
+                    subtitle: l10n.paperAutomationSub,
+                    route: AppRoutes.adminPaperAutomation,
+                  ),
+                ],
                 if (access.can('patterns'))
                   _NavTile(
                     key: const Key('adminPatternsEntry'),
@@ -243,6 +272,21 @@ class _OverviewGrid extends StatelessWidget {
         Icons.timer_outlined,
       ),
       (l10n.adminStatAiCalls, '${o.aiCalls24h}', Icons.auto_awesome_outlined),
+      (
+        l10n.paperStatusPublished,
+        '${o.papersPublished}',
+        Icons.assignment_turned_in_outlined,
+      ),
+      (
+        l10n.paperStatusPending,
+        '${o.papersPending}',
+        Icons.rate_review_outlined,
+      ),
+      (
+        l10n.jobFailed,
+        '${o.paperJobsFailed}',
+        Icons.report_gmailerrorred_outlined,
+      ),
     ];
     return LayoutBuilder(
       builder: (context, c) {

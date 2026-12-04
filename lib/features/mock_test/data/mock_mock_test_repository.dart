@@ -12,7 +12,14 @@ class MockMockTestRepository implements MockTestRepository {
     this.perChapter = 12,
     this.sectionalTiming = false,
     this.failAnalysis = false,
+    this.publishedPapers = true,
   });
+
+  /// One admin-published paper on the pattern (false = none published yet).
+  final bool publishedPapers;
+
+  /// Paper id sent with each full-length start (null = on-the-fly).
+  final List<String?> startedPapers = [];
 
   final Duration latency;
 
@@ -84,6 +91,17 @@ class MockMockTestRepository implements MockTestRepository {
           examYear: '2026',
           verifiedOn: '2026-12-04',
           sourceNote: 'Official notice 2026, para 13.8.',
+          papers: [
+            if (publishedPapers)
+              const MockPaper(
+                id: 'paper_1',
+                title: 'Mock Exam Tier-I — Mock 1',
+                totalQuestions: 20,
+                totalMarks: 40,
+                durationMinutes: 20,
+                language: 'en',
+              ),
+          ],
           sections: [
             for (final s in subjects)
               PatternSection(
@@ -109,6 +127,7 @@ class MockMockTestRepository implements MockTestRepository {
     final limit = Duration(minutes: p.durationMinutes!);
     final id = 'mock_${_seq++}';
     started.add(id);
+    startedPapers.add(r.paperId);
     return PracticeSession(
       sessionId: id,
       setId: 'mockset_$_seq',

@@ -54,6 +54,9 @@ class AdminOverview {
     required this.mockAttempts,
     required this.mockCompleted,
     required this.aiCalls24h,
+    this.papersPublished = 0,
+    this.papersPending = 0,
+    this.paperJobsFailed = 0,
     this.generatedAt,
   });
 
@@ -71,6 +74,9 @@ class AdminOverview {
   final int mockAttempts;
   final int mockCompleted;
   final int aiCalls24h;
+  final int papersPublished;
+  final int papersPending;
+  final int paperJobsFailed;
   final DateTime? generatedAt;
 
   factory AdminOverview.fromJson(Map<String, dynamic> j) {
@@ -93,6 +99,9 @@ class AdminOverview {
       mockAttempts: _i(m['fullLengthAttempts']),
       mockCompleted: _i(m['fullLengthCompleted']),
       aiCalls24h: _i(_m(j['ai'])['callsLast24h']),
+      papersPublished: _i(_m(j['papers'])['published']),
+      papersPending: _i(_m(j['papers'])['pendingReview']),
+      paperJobsFailed: _i(_m(j['papers'])['failedJobs']),
       generatedAt: _d(j['generatedAt']),
     );
   }

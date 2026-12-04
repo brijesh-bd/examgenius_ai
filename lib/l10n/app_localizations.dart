@@ -6793,6 +6793,492 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'by {name}'**
   String adminBy(String name);
+
+  /// No description provided for @mockInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get mockInProgress;
+
+  /// No description provided for @mockExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Time over — not submitted'**
+  String get mockExpired;
+
+  /// No description provided for @mockCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get mockCompleted;
+
+  /// No description provided for @mockFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish and submit'**
+  String get mockFinish;
+
+  /// No description provided for @mockPapersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Available mock tests'**
+  String get mockPapersTitle;
+
+  /// No description provided for @mockNoPapers.
+  ///
+  /// In en, this message translates to:
+  /// **'No approved full-length mock test is currently available for this examination. New papers are being prepared.'**
+  String get mockNoPapers;
+
+  /// No description provided for @mockSectionQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} questions'**
+  String mockSectionQuestions(int count);
+
+  /// No description provided for @paperBankTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mock Paper Bank'**
+  String get paperBankTitle;
+
+  /// No description provided for @paperBankSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate, review, approve and publish full-length papers'**
+  String get paperBankSub;
+
+  /// No description provided for @paperJobsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Generation jobs'**
+  String get paperJobsTitle;
+
+  /// No description provided for @paperJobsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Queued, running and failed generation, with retry'**
+  String get paperJobsSub;
+
+  /// No description provided for @paperAutomationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Paper automation'**
+  String get paperAutomationTitle;
+
+  /// No description provided for @paperAutomationSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory, replenishment, AI budget, auto-publish'**
+  String get paperAutomationSub;
+
+  /// No description provided for @paperAutomationHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Every generated paper waits for admin approval. Auto-publish stays off unless a Super Admin turns it on for an exam stage; even then only papers with no errors, no warnings and no AI-written questions are published automatically.'**
+  String get paperAutomationHelp;
+
+  /// No description provided for @paperStatusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed checks'**
+  String get paperStatusFailed;
+
+  /// No description provided for @paperStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending review'**
+  String get paperStatusPending;
+
+  /// No description provided for @paperStatusApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get paperStatusApproved;
+
+  /// No description provided for @paperStatusPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Published'**
+  String get paperStatusPublished;
+
+  /// No description provided for @paperStatusUnpublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpublished'**
+  String get paperStatusUnpublished;
+
+  /// No description provided for @paperStatusRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get paperStatusRejected;
+
+  /// No description provided for @paperGenerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate papers'**
+  String get paperGenerate;
+
+  /// No description provided for @paperGenerateHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Papers are built from approved bank questions on the verified pattern. AI only fills a short section, within the monthly budget. New papers wait for review.'**
+  String get paperGenerateHelp;
+
+  /// No description provided for @paperExamStage.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam stage and language'**
+  String get paperExamStage;
+
+  /// No description provided for @paperCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of papers'**
+  String get paperCount;
+
+  /// No description provided for @paperFewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer'**
+  String get paperFewer;
+
+  /// No description provided for @paperMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get paperMore;
+
+  /// No description provided for @paperQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Queue generation'**
+  String get paperQueue;
+
+  /// No description provided for @paperQueued.
+  ///
+  /// In en, this message translates to:
+  /// **'Generation queued. It runs on the server even if you close the app.'**
+  String get paperQueued;
+
+  /// No description provided for @paperNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No papers here yet'**
+  String get paperNone;
+
+  /// No description provided for @paperVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'v{version}'**
+  String paperVersion(int version);
+
+  /// No description provided for @paperErrors.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} errors'**
+  String paperErrors(int count);
+
+  /// No description provided for @paperWarnings.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} warnings'**
+  String paperWarnings(int count);
+
+  /// No description provided for @paperAiQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} AI questions'**
+  String paperAiQuestions(int count);
+
+  /// No description provided for @paperAutoPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-published'**
+  String get paperAutoPublished;
+
+  /// No description provided for @paperAiBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'AI questions this month: {used} of {budget}'**
+  String paperAiBudget(int used, int budget);
+
+  /// No description provided for @paperMostAttempted.
+  ///
+  /// In en, this message translates to:
+  /// **'Most attempted'**
+  String get paperMostAttempted;
+
+  /// No description provided for @paperUsageLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{attempts} attempts · {completed} completed · average {average}%'**
+  String paperUsageLine(int attempts, int completed, String average);
+
+  /// No description provided for @paperPreviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Paper preview'**
+  String get paperPreviewTitle;
+
+  /// No description provided for @paperApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get paperApprove;
+
+  /// No description provided for @paperPublish.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish'**
+  String get paperPublish;
+
+  /// No description provided for @paperUnpublish.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpublish'**
+  String get paperUnpublish;
+
+  /// No description provided for @paperReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get paperReject;
+
+  /// No description provided for @paperRejectReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason (required)'**
+  String get paperRejectReason;
+
+  /// No description provided for @paperNewVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'New version'**
+  String get paperNewVersion;
+
+  /// No description provided for @paperNewVersionDone.
+  ///
+  /// In en, this message translates to:
+  /// **'New version created for review'**
+  String get paperNewVersionDone;
+
+  /// No description provided for @paperRevalidate.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-run checks'**
+  String get paperRevalidate;
+
+  /// No description provided for @paperReviewNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Review note: {note}'**
+  String paperReviewNote(String note);
+
+  /// No description provided for @paperValidation.
+  ///
+  /// In en, this message translates to:
+  /// **'Validation report'**
+  String get paperValidation;
+
+  /// No description provided for @paperAllChecksPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'All checks passed'**
+  String get paperAllChecksPassed;
+
+  /// No description provided for @paperQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions ({count})'**
+  String paperQuestions(int count);
+
+  /// No description provided for @paperReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get paperReplace;
+
+  /// No description provided for @paperReplaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Question replaced and checks re-run'**
+  String get paperReplaced;
+
+  /// No description provided for @paperAiTag.
+  ///
+  /// In en, this message translates to:
+  /// **'AI-written'**
+  String get paperAiTag;
+
+  /// No description provided for @paperExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Explanation: {text}'**
+  String paperExplanation(String text);
+
+  /// No description provided for @jobQueued.
+  ///
+  /// In en, this message translates to:
+  /// **'Queued'**
+  String get jobQueued;
+
+  /// No description provided for @jobRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Running'**
+  String get jobRunning;
+
+  /// No description provided for @jobSucceeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Succeeded'**
+  String get jobSucceeded;
+
+  /// No description provided for @jobFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed jobs'**
+  String get jobFailed;
+
+  /// No description provided for @jobNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No generation jobs'**
+  String get jobNone;
+
+  /// No description provided for @jobProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} papers'**
+  String jobProgress(int done, int total);
+
+  /// No description provided for @jobTrigger.
+  ///
+  /// In en, this message translates to:
+  /// **'by {trigger}'**
+  String jobTrigger(String trigger);
+
+  /// No description provided for @jobFailedPapers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} failed checks'**
+  String jobFailedPapers(int count);
+
+  /// No description provided for @jobRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get jobRetry;
+
+  /// No description provided for @paperEmergencyStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop all auto-publishing'**
+  String get paperEmergencyStop;
+
+  /// No description provided for @paperEmergencyStopSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency switch: when on, no paper is ever published without an admin.'**
+  String get paperEmergencyStopSub;
+
+  /// No description provided for @paperSuperOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only a Super Admin can change this.'**
+  String get paperSuperOnly;
+
+  /// No description provided for @paperAiBudgetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly AI question budget'**
+  String get paperAiBudgetTitle;
+
+  /// No description provided for @paperAiBudgetLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions per month'**
+  String get paperAiBudgetLabel;
+
+  /// No description provided for @paperEditBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit budget'**
+  String get paperEditBudget;
+
+  /// No description provided for @paperInventory.
+  ///
+  /// In en, this message translates to:
+  /// **'Published {published} · in review {review} · failed {failed}'**
+  String paperInventory(int published, int review, int failed);
+
+  /// No description provided for @paperActiveJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Job: {status}'**
+  String paperActiveJob(String status);
+
+  /// No description provided for @paperReplenish.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic replenishment'**
+  String get paperReplenish;
+
+  /// No description provided for @paperReplenishSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate papers when published ones fall below the minimum'**
+  String get paperReplenishSub;
+
+  /// No description provided for @paperTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Target papers'**
+  String get paperTarget;
+
+  /// No description provided for @paperMinimum.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum published'**
+  String get paperMinimum;
+
+  /// No description provided for @paperBatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Papers per run'**
+  String get paperBatch;
+
+  /// No description provided for @paperAllowAi.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow AI top-up'**
+  String get paperAllowAi;
+
+  /// No description provided for @paperAllowAiSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Write questions with AI only when the bank is short'**
+  String get paperAllowAiSub;
+
+  /// No description provided for @paperAutoPublish.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-publish clean papers'**
+  String get paperAutoPublish;
+
+  /// No description provided for @paperAutoPublishSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Off by default. Turn on only after enough reviewed papers.'**
+  String get paperAutoPublishSub;
+
+  /// No description provided for @paperSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get paperSave;
 }
 
 class _AppLocalizationsDelegate

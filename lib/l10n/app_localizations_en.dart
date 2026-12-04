@@ -3849,4 +3849,288 @@ class AppLocalizationsEn extends AppLocalizations {
   String adminBy(String name) {
     return 'by $name';
   }
+
+  @override
+  String get mockInProgress => 'In progress';
+
+  @override
+  String get mockExpired => 'Time over — not submitted';
+
+  @override
+  String get mockCompleted => 'Completed';
+
+  @override
+  String get mockFinish => 'Finish and submit';
+
+  @override
+  String get mockPapersTitle => 'Available mock tests';
+
+  @override
+  String get mockNoPapers =>
+      'No approved full-length mock test is currently available for this examination. New papers are being prepared.';
+
+  @override
+  String mockSectionQuestions(int count) {
+    return '$count questions';
+  }
+
+  @override
+  String get paperBankTitle => 'Mock Paper Bank';
+
+  @override
+  String get paperBankSub =>
+      'Generate, review, approve and publish full-length papers';
+
+  @override
+  String get paperJobsTitle => 'Generation jobs';
+
+  @override
+  String get paperJobsSub =>
+      'Queued, running and failed generation, with retry';
+
+  @override
+  String get paperAutomationTitle => 'Paper automation';
+
+  @override
+  String get paperAutomationSub =>
+      'Inventory, replenishment, AI budget, auto-publish';
+
+  @override
+  String get paperAutomationHelp =>
+      'Every generated paper waits for admin approval. Auto-publish stays off unless a Super Admin turns it on for an exam stage; even then only papers with no errors, no warnings and no AI-written questions are published automatically.';
+
+  @override
+  String get paperStatusFailed => 'Failed checks';
+
+  @override
+  String get paperStatusPending => 'Pending review';
+
+  @override
+  String get paperStatusApproved => 'Approved';
+
+  @override
+  String get paperStatusPublished => 'Published';
+
+  @override
+  String get paperStatusUnpublished => 'Unpublished';
+
+  @override
+  String get paperStatusRejected => 'Rejected';
+
+  @override
+  String get paperGenerate => 'Generate papers';
+
+  @override
+  String get paperGenerateHelp =>
+      'Papers are built from approved bank questions on the verified pattern. AI only fills a short section, within the monthly budget. New papers wait for review.';
+
+  @override
+  String get paperExamStage => 'Exam stage and language';
+
+  @override
+  String get paperCount => 'Number of papers';
+
+  @override
+  String get paperFewer => 'Fewer';
+
+  @override
+  String get paperMore => 'More';
+
+  @override
+  String get paperQueue => 'Queue generation';
+
+  @override
+  String get paperQueued =>
+      'Generation queued. It runs on the server even if you close the app.';
+
+  @override
+  String get paperNone => 'No papers here yet';
+
+  @override
+  String paperVersion(int version) {
+    return 'v$version';
+  }
+
+  @override
+  String paperErrors(int count) {
+    return '$count errors';
+  }
+
+  @override
+  String paperWarnings(int count) {
+    return '$count warnings';
+  }
+
+  @override
+  String paperAiQuestions(int count) {
+    return '$count AI questions';
+  }
+
+  @override
+  String get paperAutoPublished => 'Auto-published';
+
+  @override
+  String paperAiBudget(int used, int budget) {
+    return 'AI questions this month: $used of $budget';
+  }
+
+  @override
+  String get paperMostAttempted => 'Most attempted';
+
+  @override
+  String paperUsageLine(int attempts, int completed, String average) {
+    return '$attempts attempts · $completed completed · average $average%';
+  }
+
+  @override
+  String get paperPreviewTitle => 'Paper preview';
+
+  @override
+  String get paperApprove => 'Approve';
+
+  @override
+  String get paperPublish => 'Publish';
+
+  @override
+  String get paperUnpublish => 'Unpublish';
+
+  @override
+  String get paperReject => 'Reject';
+
+  @override
+  String get paperRejectReason => 'Reason (required)';
+
+  @override
+  String get paperNewVersion => 'New version';
+
+  @override
+  String get paperNewVersionDone => 'New version created for review';
+
+  @override
+  String get paperRevalidate => 'Re-run checks';
+
+  @override
+  String paperReviewNote(String note) {
+    return 'Review note: $note';
+  }
+
+  @override
+  String get paperValidation => 'Validation report';
+
+  @override
+  String get paperAllChecksPassed => 'All checks passed';
+
+  @override
+  String paperQuestions(int count) {
+    return 'Questions ($count)';
+  }
+
+  @override
+  String get paperReplace => 'Replace';
+
+  @override
+  String get paperReplaced => 'Question replaced and checks re-run';
+
+  @override
+  String get paperAiTag => 'AI-written';
+
+  @override
+  String paperExplanation(String text) {
+    return 'Explanation: $text';
+  }
+
+  @override
+  String get jobQueued => 'Queued';
+
+  @override
+  String get jobRunning => 'Running';
+
+  @override
+  String get jobSucceeded => 'Succeeded';
+
+  @override
+  String get jobFailed => 'Failed jobs';
+
+  @override
+  String get jobNone => 'No generation jobs';
+
+  @override
+  String jobProgress(int done, int total) {
+    return '$done of $total papers';
+  }
+
+  @override
+  String jobTrigger(String trigger) {
+    return 'by $trigger';
+  }
+
+  @override
+  String jobFailedPapers(int count) {
+    return '$count failed checks';
+  }
+
+  @override
+  String get jobRetry => 'Retry';
+
+  @override
+  String get paperEmergencyStop => 'Stop all auto-publishing';
+
+  @override
+  String get paperEmergencyStopSub =>
+      'Emergency switch: when on, no paper is ever published without an admin.';
+
+  @override
+  String get paperSuperOnly => 'Only a Super Admin can change this.';
+
+  @override
+  String get paperAiBudgetTitle => 'Monthly AI question budget';
+
+  @override
+  String get paperAiBudgetLabel => 'Questions per month';
+
+  @override
+  String get paperEditBudget => 'Edit budget';
+
+  @override
+  String paperInventory(int published, int review, int failed) {
+    return 'Published $published · in review $review · failed $failed';
+  }
+
+  @override
+  String paperActiveJob(String status) {
+    return 'Job: $status';
+  }
+
+  @override
+  String get paperReplenish => 'Automatic replenishment';
+
+  @override
+  String get paperReplenishSub =>
+      'Generate papers when published ones fall below the minimum';
+
+  @override
+  String get paperTarget => 'Target papers';
+
+  @override
+  String get paperMinimum => 'Minimum published';
+
+  @override
+  String get paperBatch => 'Papers per run';
+
+  @override
+  String get paperAllowAi => 'Allow AI top-up';
+
+  @override
+  String get paperAllowAiSub =>
+      'Write questions with AI only when the bank is short';
+
+  @override
+  String get paperAutoPublish => 'Auto-publish clean papers';
+
+  @override
+  String get paperAutoPublishSub =>
+      'Off by default. Turn on only after enough reviewed papers.';
+
+  @override
+  String get paperSave => 'Save';
 }

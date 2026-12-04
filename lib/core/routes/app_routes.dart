@@ -77,6 +77,10 @@ abstract final class AppRoutes {
   static const adminUsers = '/admin/users';
   static const adminPatterns = '/admin/patterns';
   static const adminActivity = '/admin/activity';
+  static const adminPapers = '/admin/papers';
+  static const adminPaperPreview = '/admin/papers/view/:paperId';
+  static const adminPaperJobs = '/admin/paper-jobs';
+  static const adminPaperAutomation = '/admin/paper-automation';
   static const mockSetup = '/mock/setup';
   static const mockTest = '/mock/test';
 

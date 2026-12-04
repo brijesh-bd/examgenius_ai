@@ -3840,4 +3840,285 @@ class AppLocalizationsHi extends AppLocalizations {
   String adminBy(String name) {
     return '$name द्वारा';
   }
+
+  @override
+  String get mockInProgress => 'जारी';
+
+  @override
+  String get mockExpired => 'समय समाप्त — जमा नहीं';
+
+  @override
+  String get mockCompleted => 'पूर्ण';
+
+  @override
+  String get mockFinish => 'समाप्त करें और जमा करें';
+
+  @override
+  String get mockPapersTitle => 'उपलब्ध मॉक टेस्ट';
+
+  @override
+  String get mockNoPapers =>
+      'इस परीक्षा के लिए अभी कोई स्वीकृत फुल-लेंथ मॉक टेस्ट उपलब्ध नहीं है। नए पेपर तैयार किए जा रहे हैं।';
+
+  @override
+  String mockSectionQuestions(int count) {
+    return '$count प्रश्न';
+  }
+
+  @override
+  String get paperBankTitle => 'मॉक पेपर बैंक';
+
+  @override
+  String get paperBankSub =>
+      'फुल-लेंथ पेपर बनाएँ, जाँचें, स्वीकृत और प्रकाशित करें';
+
+  @override
+  String get paperJobsTitle => 'जनरेशन जॉब';
+
+  @override
+  String get paperJobsSub => 'कतार, चल रहे और विफल जनरेशन, पुनः प्रयास सहित';
+
+  @override
+  String get paperAutomationTitle => 'पेपर ऑटोमेशन';
+
+  @override
+  String get paperAutomationSub => 'इन्वेंटरी, पुनःपूर्ति, AI बजट, ऑटो-प्रकाशन';
+
+  @override
+  String get paperAutomationHelp =>
+      'हर बना पेपर एडमिन की स्वीकृति का इंतज़ार करता है। ऑटो-प्रकाशन तब तक बंद रहता है जब तक सुपर एडमिन किसी परीक्षा चरण के लिए इसे चालू न करें; तब भी केवल बिना त्रुटि, बिना चेतावनी और बिना AI-लिखित प्रश्नों वाले पेपर ही अपने आप प्रकाशित होते हैं।';
+
+  @override
+  String get paperStatusFailed => 'जाँच विफल';
+
+  @override
+  String get paperStatusPending => 'समीक्षा लंबित';
+
+  @override
+  String get paperStatusApproved => 'स्वीकृत';
+
+  @override
+  String get paperStatusPublished => 'प्रकाशित';
+
+  @override
+  String get paperStatusUnpublished => 'अप्रकाशित';
+
+  @override
+  String get paperStatusRejected => 'अस्वीकृत';
+
+  @override
+  String get paperGenerate => 'पेपर बनाएँ';
+
+  @override
+  String get paperGenerateHelp =>
+      'पेपर सत्यापित पैटर्न पर स्वीकृत बैंक प्रश्नों से बनते हैं। AI केवल कम पड़ने वाले अनुभाग को मासिक बजट के भीतर भरता है। नए पेपर समीक्षा का इंतज़ार करते हैं।';
+
+  @override
+  String get paperExamStage => 'परीक्षा चरण और भाषा';
+
+  @override
+  String get paperCount => 'पेपरों की संख्या';
+
+  @override
+  String get paperFewer => 'कम';
+
+  @override
+  String get paperMore => 'अधिक';
+
+  @override
+  String get paperQueue => 'जनरेशन कतार में डालें';
+
+  @override
+  String get paperQueued =>
+      'जनरेशन कतार में है। ऐप बंद करने पर भी यह सर्वर पर चलेगा।';
+
+  @override
+  String get paperNone => 'अभी यहाँ कोई पेपर नहीं';
+
+  @override
+  String paperVersion(int version) {
+    return 'v$version';
+  }
+
+  @override
+  String paperErrors(int count) {
+    return '$count त्रुटियाँ';
+  }
+
+  @override
+  String paperWarnings(int count) {
+    return '$count चेतावनियाँ';
+  }
+
+  @override
+  String paperAiQuestions(int count) {
+    return '$count AI प्रश्न';
+  }
+
+  @override
+  String get paperAutoPublished => 'स्वतः प्रकाशित';
+
+  @override
+  String paperAiBudget(int used, int budget) {
+    return 'इस महीने AI प्रश्न: $budget में से $used';
+  }
+
+  @override
+  String get paperMostAttempted => 'सबसे अधिक प्रयास';
+
+  @override
+  String paperUsageLine(int attempts, int completed, String average) {
+    return '$attempts प्रयास · $completed पूर्ण · औसत $average%';
+  }
+
+  @override
+  String get paperPreviewTitle => 'पेपर पूर्वावलोकन';
+
+  @override
+  String get paperApprove => 'स्वीकृत करें';
+
+  @override
+  String get paperPublish => 'प्रकाशित करें';
+
+  @override
+  String get paperUnpublish => 'अप्रकाशित करें';
+
+  @override
+  String get paperReject => 'अस्वीकार करें';
+
+  @override
+  String get paperRejectReason => 'कारण (आवश्यक)';
+
+  @override
+  String get paperNewVersion => 'नया संस्करण';
+
+  @override
+  String get paperNewVersionDone => 'समीक्षा के लिए नया संस्करण बना';
+
+  @override
+  String get paperRevalidate => 'जाँच फिर चलाएँ';
+
+  @override
+  String paperReviewNote(String note) {
+    return 'समीक्षा टिप्पणी: $note';
+  }
+
+  @override
+  String get paperValidation => 'सत्यापन रिपोर्ट';
+
+  @override
+  String get paperAllChecksPassed => 'सभी जाँच सफल';
+
+  @override
+  String paperQuestions(int count) {
+    return 'प्रश्न ($count)';
+  }
+
+  @override
+  String get paperReplace => 'बदलें';
+
+  @override
+  String get paperReplaced => 'प्रश्न बदला और जाँच फिर चली';
+
+  @override
+  String get paperAiTag => 'AI-लिखित';
+
+  @override
+  String paperExplanation(String text) {
+    return 'व्याख्या: $text';
+  }
+
+  @override
+  String get jobQueued => 'कतार में';
+
+  @override
+  String get jobRunning => 'चल रहा';
+
+  @override
+  String get jobSucceeded => 'सफल';
+
+  @override
+  String get jobFailed => 'विफल जॉब';
+
+  @override
+  String get jobNone => 'कोई जनरेशन जॉब नहीं';
+
+  @override
+  String jobProgress(int done, int total) {
+    return '$total में से $done पेपर';
+  }
+
+  @override
+  String jobTrigger(String trigger) {
+    return '$trigger द्वारा';
+  }
+
+  @override
+  String jobFailedPapers(int count) {
+    return '$count जाँच विफल';
+  }
+
+  @override
+  String get jobRetry => 'पुनः प्रयास';
+
+  @override
+  String get paperEmergencyStop => 'सारा ऑटो-प्रकाशन रोकें';
+
+  @override
+  String get paperEmergencyStopSub =>
+      'आपात स्विच: चालू होने पर कोई भी पेपर एडमिन के बिना प्रकाशित नहीं होगा।';
+
+  @override
+  String get paperSuperOnly => 'इसे केवल सुपर एडमिन बदल सकते हैं।';
+
+  @override
+  String get paperAiBudgetTitle => 'मासिक AI प्रश्न बजट';
+
+  @override
+  String get paperAiBudgetLabel => 'प्रति माह प्रश्न';
+
+  @override
+  String get paperEditBudget => 'बजट बदलें';
+
+  @override
+  String paperInventory(int published, int review, int failed) {
+    return 'प्रकाशित $published · समीक्षा में $review · विफल $failed';
+  }
+
+  @override
+  String paperActiveJob(String status) {
+    return 'जॉब: $status';
+  }
+
+  @override
+  String get paperReplenish => 'स्वचालित पुनःपूर्ति';
+
+  @override
+  String get paperReplenishSub =>
+      'प्रकाशित पेपर न्यूनतम से कम होने पर पेपर बनाएँ';
+
+  @override
+  String get paperTarget => 'लक्ष्य पेपर';
+
+  @override
+  String get paperMinimum => 'न्यूनतम प्रकाशित';
+
+  @override
+  String get paperBatch => 'प्रति रन पेपर';
+
+  @override
+  String get paperAllowAi => 'AI से पूर्ति की अनुमति';
+
+  @override
+  String get paperAllowAiSub => 'केवल बैंक में कमी होने पर AI से प्रश्न लिखें';
+
+  @override
+  String get paperAutoPublish => 'साफ़ पेपर स्वतः प्रकाशित करें';
+
+  @override
+  String get paperAutoPublishSub =>
+      'डिफ़ॉल्ट रूप से बंद। पर्याप्त समीक्षित पेपर के बाद ही चालू करें।';
+
+  @override
+  String get paperSave => 'सहेजें';
 }

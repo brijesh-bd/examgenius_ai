@@ -142,7 +142,11 @@ class ExamPattern {
     this.version = 1,
     this.sectionalTiming = false,
     this.languages = const ['en', 'hi'],
+    this.papers = const [],
   });
+
+  /// Published papers of this stage (Mock Paper Bank), with my attempt status.
+  final List<MockPaper> papers;
 
   /// Official document the figures were read from (null when unverified).
   final String? sourceTitle;
@@ -200,7 +204,75 @@ class ExamPattern {
       for (final s in j['sections'] as List<dynamic>? ?? const [])
         PatternSection.fromJson(s as Map<String, dynamic>),
     ],
+    papers: [
+      for (final x in j['papers'] as List<dynamic>? ?? const [])
+        MockPaper.fromJson(x as Map<String, dynamic>),
+    ],
   );
+}
+
+/// My latest attempt at a published paper.
+enum PaperAttemptStatus {
+  notAttempted,
+  inProgress,
+  expired,
+  completed;
+
+  static PaperAttemptStatus fromJson(String? v) => switch (v) {
+    'in_progress' => inProgress,
+    'expired' => expired,
+    'completed' => completed,
+    _ => notAttempted,
+  };
+}
+
+/// A published full-length paper (no questions — those arrive on start).
+@immutable
+class MockPaper {
+  const MockPaper({
+    required this.id,
+    required this.title,
+    required this.totalQuestions,
+    required this.durationMinutes,
+    required this.language,
+    this.totalMarks,
+    this.version = 1,
+    this.status = PaperAttemptStatus.notAttempted,
+    this.attempts = 0,
+    this.sessionId,
+    this.resultId,
+  });
+
+  final String id;
+  final String title;
+  final int totalQuestions;
+  final double? totalMarks;
+  final int durationMinutes;
+  final String language;
+  final int version;
+  final PaperAttemptStatus status;
+  final int attempts;
+
+  /// Latest attempt (resume / auto-submit) and its result, when any.
+  final String? sessionId;
+  final String? resultId;
+
+  factory MockPaper.fromJson(Map<String, dynamic> j) {
+    final a = j['attempt'] as Map<String, dynamic>? ?? const {};
+    return MockPaper(
+      id: j['id'] as String,
+      title: j['title'] as String? ?? '',
+      totalQuestions: (j['totalQuestions'] as num? ?? 0).toInt(),
+      totalMarks: (j['totalMarks'] as num?)?.toDouble(),
+      durationMinutes: (j['durationMinutes'] as num? ?? 0).toInt(),
+      language: j['language'] as String? ?? 'en',
+      version: (j['version'] as num? ?? 1).toInt(),
+      status: PaperAttemptStatus.fromJson(a['status'] as String?),
+      attempts: (a['attempts'] as num? ?? 0).toInt(),
+      sessionId: a['sessionId'] as String?,
+      resultId: a['resultId'] as String?,
+    );
+  }
 }
 
 /// `GET /mock/dashboard`.
@@ -269,6 +341,7 @@ class MockStartRequest {
     required this.kind,
     required this.language,
     this.patternId,
+    this.paperId,
     this.subjectIds = const [],
     this.topicIds = const [],
     this.difficulty = MockDifficulty.mixed,
@@ -281,6 +354,9 @@ class MockStartRequest {
   final MockKind kind;
   final String language;
   final String? patternId;
+
+  /// Published paper to attempt (Mock Paper Bank).
+  final String? paperId;
   final List<String> subjectIds;
   final List<String> topicIds;
   final MockDifficulty difficulty;
@@ -295,6 +371,7 @@ class MockStartRequest {
     kind: kind,
     language: language,
     patternId: patternId,
+    paperId: paperId,
     subjectIds: subjectIds,
     topicIds: topicIds,
     difficulty: difficulty,
@@ -308,6 +385,7 @@ class MockStartRequest {
     'kind': kind.name,
     'language': language,
     'patternId': ?patternId,
+    'paperId': ?paperId,
     'subjectIds': subjectIds,
     'topicIds': topicIds,
     'difficulty': difficulty.name,
@@ -420,10 +498,8 @@ class AnalysisInsight {
   final String code;
   final double? value;
 
-  factory AnalysisInsight.fromJson(Map<String, dynamic> j) => AnalysisInsight(
-    j['code'] as String,
-    (j['value'] as num?)?.toDouble(),
-  );
+  factory AnalysisInsight.fromJson(Map<String, dynamic> j) =>
+      AnalysisInsight(j['code'] as String, (j['value'] as num?)?.toDouble());
 }
 
 /// `GET /mock/results/:resultId/analysis` — built only from this attempt.

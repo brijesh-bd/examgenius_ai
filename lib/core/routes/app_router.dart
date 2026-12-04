@@ -53,6 +53,7 @@ import '../../features/quick_revision/presentation/screens/quick_revision_screen
 import '../../features/quick_revision/presentation/screens/revision_library_screen.dart';
 import '../../features/quick_revision/presentation/screens/revision_reader_screen.dart';
 import '../../features/admin/presentation/providers/admin_providers.dart';
+import '../../features/admin/presentation/screens/admin_paper_screens.dart';
 import '../../features/admin/presentation/screens/admin_screens.dart';
 import 'app_routes.dart';
 
@@ -193,6 +194,27 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.adminActivity,
         parentNavigatorKey: _rootKey,
         builder: (_, _) => const AdminActivityScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.adminPapers,
+        parentNavigatorKey: _rootKey,
+        builder: (_, _) => const AdminPaperBankScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.adminPaperPreview,
+        parentNavigatorKey: _rootKey,
+        builder: (_, s) =>
+            AdminPaperPreviewScreen(paperId: s.pathParameters['paperId']!),
+      ),
+      GoRoute(
+        path: AppRoutes.adminPaperJobs,
+        parentNavigatorKey: _rootKey,
+        builder: (_, _) => const AdminPaperJobsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.adminPaperAutomation,
+        parentNavigatorKey: _rootKey,
+        builder: (_, _) => const AdminPaperAutomationScreen(),
       ),
       GoRoute(
         path: AppRoutes.currentAffairs,

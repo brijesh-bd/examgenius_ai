@@ -231,22 +231,8 @@ class _DashboardBody extends ConsumerWidget {
           ),
           const SizedBox(height: 16),
         ],
-        Text(
-          l10n.mockAvailable(dash.totalAvailable),
-          style: AppTextStyles.bodySmall,
-        ),
-        const SizedBox(height: 12),
-        if (dash.totalAvailable == 0) ...[
-          StateMessage(
-            icon: Icons.inventory_2_outlined,
-            title: l10n.mockNoQuestionsYet,
-            actionLabel: l10n.mockGeneratePractice,
-            onAction: () => context.push(
-              AppRoutes.syllabus.replaceFirst(':examId', dash.examId),
-            ),
-          ),
-          const SizedBox(height: 16),
-        ],
+        // Mock tests come only from admin-published papers; availability
+        // never depends on the student generating Practice questions.
         SectionHeader(title: l10n.mockFullLength),
         const SizedBox(height: 8),
         if (dash.patterns.isEmpty)
@@ -322,8 +308,11 @@ class _StagePatterns extends StatefulWidget {
 
 class _StagePatternsState extends State<_StagePatterns> {
   late String _selected = (widget.dash.patterns.firstWhere(
-    (p) => p.ready,
-    orElse: () => widget.dash.patterns.first,
+    (p) => p.papers.isNotEmpty,
+    orElse: () => widget.dash.patterns.firstWhere(
+      (p) => p.available,
+      orElse: () => widget.dash.patterns.first,
+    ),
   )).id;
 
   @override
@@ -376,23 +365,13 @@ class _PatternCard extends ConsumerWidget {
   final MockScope scope;
   final String examName;
 
-  void _start(BuildContext context) => context.push(
-    AppRoutes.mockInstructions,
-    extra: MockInstructionsArgs(
-      pattern: pattern,
-      examId: scope.examId,
-      examName: examName,
-      language: scope.language,
-    ),
-  );
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final scheme = Theme.of(context).colorScheme;
     final p = pattern;
     final note = switch (p.unavailableReason) {
-      null => p.ready ? null : l10n.mockPatternNotReady,
+      null => null,
       'UNMAPPED_SECTION' => l10n.mockPatternUnmapped,
       'MARKING_NOT_VERIFIED' => l10n.mockMarkingUnverified,
       _ => l10n.mockPatternUnverified,
@@ -470,28 +449,13 @@ class _PatternCard extends ConsumerWidget {
                   color: scheme.onSurfaceVariant,
                 ),
               ),
-            if (p.available) ...[
-              const SizedBox(height: 4),
-              Text(
-                p.ready ? l10n.mockTestsAvailable : l10n.mockTestsNotReady,
-                style: AppTextStyles.caption.copyWith(
-                  color: p.ready ? AppColors.success : AppColors.secondary,
-                ),
-              ),
-            ],
             const SizedBox(height: 10),
             for (final s in p.sections)
               Padding(
                 padding: const EdgeInsets.only(bottom: 4),
                 child: Row(
                   children: [
-                    Icon(
-                      s.enough
-                          ? Icons.check_circle_rounded
-                          : Icons.error_outline_rounded,
-                      size: 16,
-                      color: s.enough ? AppColors.success : AppColors.secondary,
-                    ),
+                    const Icon(Icons.subject_rounded, size: 16),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
@@ -502,7 +466,7 @@ class _PatternCard extends ConsumerWidget {
                       ),
                     ),
                     Text(
-                      l10n.mockSectionLine(s.questions, s.available),
+                      l10n.mockSectionQuestions(s.questions),
                       style: AppTextStyles.caption,
                     ),
                   ],
@@ -521,18 +485,172 @@ class _PatternCard extends ConsumerWidget {
                 ),
               ),
             ],
-            const SizedBox(height: 12),
-            FilledButton.icon(
-              key: ValueKey('mock-pattern-start-${p.id}'),
-              onPressed: p.ready ? () => _start(context) : null,
-              icon: const Icon(Icons.play_arrow_rounded),
-              label: Text(l10n.mockStartTest),
-              style: FilledButton.styleFrom(
-                minimumSize: const Size.fromHeight(48),
-              ),
-            ),
+            if (p.available) ...[
+              const SizedBox(height: 16),
+              Text(l10n.mockPapersTitle, style: AppTextStyles.labelBold),
+              const SizedBox(height: 8),
+              if (p.papers.isEmpty)
+                KeyedSubtree(
+                  key: const ValueKey('mock-no-papers'),
+                  child: _Notice(text: l10n.mockNoPapers),
+                )
+              else
+                for (final paper in p.papers)
+                  _PaperTile(
+                    paper: paper,
+                    pattern: p,
+                    scope: scope,
+                    examName: examName,
+                  ),
+            ],
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// One published paper: totals, my attempt status and the next action.
+class _PaperTile extends ConsumerWidget {
+  const _PaperTile({
+    required this.paper,
+    required this.pattern,
+    required this.scope,
+    required this.examName,
+  });
+  final MockPaper paper;
+  final ExamPattern pattern;
+  final MockScope scope;
+  final String examName;
+
+  void _instructions(BuildContext context) => context.push(
+    AppRoutes.mockInstructions,
+    extra: MockInstructionsArgs(
+      pattern: pattern,
+      examId: scope.examId,
+      examName: examName,
+      language: paper.language,
+      paper: paper,
+    ),
+  );
+
+  Future<void> _resume(BuildContext context, WidgetRef ref) async {
+    final s = await ref
+        .read(mockStartProvider.notifier)
+        .resume(paper.sessionId!);
+    if (!context.mounted) return;
+    if (s != null) {
+      openMockTest(context, s);
+    } else {
+      final e = ref.read(mockStartProvider).error;
+      if (e != null) await showMockStartError(context, e, allowPartial: false);
+      ref.invalidate(mockDashboardProvider(scope));
+    }
+  }
+
+  Future<void> _result(BuildContext context, WidgetRef ref) async {
+    try {
+      final result = await ref
+          .read(libraryRepositoryProvider)
+          .fetchResult(paper.resultId!);
+      if (!context.mounted) return;
+      context.push(AppRoutes.mockResult, extra: MockResultArgs(result: result));
+    } on Object catch (e) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(apiErrorText(context.l10n, e))));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final scheme = Theme.of(context).colorScheme;
+    final (label, color) = switch (paper.status) {
+      PaperAttemptStatus.notAttempted => (
+        l10n.mockNotAttempted,
+        scheme.onSurfaceVariant,
+      ),
+      PaperAttemptStatus.inProgress => (l10n.mockInProgress, AppColors.accent),
+      PaperAttemptStatus.expired => (l10n.mockExpired, AppColors.secondary),
+      PaperAttemptStatus.completed => (l10n.mockCompleted, AppColors.success),
+    };
+    const compact = Size(0, 44);
+    final actions = switch (paper.status) {
+      PaperAttemptStatus.notAttempted => [
+        FilledButton.icon(
+          key: ValueKey('mock-paper-start-${paper.id}'),
+          style: FilledButton.styleFrom(minimumSize: compact),
+          onPressed: () => _instructions(context),
+          icon: const Icon(Icons.play_arrow_rounded),
+          label: Text(l10n.mockStartTest),
+        ),
+      ],
+      // Expired = time over but not yet submitted: opening it auto-submits.
+      PaperAttemptStatus.inProgress || PaperAttemptStatus.expired => [
+        FilledButton.icon(
+          key: ValueKey('mock-paper-resume-${paper.id}'),
+          style: FilledButton.styleFrom(minimumSize: compact),
+          onPressed: paper.sessionId == null
+              ? null
+              : () => _resume(context, ref),
+          icon: const Icon(Icons.play_circle_outline_rounded),
+          label: Text(
+            paper.status == PaperAttemptStatus.expired
+                ? l10n.mockFinish
+                : l10n.mockResume,
+          ),
+        ),
+      ],
+      PaperAttemptStatus.completed => [
+        FilledButton(
+          key: ValueKey('mock-paper-result-${paper.id}'),
+          style: FilledButton.styleFrom(minimumSize: compact),
+          onPressed: paper.resultId == null
+              ? null
+              : () => _result(context, ref),
+          child: Text(l10n.mockViewResult),
+        ),
+        OutlinedButton(
+          key: ValueKey('mock-paper-retake-${paper.id}'),
+          style: OutlinedButton.styleFrom(minimumSize: compact),
+          onPressed: () => _instructions(context),
+          child: Text(l10n.mockRetake),
+        ),
+      ],
+    };
+    return Container(
+      key: ValueKey('mock-paper-${paper.id}'),
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        border: Border.all(color: scheme.outlineVariant),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(paper.title, style: AppTextStyles.labelBold),
+          const SizedBox(height: 4),
+          Text(
+            l10n.mockPatternLine(
+              paper.totalQuestions,
+              paper.durationMinutes,
+              marksText(paper.totalMarks ?? 0),
+            ),
+            style: AppTextStyles.bodySmall,
+          ),
+          const SizedBox(height: 4),
+          Text(
+            [
+              paper.language == 'hi' ? l10n.hindi : l10n.english,
+              label,
+            ].join(' · '),
+            style: AppTextStyles.caption.copyWith(color: color),
+          ),
+          const SizedBox(height: 8),
+          Wrap(spacing: 8, runSpacing: 8, children: actions),
+        ],
       ),
     );
   }
@@ -553,9 +671,8 @@ class _RecentTile extends ConsumerWidget {
       context.push(AppRoutes.mockResult, extra: MockResultArgs(result: result));
     } on Object catch (e) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(apiErrorText(context.l10n, e))),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(apiErrorText(context.l10n, e))));
     }
   }
 
