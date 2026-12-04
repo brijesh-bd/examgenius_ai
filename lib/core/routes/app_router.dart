@@ -44,6 +44,9 @@ import '../../features/study_notes/presentation/screens/section_reader_screen.da
 import '../../features/study_notes/domain/note_outline.dart';
 import '../../features/mock_test/presentation/screens/mock_setup_screen.dart';
 import '../../features/mock_test/presentation/screens/mock_test_dashboard_screen.dart';
+import '../../features/mock_test/presentation/screens/mock_exam_screen.dart';
+import '../../features/mock_test/presentation/screens/mock_instructions_screen.dart';
+import '../../features/mock_test/presentation/screens/mock_result_screen.dart';
 import '../../features/quick_revision/domain/revision_models.dart';
 import '../../features/quick_revision/presentation/screens/quick_revision_screen.dart';
 import '../../features/quick_revision/presentation/screens/revision_library_screen.dart';
@@ -176,6 +179,29 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         parentNavigatorKey: _rootKey,
         builder: (_, s) => MockSetupScreen(
           kind: s.extra is MockKind ? s.extra as MockKind : null,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.mockInstructions,
+        parentNavigatorKey: _rootKey,
+        builder: (_, s) => MockInstructionsScreen(
+          args: s.extra is MockInstructionsArgs
+              ? s.extra as MockInstructionsArgs
+              : null,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.mockExam,
+        parentNavigatorKey: _rootKey,
+        builder: (_, s) => MockExamScreen(
+          session: s.extra is PracticeSession ? s.extra as PracticeSession : null,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.mockResult,
+        parentNavigatorKey: _rootKey,
+        builder: (_, s) => MockResultScreen(
+          args: s.extra is MockResultArgs ? s.extra as MockResultArgs : null,
         ),
       ),
       GoRoute(

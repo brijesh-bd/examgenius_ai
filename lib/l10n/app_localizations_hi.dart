@@ -2486,7 +2486,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get mockPatternUnverified =>
-      'इस परीक्षा का आधिकारिक पैटर्न अभी सत्यापित नहीं हो सका है, इसलिए पूर्ण टेस्ट बंद है। विषयवार, अध्यायवार और कस्टम टेस्ट उपलब्ध हैं।';
+      'इस परीक्षा का आधिकारिक पैटर्न सत्यापन के अधीन है, इसलिए यह फुल-लेंथ टेस्ट अभी उपलब्ध नहीं है।';
 
   @override
   String get mockPatternUnmapped =>
@@ -3267,4 +3267,363 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get caErrGenerating =>
       'यह अभी किसी अन्य छात्र के लिए तैयार हो रहा है। कृपया एक मिनट बाद फिर प्रयास करें।';
+
+  @override
+  String get mockPatternUnderVerification => 'पैटर्न सत्यापन के अधीन';
+
+  @override
+  String get mockFullOnlyNote =>
+      'मॉक टेस्ट में केवल फुल-लेंथ परीक्षाएँ हैं। विषय, अध्याय या टॉपिक के अनुसार टेस्ट के लिए प्रैक्टिस का उपयोग करें।';
+
+  @override
+  String get mockSelectExam => 'अपनी परीक्षा चुनें';
+
+  @override
+  String get mockSelectStage => 'परीक्षा चरण चुनें';
+
+  @override
+  String mockVerifiedSource(String title, String date) {
+    return '$title से सत्यापित · जाँच $date';
+  }
+
+  @override
+  String get mockSectionalTiming => 'हर सेक्शन का अलग टाइमर';
+
+  @override
+  String get mockOverallTiming => 'पूरे टेस्ट के लिए एक टाइमर';
+
+  @override
+  String get mockNegativeNone => 'कोई नकारात्मक अंकन नहीं';
+
+  @override
+  String get mockTestsAvailable => 'नए टेस्ट के लिए प्रश्न तैयार';
+
+  @override
+  String get mockTestsNotReady => 'अभी पर्याप्त स्वीकृत प्रश्न नहीं हैं';
+
+  @override
+  String get mockLatestPerformance => 'नवीनतम प्रदर्शन';
+
+  @override
+  String get mockInstructionsTitle => 'परीक्षा निर्देश';
+
+  @override
+  String get mockInstrQuestions => 'कुल प्रश्न';
+
+  @override
+  String get mockInstrMarks => 'कुल अंक';
+
+  @override
+  String get mockInstrDuration => 'अवधि';
+
+  @override
+  String get mockInstrLanguage => 'भाषा';
+
+  @override
+  String get mockInstrDistribution => 'विषयवार वितरण';
+
+  @override
+  String get mockInstrMarking => 'अंकन योजना';
+
+  @override
+  String get mockInstrImportant => 'महत्वपूर्ण निर्देश';
+
+  @override
+  String mockInstrMinutes(int minutes) {
+    return '$minutes मिनट';
+  }
+
+  @override
+  String mockInstrSectionRow(int questions, String marks) {
+    return '$questions प्रश्न · $marks अंक';
+  }
+
+  @override
+  String mockInstrCorrect(String marks) {
+    return 'सही उत्तर: +$marks';
+  }
+
+  @override
+  String mockInstrWrong(String negative) {
+    return 'गलत उत्तर: −$negative';
+  }
+
+  @override
+  String get mockInstrBlank => 'उत्तर नहीं दिया: 0';
+
+  @override
+  String get mockInstr1 =>
+      'टाइमर तभी शुरू होगा जब आप शुरू करने की पुष्टि करेंगे। समय सर्वर पर रखा जाता है और ऐप छोड़ने पर भी चलता रहता है।';
+
+  @override
+  String get mockInstr2 =>
+      'समय समाप्त होने पर आपके सहेजे गए उत्तरों के साथ टेस्ट अपने आप सबमिट हो जाएगा।';
+
+  @override
+  String get mockInstrSectional =>
+      'हर सेक्शन का अपना समय है। समय पूरा होने पर सेक्शन बंद हो जाता है और अगला खुल जाता है। बंद सेक्शन में वापस नहीं जा सकते।';
+
+  @override
+  String get mockInstrOverall =>
+      'आप सभी प्रश्नों और सेक्शनों के बीच स्वतंत्र रूप से जा सकते हैं।';
+
+  @override
+  String get mockInstr4 =>
+      'उत्तर अपने आप सहेजे जाते हैं। जिन प्रश्नों को फिर से देखना है उनके लिए \"समीक्षा हेतु चिह्नित करें\" का उपयोग करें।';
+
+  @override
+  String get mockInstr5 =>
+      'सही उत्तर और व्याख्या केवल सबमिट करने के बाद दिखाए जाते हैं।';
+
+  @override
+  String get mockAcknowledge => 'मैंने परीक्षा निर्देश पढ़ और समझ लिए हैं।';
+
+  @override
+  String get mockStartMockTest => 'मॉक टेस्ट शुरू करें';
+
+  @override
+  String get mockStartConfirmBody =>
+      'क्या आप वाकई यह फुल-लेंथ मॉक टेस्ट शुरू करना चाहते हैं?';
+
+  @override
+  String get mockYesStart => 'हाँ, टेस्ट शुरू करें';
+
+  @override
+  String mockQuestionOf(int n, int total) {
+    return 'प्रश्न $n / $total';
+  }
+
+  @override
+  String mockTimeRemaining(String time) {
+    return 'शेष समय: $time';
+  }
+
+  @override
+  String mockSectionTime(String section, String time) {
+    return '$section · $time शेष';
+  }
+
+  @override
+  String get mockPrevious => 'पिछला';
+
+  @override
+  String get mockNext => 'अगला';
+
+  @override
+  String get mockSaveNext => 'सहेजें और अगला';
+
+  @override
+  String get mockMarkReview => 'समीक्षा हेतु चिह्नित करें';
+
+  @override
+  String get mockUnmarkReview => 'चिह्न हटाएँ';
+
+  @override
+  String get mockClearResponse => 'उत्तर हटाएँ';
+
+  @override
+  String get mockSubmitTest => 'टेस्ट सबमिट करें';
+
+  @override
+  String mockQuestionMarks(String marks, String negative) {
+    return '+$marks / −$negative';
+  }
+
+  @override
+  String get cbtAnsweredMarked => 'उत्तर दिया और समीक्षा हेतु चिह्नित';
+
+  @override
+  String get mockSaveOffline =>
+      'अभी सहेजा नहीं गया — कनेक्शन नहीं है। आपके उत्तर यहाँ सुरक्षित हैं और कनेक्शन आने पर सहेजे जाएँगे।';
+
+  @override
+  String get mockSubmitConfirmTitle => 'टेस्ट सबमिट करें?';
+
+  @override
+  String get mockSubmitConfirmBody =>
+      'क्या आप वाकई अपना फुल-लेंथ मॉक टेस्ट सबमिट करना चाहते हैं? सबमिट करने के बाद आप अपने उत्तर नहीं बदल सकेंगे।';
+
+  @override
+  String get mockContinueTest => 'टेस्ट जारी रखें';
+
+  @override
+  String get mockFinalSubmit => 'अंतिम सबमिट';
+
+  @override
+  String get mockSumTotal => 'कुल प्रश्न';
+
+  @override
+  String get mockSumAnswered => 'उत्तर दिए';
+
+  @override
+  String get mockSumNotAnswered => 'उत्तर नहीं दिए';
+
+  @override
+  String get mockSumMarked => 'समीक्षा हेतु चिह्नित';
+
+  @override
+  String get mockSumNotVisited => 'नहीं देखे';
+
+  @override
+  String get mockTimeUpSubmitting => 'समय समाप्त। आपका टेस्ट सबमिट हो रहा है…';
+
+  @override
+  String get mockSubmitFailedRetry =>
+      'आपका टेस्ट अभी सबमिट नहीं हो सका। आपके सहेजे गए उत्तर सर्वर पर सुरक्षित हैं। कनेक्शन जाँचें और फिर प्रयास करें।';
+
+  @override
+  String get mockClosedBody => 'यह टेस्ट पहले ही सबमिट हो चुका है।';
+
+  @override
+  String get mockLeaveTitle => 'टेस्ट छोड़ें?';
+
+  @override
+  String get mockLeaveBody =>
+      'आपके उत्तर सहेजे गए हैं और टाइमर चलता रहेगा। आप मॉक टेस्ट से फिर शुरू कर सकते हैं।';
+
+  @override
+  String get mockLeave => 'छोड़ें';
+
+  @override
+  String get mockResultTitle => 'स्कोरकार्ड';
+
+  @override
+  String get mockFinalScore => 'अंतिम स्कोर';
+
+  @override
+  String get mockMaxMarks => 'अधिकतम अंक';
+
+  @override
+  String get mockMarksObtained => 'सही उत्तरों के अंक';
+
+  @override
+  String get mockNegativeMarks => 'नकारात्मक अंक';
+
+  @override
+  String get mockAttempted => 'प्रयास किए';
+
+  @override
+  String get mockCorrect => 'सही';
+
+  @override
+  String get mockIncorrect => 'गलत';
+
+  @override
+  String get mockUnattempted => 'छोड़े गए';
+
+  @override
+  String get mockAccuracy => 'सटीकता';
+
+  @override
+  String get mockTimeTaken => 'लिया गया समय';
+
+  @override
+  String get mockCompletion => 'स्थिति';
+
+  @override
+  String get mockCompletedManual => 'सबमिट किया गया';
+
+  @override
+  String get mockCompletedAuto => 'स्वतः सबमिट (समय समाप्त)';
+
+  @override
+  String get mockSectionAnalysis => 'सेक्शनवार विश्लेषण';
+
+  @override
+  String mockSectionStats(
+    int attempted,
+    int total,
+    int correct,
+    int incorrect,
+    int unattempted,
+  ) {
+    return '$attempted/$total प्रयास · $correct सही · $incorrect गलत · $unattempted छोड़े';
+  }
+
+  @override
+  String mockSectionMarks(String score, String max, String accuracy) {
+    return '$score / $max अंक · $accuracy% सटीकता';
+  }
+
+  @override
+  String get mockPerformanceAnalysis => 'प्रदर्शन विश्लेषण';
+
+  @override
+  String get mockAiSummary => 'इस प्रयास का AI सारांश';
+
+  @override
+  String get mockRuleBased => 'केवल इस टेस्ट में आपके उत्तरों पर आधारित।';
+
+  @override
+  String get mockAnalysisUnavailable =>
+      'विश्लेषण लोड नहीं हो सका। आपके स्कोर पर कोई असर नहीं है।';
+
+  @override
+  String get mockStrong => 'मज़बूत क्षेत्र';
+
+  @override
+  String get mockWeak => 'सुधार की ज़रूरत';
+
+  @override
+  String mockInsLowAccuracy(String value) {
+    return 'सटीकता $value% है। कम अनुमान लगाकर नकारात्मक अंक बचाए जा सकते हैं।';
+  }
+
+  @override
+  String mockInsHighAccuracy(String value) {
+    return 'सटीकता $value% है — आपके प्रयास किए गए उत्तर भरोसेमंद हैं।';
+  }
+
+  @override
+  String mockInsLowAttempt(String value) {
+    return 'आपने $value% प्रश्नों का प्रयास किया।';
+  }
+
+  @override
+  String mockInsNegative(String value) {
+    return 'नकारात्मक अंकन से आपके $value अंक कटे।';
+  }
+
+  @override
+  String get mockInsTimeRanOut => 'सबमिट करने से पहले समय समाप्त हो गया।';
+
+  @override
+  String mockInsFinishedEarly(String value) {
+    return 'आपने केवल $value% समय का उपयोग किया और प्रश्न छोड़ दिए।';
+  }
+
+  @override
+  String get mockInsNoAttempts => 'किसी प्रश्न का प्रयास नहीं किया गया।';
+
+  @override
+  String get mockRevisionTitle => 'आपके लिए क्विक रिवीजन';
+
+  @override
+  String mockRevisionReason(int incorrect, int attempted, String accuracy) {
+    return '$attempted प्रयास में $incorrect गलत ($accuracy% सटीकता)';
+  }
+
+  @override
+  String get mockOpenRevision => 'क्विक रिवीजन';
+
+  @override
+  String get mockOpenNotes => 'स्टडी नोट्स';
+
+  @override
+  String get mockPractiseTopic => 'प्रैक्टिस';
+
+  @override
+  String get mockNoWeakTopics => 'इस प्रयास में कोई कमज़ोर टॉपिक नहीं।';
+
+  @override
+  String get mockViewReview => 'उत्तर समीक्षा';
+
+  @override
+  String get mockBackToMocks => 'मॉक टेस्ट पर वापस';
+
+  @override
+  String get mockViewResult => 'परिणाम देखें';
+
+  @override
+  String get mockNoAttemptYet => 'अभी कोई प्रयास सबमिट नहीं हुआ।';
 }

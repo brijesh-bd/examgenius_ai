@@ -10,9 +10,20 @@ class MockMockTestRepository implements MockTestRepository {
   MockMockTestRepository({
     this.latency = const Duration(milliseconds: 120),
     this.perChapter = 12,
+    this.sectionalTiming = false,
+    this.failAnalysis = false,
   });
 
   final Duration latency;
+
+  /// Full-length pattern with official section timers (10 min per section).
+  final bool sectionalTiming;
+
+  /// Simulates the analysis endpoint being unavailable.
+  final bool failAnalysis;
+
+  /// Every full-length test started (for tests: start count / duplicates).
+  final List<String> started = [];
 
   /// Approved questions per chapter (per level: a third each).
   final int perChapter;
@@ -68,6 +79,11 @@ class MockMockTestRepository implements MockTestRepository {
           durationMinutes: 20,
           totalQuestions: 20,
           totalMarks: 40,
+          sectionalTiming: sectionalTiming,
+          sourceTitle: 'Official notice 2026',
+          examYear: '2026',
+          verifiedOn: '2026-12-04',
+          sourceNote: 'Official notice 2026, para 13.8.',
           sections: [
             for (final s in subjects)
               PatternSection(
@@ -76,11 +92,117 @@ class MockMockTestRepository implements MockTestRepository {
                 questions: 10,
                 marksPerQuestion: 2,
                 negativePerQuestion: 0.5,
+                minutes: sectionalTiming ? 10 : null,
                 available: s.available.total,
               ),
           ],
         ),
       ],
+    );
+  }
+
+  /// A full-length session like the backend's: sections in pattern order,
+  /// per-question marking, a server clock and no answers.
+  PracticeSession _fullSession(MockDashboard dash, MockStartRequest r) {
+    final p = dash.patterns.first;
+    final now = DateTime.now();
+    final limit = Duration(minutes: p.durationMinutes!);
+    final id = 'mock_${_seq++}';
+    started.add(id);
+    return PracticeSession(
+      sessionId: id,
+      setId: 'mockset_$_seq',
+      examId: r.examId,
+      examName: dash.examName,
+      subjects: [for (final s in p.sections) s.name],
+      topics: const ['quant.percentage', 'reasoning.series'],
+      difficulty: Difficulty.medium,
+      requestedCount: p.totalQuestions!,
+      timeLimit: limit,
+      questionSource: QuestionSource.bank,
+      clock: MockClock(
+        startedAt: now,
+        endsAt: now.add(limit),
+        serverNow: now,
+        remainingSeconds: limit.inSeconds,
+        sectionIndex: sectionalTiming ? 0 : null,
+      ),
+      mock: MockInfo(
+        kind: MockKind.full,
+        patternId: p.id,
+        stage: p.stage,
+        sectionalTiming: sectionalTiming,
+        patternVersion: 1,
+        language: r.language,
+        totalMarks: p.totalMarks!,
+        sections: [
+          for (final s in p.sections)
+            MockSection(
+              name: s.name,
+              subjectId: s.subjectId,
+              questions: s.questions,
+              minutes: s.minutes,
+              marksPerQuestion: s.marksPerQuestion,
+              negativePerQuestion: s.negativePerQuestion,
+            ),
+        ],
+      ),
+      questions: [
+        for (final (si, s) in p.sections.indexed)
+          for (var i = 0; i < s.questions; i++)
+            PracticeQuestion(
+              id: 'q${si}_$i',
+              topicId: si == 0 ? 'quant.percentage' : 'reasoning.series',
+              topicName: si == 0 ? 'Percentage' : 'Series',
+              subjectName: s.name,
+              section: s.name,
+              text: '${s.name} question ${i + 1}?',
+              options: const ['Option A', 'Option B', 'Option C', 'Option D'],
+              marks: s.marksPerQuestion,
+              negative: s.negativePerQuestion,
+            ),
+      ],
+    );
+  }
+
+  @override
+  Future<MockAnalysis> analysis(String resultId) async {
+    await Future<void>.delayed(latency);
+    if (failAnalysis) {
+      throw ApiException('Service unavailable', statusCode: 503);
+    }
+    return const MockAnalysis(
+      negativeMarks: 1,
+      accuracy: 50,
+      attemptRate: 20,
+      timeUsedPct: 30,
+      subjects: [
+        SubjectAnalysis(
+          subjectId: 'quant',
+          subjectName: 'Quantitative Aptitude',
+          total: 10,
+          attempted: 4,
+          correct: 2,
+          incorrect: 2,
+          accuracy: 50,
+          score: 3,
+          maxScore: 20,
+        ),
+      ],
+      weakSubjects: ['quant'],
+      strongSubjects: [],
+      recommendations: [
+        RevisionRecommendation(
+          topicId: 'quant.percentage',
+          topicName: 'Percentage',
+          subjectId: 'quant',
+          subjectName: 'Quantitative Aptitude',
+          incorrect: 2,
+          attempted: 4,
+          accuracy: 50,
+        ),
+      ],
+      insights: [AnalysisInsight('LOW_ACCURACY', 50)],
     );
   }
 
@@ -114,6 +236,7 @@ class MockMockTestRepository implements MockTestRepository {
         details: {'available': available, 'requested': count},
       );
     }
+    if (r.kind == MockKind.full) return _fullSession(dash, r);
     final n = available < count ? available : count;
     final topic = r.topicIds.isNotEmpty ? r.topicIds.first : 'quant.percentage';
     return PracticeSession(

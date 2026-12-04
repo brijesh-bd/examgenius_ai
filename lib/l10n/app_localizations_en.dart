@@ -2492,7 +2492,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mockPatternUnverified =>
-      'The official pattern for this exam could not be verified yet, so the full-length test is off. Subject-wise, chapter-wise and custom tests are available.';
+      'The official pattern for this exam is under verification, so this full-length test is not available yet.';
 
   @override
   String get mockPatternUnmapped =>
@@ -3274,4 +3274,364 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get caErrGenerating =>
       'This is being prepared for another student right now. Please try again in a minute.';
+
+  @override
+  String get mockPatternUnderVerification => 'Pattern Under Verification';
+
+  @override
+  String get mockFullOnlyNote =>
+      'Mock Tests are full-length exams only. For subject-wise, chapter-wise or topic-wise tests, use Practice.';
+
+  @override
+  String get mockSelectExam => 'Select your examination';
+
+  @override
+  String get mockSelectStage => 'Select exam stage';
+
+  @override
+  String mockVerifiedSource(String title, String date) {
+    return 'Verified from $title · checked $date';
+  }
+
+  @override
+  String get mockSectionalTiming => 'Separate timer for each section';
+
+  @override
+  String get mockOverallTiming => 'One timer for the whole test';
+
+  @override
+  String get mockNegativeNone => 'No negative marking';
+
+  @override
+  String get mockTestsAvailable => 'Questions ready for a new test';
+
+  @override
+  String get mockTestsNotReady => 'Not enough approved questions yet';
+
+  @override
+  String get mockLatestPerformance => 'Latest performance';
+
+  @override
+  String get mockInstructionsTitle => 'Exam instructions';
+
+  @override
+  String get mockInstrQuestions => 'Total questions';
+
+  @override
+  String get mockInstrMarks => 'Total marks';
+
+  @override
+  String get mockInstrDuration => 'Duration';
+
+  @override
+  String get mockInstrLanguage => 'Language';
+
+  @override
+  String get mockInstrDistribution => 'Subject-wise distribution';
+
+  @override
+  String get mockInstrMarking => 'Marking scheme';
+
+  @override
+  String get mockInstrImportant => 'Important instructions';
+
+  @override
+  String mockInstrMinutes(int minutes) {
+    return '$minutes minutes';
+  }
+
+  @override
+  String mockInstrSectionRow(int questions, String marks) {
+    return '$questions Q · $marks marks';
+  }
+
+  @override
+  String mockInstrCorrect(String marks) {
+    return 'Correct answer: +$marks';
+  }
+
+  @override
+  String mockInstrWrong(String negative) {
+    return 'Wrong answer: −$negative';
+  }
+
+  @override
+  String get mockInstrBlank => 'Not answered: 0';
+
+  @override
+  String get mockInstr1 =>
+      'The timer starts only after you confirm the start. The server keeps the time, and it keeps running if you leave the app.';
+
+  @override
+  String get mockInstr2 =>
+      'When the time is over, the test is submitted automatically with your saved answers.';
+
+  @override
+  String get mockInstrSectional =>
+      'Each section has its own time. When it is over, the section closes and the next one opens. You cannot go back to a closed section.';
+
+  @override
+  String get mockInstrOverall =>
+      'You can move freely between all questions and sections.';
+
+  @override
+  String get mockInstr4 =>
+      'Answers are saved automatically. Use Mark for Review for questions you want to check again.';
+
+  @override
+  String get mockInstr5 =>
+      'Correct answers and explanations are shown only after you submit.';
+
+  @override
+  String get mockAcknowledge =>
+      'I have read and understood the examination instructions.';
+
+  @override
+  String get mockStartMockTest => 'Start Mock Test';
+
+  @override
+  String get mockStartConfirmBody =>
+      'Are you sure you want to start this Full-Length Mock Test?';
+
+  @override
+  String get mockYesStart => 'Yes, Start Test';
+
+  @override
+  String mockQuestionOf(int n, int total) {
+    return 'Question $n of $total';
+  }
+
+  @override
+  String mockTimeRemaining(String time) {
+    return 'Time Remaining: $time';
+  }
+
+  @override
+  String mockSectionTime(String section, String time) {
+    return '$section · $time left';
+  }
+
+  @override
+  String get mockPrevious => 'Previous';
+
+  @override
+  String get mockNext => 'Next';
+
+  @override
+  String get mockSaveNext => 'Save & Next';
+
+  @override
+  String get mockMarkReview => 'Mark for Review';
+
+  @override
+  String get mockUnmarkReview => 'Unmark Review';
+
+  @override
+  String get mockClearResponse => 'Clear Response';
+
+  @override
+  String get mockSubmitTest => 'Submit Test';
+
+  @override
+  String mockQuestionMarks(String marks, String negative) {
+    return '+$marks / −$negative';
+  }
+
+  @override
+  String get cbtAnsweredMarked => 'Answered & Marked for Review';
+
+  @override
+  String get mockSaveOffline =>
+      'Not saved yet — no connection. Your answers are kept here and will be saved when the connection returns.';
+
+  @override
+  String get mockSubmitConfirmTitle => 'Submit test?';
+
+  @override
+  String get mockSubmitConfirmBody =>
+      'Are you sure you want to submit your Full-Length Mock Test? You will not be able to change your answers after submission.';
+
+  @override
+  String get mockContinueTest => 'Continue Test';
+
+  @override
+  String get mockFinalSubmit => 'Final Submit';
+
+  @override
+  String get mockSumTotal => 'Total questions';
+
+  @override
+  String get mockSumAnswered => 'Answered';
+
+  @override
+  String get mockSumNotAnswered => 'Not Answered';
+
+  @override
+  String get mockSumMarked => 'Marked for Review';
+
+  @override
+  String get mockSumNotVisited => 'Not Visited';
+
+  @override
+  String get mockTimeUpSubmitting => 'Time is over. Submitting your test…';
+
+  @override
+  String get mockSubmitFailedRetry =>
+      'Your test could not be submitted yet. Your saved answers are safe on the server. Check your connection and try again.';
+
+  @override
+  String get mockClosedBody => 'This test has already been submitted.';
+
+  @override
+  String get mockLeaveTitle => 'Leave the test?';
+
+  @override
+  String get mockLeaveBody =>
+      'Your answers are saved and the timer keeps running. You can resume from Mock Tests.';
+
+  @override
+  String get mockLeave => 'Leave';
+
+  @override
+  String get mockResultTitle => 'Scorecard';
+
+  @override
+  String get mockFinalScore => 'Final score';
+
+  @override
+  String get mockMaxMarks => 'Maximum marks';
+
+  @override
+  String get mockMarksObtained => 'Marks for correct answers';
+
+  @override
+  String get mockNegativeMarks => 'Negative marks';
+
+  @override
+  String get mockAttempted => 'Attempted';
+
+  @override
+  String get mockCorrect => 'Correct';
+
+  @override
+  String get mockIncorrect => 'Incorrect';
+
+  @override
+  String get mockUnattempted => 'Unattempted';
+
+  @override
+  String get mockAccuracy => 'Accuracy';
+
+  @override
+  String get mockTimeTaken => 'Time taken';
+
+  @override
+  String get mockCompletion => 'Completion';
+
+  @override
+  String get mockCompletedManual => 'Submitted';
+
+  @override
+  String get mockCompletedAuto => 'Auto-submitted (time over)';
+
+  @override
+  String get mockSectionAnalysis => 'Section-wise analysis';
+
+  @override
+  String mockSectionStats(
+    int attempted,
+    int total,
+    int correct,
+    int incorrect,
+    int unattempted,
+  ) {
+    return '$attempted/$total attempted · $correct correct · $incorrect wrong · $unattempted skipped';
+  }
+
+  @override
+  String mockSectionMarks(String score, String max, String accuracy) {
+    return '$score / $max marks · $accuracy% accuracy';
+  }
+
+  @override
+  String get mockPerformanceAnalysis => 'Performance analysis';
+
+  @override
+  String get mockAiSummary => 'AI summary of this attempt';
+
+  @override
+  String get mockRuleBased => 'Based only on your answers in this test.';
+
+  @override
+  String get mockAnalysisUnavailable =>
+      'The analysis could not be loaded. Your score is not affected.';
+
+  @override
+  String get mockStrong => 'Strong areas';
+
+  @override
+  String get mockWeak => 'Needs work';
+
+  @override
+  String mockInsLowAccuracy(String value) {
+    return 'Accuracy is $value%. Fewer guesses can save negative marks.';
+  }
+
+  @override
+  String mockInsHighAccuracy(String value) {
+    return 'Accuracy is $value% — your attempted answers are reliable.';
+  }
+
+  @override
+  String mockInsLowAttempt(String value) {
+    return 'You attempted $value% of the questions.';
+  }
+
+  @override
+  String mockInsNegative(String value) {
+    return 'You lost $value marks to negative marking.';
+  }
+
+  @override
+  String get mockInsTimeRanOut => 'Time ran out before you submitted.';
+
+  @override
+  String mockInsFinishedEarly(String value) {
+    return 'You used only $value% of the time and left questions unanswered.';
+  }
+
+  @override
+  String get mockInsNoAttempts => 'No questions were attempted.';
+
+  @override
+  String get mockRevisionTitle => 'Quick Revision for you';
+
+  @override
+  String mockRevisionReason(int incorrect, int attempted, String accuracy) {
+    return '$incorrect wrong of $attempted attempted ($accuracy% accuracy)';
+  }
+
+  @override
+  String get mockOpenRevision => 'Quick Revision';
+
+  @override
+  String get mockOpenNotes => 'Study notes';
+
+  @override
+  String get mockPractiseTopic => 'Practice';
+
+  @override
+  String get mockNoWeakTopics => 'No weak topics in this attempt.';
+
+  @override
+  String get mockViewReview => 'Answer review';
+
+  @override
+  String get mockBackToMocks => 'Back to Mock Tests';
+
+  @override
+  String get mockViewResult => 'View result';
+
+  @override
+  String get mockNoAttemptYet => 'No attempt submitted yet.';
 }

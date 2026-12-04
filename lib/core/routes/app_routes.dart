@@ -74,6 +74,12 @@ abstract final class AppRoutes {
   static const mockSetup = '/mock/setup';
   static const mockTest = '/mock/test';
 
+  /// Full-length mock: instructions (MockInstructionsArgs), CBT exam
+  /// (PracticeSession) and scorecard (MockResultArgs), each as `extra`.
+  static const mockInstructions = '/mock/instructions';
+  static const mockExam = '/mock/exam';
+  static const mockResult = '/mock/result';
+
   /// Learning practice session (Practice tab).
   static const learnSession = '/learn/:sessionId';
   static String learnSessionPath(String id) =>

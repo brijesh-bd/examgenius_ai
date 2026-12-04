@@ -24,6 +24,11 @@ class ApiMockTestRepository implements MockTestRepository {
       );
 
   @override
+  Future<MockAnalysis> analysis(String resultId) async => MockAnalysis.fromJson(
+    await _api.get('/mock/results/${Uri.encodeComponent(resultId)}/analysis'),
+  );
+
+  @override
   Future<PracticeSession> start(MockStartRequest request) async {
     final key = _keys[request] ??=
         'mock-${DateTime.now().microsecondsSinceEpoch.toRadixString(36)}-'

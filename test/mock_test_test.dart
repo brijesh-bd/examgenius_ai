@@ -484,47 +484,92 @@ void main() {
     }
 
     testWidgets(
-      'dashboard → subject-wise → test engine → submit → subject-wise scorecard',
+      'full-length only: dashboard → instructions → confirm → CBT → submit summary → scorecard',
       (tester) async {
         final practice = _FakePractice();
         await pumpAt(tester, practice);
 
+        // Mock Tests offer only full-length exams (no subject / chapter / custom).
         expect(find.text('Full-Length Mock Test'), findsWidgets);
-        expect(find.text('Tier-I'), findsOneWidget);
-        expect(find.text('Subject-Wise Test'), findsOneWidget);
+        expect(find.text('Mock Exam · Tier-I'), findsOneWidget);
+        expect(find.text('Subject-Wise Test'), findsNothing);
+        expect(find.text('Chapter-Wise Test'), findsNothing);
+        expect(find.text('Custom Mock Test'), findsNothing);
 
-        await tester.scrollUntilVisible(
-          find.text('Subject-Wise Test'),
-          200,
-          scrollable: find.byType(Scrollable).first,
-        );
-        await tester.tap(find.text('Subject-Wise Test'));
-        await tester.pump(const Duration(seconds: 1));
-        await tester.pumpAndSettle();
-        await tester.tap(find.textContaining('Quantitative Aptitude'));
-        await tester.pumpAndSettle();
-        expect(find.text('24 approved questions match'), findsOneWidget);
-        await tester.tap(find.text('10'));
-        await tester.pumpAndSettle();
-        await tester.tap(find.text('Start Test'));
+        final start = find.byKey(const ValueKey('mock-pattern-start-ssc_cgl:tier_i'));
+        await tester.scrollUntilVisible(start, 200, scrollable: find.byType(Scrollable).first);
+        await tester.tap(start);
         await tester.pump(const Duration(seconds: 1));
         await tester.pumpAndSettle();
 
-        // Common test engine with exam-style controls.
-        expect(find.text('Mock question 1?'), findsOneWidget);
-        await tester.tap(find.text('B').first);
+        // Instructions: pattern facts; Start needs the acknowledgement.
+        expect(find.text('Exam instructions'), findsOneWidget);
+        expect(find.text('Subject-wise distribution'), findsOneWidget);
+        expect(find.text('Correct answer: +2'), findsOneWidget);
+        expect(find.text('Wrong answer: −0.5'), findsOneWidget);
+        final startBtn = find.byKey(const ValueKey('mock-start'));
+        await tester.scrollUntilVisible(startBtn, 200, scrollable: find.byType(Scrollable).first);
+        await tester.tap(startBtn);
+        await tester.pumpAndSettle();
+        expect(find.text('Are you sure you want to start this Full-Length Mock Test?'), findsNothing);
+
+        await tester.tap(find.byKey(const ValueKey('mock-ack')));
+        await tester.pumpAndSettle();
+        await tester.tap(startBtn);
+        await tester.pumpAndSettle();
+        expect(find.text('Are you sure you want to start this Full-Length Mock Test?'), findsOneWidget);
+        // Cancel keeps the student on the instructions screen (no test created).
+        await tester.tap(find.byKey(const ValueKey('mock-start-cancel')));
+        await tester.pumpAndSettle();
+        expect(find.text('Exam instructions'), findsOneWidget);
+
+        await tester.tap(startBtn);
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const ValueKey('mock-start-yes')));
+        await tester.pump(const Duration(milliseconds: 500));
+        await tester.pump(const Duration(milliseconds: 500));
+
+        // CBT screen: header, progress and server-clock countdown.
+        expect(find.text('Question 1 of 20'), findsOneWidget);
+        expect(find.textContaining('Time Remaining: 00:'), findsOneWidget);
+        expect(find.text('Quantitative Aptitude question 1?'), findsOneWidget);
+
+        await tester.tap(find.text('Option B'));
         await tester.pump();
-        await tester.tap(find.text('Mark for Review'));
+        await tester.tap(find.byKey(const ValueKey('mock-mark')));
         await tester.pump();
-        expect(find.text('Unmark'), findsOneWidget);
-        expect(find.text('1/10 answered · 1 marked'), findsOneWidget);
+        expect(find.text('Unmark Review'), findsOneWidget);
+        // Save & Next keeps the answer and moves on.
+        await tester.tap(find.byKey(const ValueKey('mock-save-next')));
+        await tester.pump();
+        expect(find.text('Question 2 of 20'), findsOneWidget);
+        await tester.tap(find.text('Option C'));
+        await tester.pump();
+        // Clear Response removes the answer only.
+        await tester.tap(find.byKey(const ValueKey('mock-clear')));
+        await tester.pump();
+        await tester.tap(find.byKey(const ValueKey('mock-previous')));
+        await tester.pump();
+        expect(find.text('Question 1 of 20'), findsOneWidget);
+        expect(find.text('Unmark Review'), findsOneWidget, reason: 'mark kept');
 
-        await tester.tap(find.text('Submit Test'));
-        await tester.pumpAndSettle();
-        await tester.tap(find.text('Submit Test').last);
+        // Submit: summary + Continue Test returns to the exam.
+        await tester.tap(find.byKey(const ValueKey('mock-submit')));
+        await tester.pump(const Duration(milliseconds: 400));
+        expect(find.textContaining('You will not be able to change your answers'), findsOneWidget);
+        expect(find.text('Not Visited'), findsWidgets);
+        await tester.tap(find.byKey(const ValueKey('mock-continue-test')));
+        await tester.pump(const Duration(milliseconds: 400));
+        expect(practice.last, isNull);
+
+        await tester.tap(find.byKey(const ValueKey('mock-submit')));
+        await tester.pump(const Duration(milliseconds: 400));
+        await tester.tap(find.byKey(const ValueKey('mock-final-submit')));
+        await tester.pump(const Duration(milliseconds: 500));
         await tester.pump(const Duration(seconds: 1));
         await tester.pumpAndSettle();
-        expect(practice.last!.answers, {'mq0': 1});
+        expect(practice.last!.answers, {'q0_0': 1});
+        expect(practice.last!.autoSubmitted, isFalse);
         expect(find.text('Subject-wise performance'), findsOneWidget);
       },
     );

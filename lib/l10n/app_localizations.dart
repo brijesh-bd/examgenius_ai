@@ -4385,7 +4385,7 @@ abstract class AppLocalizations {
   /// No description provided for @mockPatternUnverified.
   ///
   /// In en, this message translates to:
-  /// **'The official pattern for this exam could not be verified yet, so the full-length test is off. Subject-wise, chapter-wise and custom tests are available.'**
+  /// **'The official pattern for this exam is under verification, so this full-length test is not available yet.'**
   String get mockPatternUnverified;
 
   /// No description provided for @mockPatternUnmapped.
@@ -5773,6 +5773,624 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This is being prepared for another student right now. Please try again in a minute.'**
   String get caErrGenerating;
+
+  /// No description provided for @mockPatternUnderVerification.
+  ///
+  /// In en, this message translates to:
+  /// **'Pattern Under Verification'**
+  String get mockPatternUnderVerification;
+
+  /// No description provided for @mockFullOnlyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Mock Tests are full-length exams only. For subject-wise, chapter-wise or topic-wise tests, use Practice.'**
+  String get mockFullOnlyNote;
+
+  /// No description provided for @mockSelectExam.
+  ///
+  /// In en, this message translates to:
+  /// **'Select your examination'**
+  String get mockSelectExam;
+
+  /// No description provided for @mockSelectStage.
+  ///
+  /// In en, this message translates to:
+  /// **'Select exam stage'**
+  String get mockSelectStage;
+
+  /// No description provided for @mockVerifiedSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified from {title} · checked {date}'**
+  String mockVerifiedSource(String title, String date);
+
+  /// No description provided for @mockSectionalTiming.
+  ///
+  /// In en, this message translates to:
+  /// **'Separate timer for each section'**
+  String get mockSectionalTiming;
+
+  /// No description provided for @mockOverallTiming.
+  ///
+  /// In en, this message translates to:
+  /// **'One timer for the whole test'**
+  String get mockOverallTiming;
+
+  /// No description provided for @mockNegativeNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No negative marking'**
+  String get mockNegativeNone;
+
+  /// No description provided for @mockTestsAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions ready for a new test'**
+  String get mockTestsAvailable;
+
+  /// No description provided for @mockTestsNotReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough approved questions yet'**
+  String get mockTestsNotReady;
+
+  /// No description provided for @mockLatestPerformance.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest performance'**
+  String get mockLatestPerformance;
+
+  /// No description provided for @mockInstructionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam instructions'**
+  String get mockInstructionsTitle;
+
+  /// No description provided for @mockInstrQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Total questions'**
+  String get mockInstrQuestions;
+
+  /// No description provided for @mockInstrMarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Total marks'**
+  String get mockInstrMarks;
+
+  /// No description provided for @mockInstrDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get mockInstrDuration;
+
+  /// No description provided for @mockInstrLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get mockInstrLanguage;
+
+  /// No description provided for @mockInstrDistribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject-wise distribution'**
+  String get mockInstrDistribution;
+
+  /// No description provided for @mockInstrMarking.
+  ///
+  /// In en, this message translates to:
+  /// **'Marking scheme'**
+  String get mockInstrMarking;
+
+  /// No description provided for @mockInstrImportant.
+  ///
+  /// In en, this message translates to:
+  /// **'Important instructions'**
+  String get mockInstrImportant;
+
+  /// No description provided for @mockInstrMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} minutes'**
+  String mockInstrMinutes(int minutes);
+
+  /// No description provided for @mockInstrSectionRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{questions} Q · {marks} marks'**
+  String mockInstrSectionRow(int questions, String marks);
+
+  /// No description provided for @mockInstrCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct answer: +{marks}'**
+  String mockInstrCorrect(String marks);
+
+  /// No description provided for @mockInstrWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong answer: −{negative}'**
+  String mockInstrWrong(String negative);
+
+  /// No description provided for @mockInstrBlank.
+  ///
+  /// In en, this message translates to:
+  /// **'Not answered: 0'**
+  String get mockInstrBlank;
+
+  /// No description provided for @mockInstr1.
+  ///
+  /// In en, this message translates to:
+  /// **'The timer starts only after you confirm the start. The server keeps the time, and it keeps running if you leave the app.'**
+  String get mockInstr1;
+
+  /// No description provided for @mockInstr2.
+  ///
+  /// In en, this message translates to:
+  /// **'When the time is over, the test is submitted automatically with your saved answers.'**
+  String get mockInstr2;
+
+  /// No description provided for @mockInstrSectional.
+  ///
+  /// In en, this message translates to:
+  /// **'Each section has its own time. When it is over, the section closes and the next one opens. You cannot go back to a closed section.'**
+  String get mockInstrSectional;
+
+  /// No description provided for @mockInstrOverall.
+  ///
+  /// In en, this message translates to:
+  /// **'You can move freely between all questions and sections.'**
+  String get mockInstrOverall;
+
+  /// No description provided for @mockInstr4.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers are saved automatically. Use Mark for Review for questions you want to check again.'**
+  String get mockInstr4;
+
+  /// No description provided for @mockInstr5.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct answers and explanations are shown only after you submit.'**
+  String get mockInstr5;
+
+  /// No description provided for @mockAcknowledge.
+  ///
+  /// In en, this message translates to:
+  /// **'I have read and understood the examination instructions.'**
+  String get mockAcknowledge;
+
+  /// No description provided for @mockStartMockTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Mock Test'**
+  String get mockStartMockTest;
+
+  /// No description provided for @mockStartConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to start this Full-Length Mock Test?'**
+  String get mockStartConfirmBody;
+
+  /// No description provided for @mockYesStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, Start Test'**
+  String get mockYesStart;
+
+  /// No description provided for @mockQuestionOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {n} of {total}'**
+  String mockQuestionOf(int n, int total);
+
+  /// No description provided for @mockTimeRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Time Remaining: {time}'**
+  String mockTimeRemaining(String time);
+
+  /// No description provided for @mockSectionTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{section} · {time} left'**
+  String mockSectionTime(String section, String time);
+
+  /// No description provided for @mockPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get mockPrevious;
+
+  /// No description provided for @mockNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get mockNext;
+
+  /// No description provided for @mockSaveNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Save & Next'**
+  String get mockSaveNext;
+
+  /// No description provided for @mockMarkReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark for Review'**
+  String get mockMarkReview;
+
+  /// No description provided for @mockUnmarkReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Unmark Review'**
+  String get mockUnmarkReview;
+
+  /// No description provided for @mockClearResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Response'**
+  String get mockClearResponse;
+
+  /// No description provided for @mockSubmitTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit Test'**
+  String get mockSubmitTest;
+
+  /// No description provided for @mockQuestionMarks.
+  ///
+  /// In en, this message translates to:
+  /// **'+{marks} / −{negative}'**
+  String mockQuestionMarks(String marks, String negative);
+
+  /// No description provided for @cbtAnsweredMarked.
+  ///
+  /// In en, this message translates to:
+  /// **'Answered & Marked for Review'**
+  String get cbtAnsweredMarked;
+
+  /// No description provided for @mockSaveOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved yet — no connection. Your answers are kept here and will be saved when the connection returns.'**
+  String get mockSaveOffline;
+
+  /// No description provided for @mockSubmitConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit test?'**
+  String get mockSubmitConfirmTitle;
+
+  /// No description provided for @mockSubmitConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to submit your Full-Length Mock Test? You will not be able to change your answers after submission.'**
+  String get mockSubmitConfirmBody;
+
+  /// No description provided for @mockContinueTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue Test'**
+  String get mockContinueTest;
+
+  /// No description provided for @mockFinalSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Final Submit'**
+  String get mockFinalSubmit;
+
+  /// No description provided for @mockSumTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total questions'**
+  String get mockSumTotal;
+
+  /// No description provided for @mockSumAnswered.
+  ///
+  /// In en, this message translates to:
+  /// **'Answered'**
+  String get mockSumAnswered;
+
+  /// No description provided for @mockSumNotAnswered.
+  ///
+  /// In en, this message translates to:
+  /// **'Not Answered'**
+  String get mockSumNotAnswered;
+
+  /// No description provided for @mockSumMarked.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked for Review'**
+  String get mockSumMarked;
+
+  /// No description provided for @mockSumNotVisited.
+  ///
+  /// In en, this message translates to:
+  /// **'Not Visited'**
+  String get mockSumNotVisited;
+
+  /// No description provided for @mockTimeUpSubmitting.
+  ///
+  /// In en, this message translates to:
+  /// **'Time is over. Submitting your test…'**
+  String get mockTimeUpSubmitting;
+
+  /// No description provided for @mockSubmitFailedRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Your test could not be submitted yet. Your saved answers are safe on the server. Check your connection and try again.'**
+  String get mockSubmitFailedRetry;
+
+  /// No description provided for @mockClosedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This test has already been submitted.'**
+  String get mockClosedBody;
+
+  /// No description provided for @mockLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the test?'**
+  String get mockLeaveTitle;
+
+  /// No description provided for @mockLeaveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers are saved and the timer keeps running. You can resume from Mock Tests.'**
+  String get mockLeaveBody;
+
+  /// No description provided for @mockLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get mockLeave;
+
+  /// No description provided for @mockResultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scorecard'**
+  String get mockResultTitle;
+
+  /// No description provided for @mockFinalScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Final score'**
+  String get mockFinalScore;
+
+  /// No description provided for @mockMaxMarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum marks'**
+  String get mockMaxMarks;
+
+  /// No description provided for @mockMarksObtained.
+  ///
+  /// In en, this message translates to:
+  /// **'Marks for correct answers'**
+  String get mockMarksObtained;
+
+  /// No description provided for @mockNegativeMarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Negative marks'**
+  String get mockNegativeMarks;
+
+  /// No description provided for @mockAttempted.
+  ///
+  /// In en, this message translates to:
+  /// **'Attempted'**
+  String get mockAttempted;
+
+  /// No description provided for @mockCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct'**
+  String get mockCorrect;
+
+  /// No description provided for @mockIncorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect'**
+  String get mockIncorrect;
+
+  /// No description provided for @mockUnattempted.
+  ///
+  /// In en, this message translates to:
+  /// **'Unattempted'**
+  String get mockUnattempted;
+
+  /// No description provided for @mockAccuracy.
+  ///
+  /// In en, this message translates to:
+  /// **'Accuracy'**
+  String get mockAccuracy;
+
+  /// No description provided for @mockTimeTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Time taken'**
+  String get mockTimeTaken;
+
+  /// No description provided for @mockCompletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Completion'**
+  String get mockCompletion;
+
+  /// No description provided for @mockCompletedManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted'**
+  String get mockCompletedManual;
+
+  /// No description provided for @mockCompletedAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-submitted (time over)'**
+  String get mockCompletedAuto;
+
+  /// No description provided for @mockSectionAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Section-wise analysis'**
+  String get mockSectionAnalysis;
+
+  /// No description provided for @mockSectionStats.
+  ///
+  /// In en, this message translates to:
+  /// **'{attempted}/{total} attempted · {correct} correct · {incorrect} wrong · {unattempted} skipped'**
+  String mockSectionStats(
+    int attempted,
+    int total,
+    int correct,
+    int incorrect,
+    int unattempted,
+  );
+
+  /// No description provided for @mockSectionMarks.
+  ///
+  /// In en, this message translates to:
+  /// **'{score} / {max} marks · {accuracy}% accuracy'**
+  String mockSectionMarks(String score, String max, String accuracy);
+
+  /// No description provided for @mockPerformanceAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Performance analysis'**
+  String get mockPerformanceAnalysis;
+
+  /// No description provided for @mockAiSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'AI summary of this attempt'**
+  String get mockAiSummary;
+
+  /// No description provided for @mockRuleBased.
+  ///
+  /// In en, this message translates to:
+  /// **'Based only on your answers in this test.'**
+  String get mockRuleBased;
+
+  /// No description provided for @mockAnalysisUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The analysis could not be loaded. Your score is not affected.'**
+  String get mockAnalysisUnavailable;
+
+  /// No description provided for @mockStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong areas'**
+  String get mockStrong;
+
+  /// No description provided for @mockWeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs work'**
+  String get mockWeak;
+
+  /// No description provided for @mockInsLowAccuracy.
+  ///
+  /// In en, this message translates to:
+  /// **'Accuracy is {value}%. Fewer guesses can save negative marks.'**
+  String mockInsLowAccuracy(String value);
+
+  /// No description provided for @mockInsHighAccuracy.
+  ///
+  /// In en, this message translates to:
+  /// **'Accuracy is {value}% — your attempted answers are reliable.'**
+  String mockInsHighAccuracy(String value);
+
+  /// No description provided for @mockInsLowAttempt.
+  ///
+  /// In en, this message translates to:
+  /// **'You attempted {value}% of the questions.'**
+  String mockInsLowAttempt(String value);
+
+  /// No description provided for @mockInsNegative.
+  ///
+  /// In en, this message translates to:
+  /// **'You lost {value} marks to negative marking.'**
+  String mockInsNegative(String value);
+
+  /// No description provided for @mockInsTimeRanOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Time ran out before you submitted.'**
+  String get mockInsTimeRanOut;
+
+  /// No description provided for @mockInsFinishedEarly.
+  ///
+  /// In en, this message translates to:
+  /// **'You used only {value}% of the time and left questions unanswered.'**
+  String mockInsFinishedEarly(String value);
+
+  /// No description provided for @mockInsNoAttempts.
+  ///
+  /// In en, this message translates to:
+  /// **'No questions were attempted.'**
+  String get mockInsNoAttempts;
+
+  /// No description provided for @mockRevisionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Revision for you'**
+  String get mockRevisionTitle;
+
+  /// No description provided for @mockRevisionReason.
+  ///
+  /// In en, this message translates to:
+  /// **'{incorrect} wrong of {attempted} attempted ({accuracy}% accuracy)'**
+  String mockRevisionReason(int incorrect, int attempted, String accuracy);
+
+  /// No description provided for @mockOpenRevision.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Revision'**
+  String get mockOpenRevision;
+
+  /// No description provided for @mockOpenNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Study notes'**
+  String get mockOpenNotes;
+
+  /// No description provided for @mockPractiseTopic.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice'**
+  String get mockPractiseTopic;
+
+  /// No description provided for @mockNoWeakTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'No weak topics in this attempt.'**
+  String get mockNoWeakTopics;
+
+  /// No description provided for @mockViewReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer review'**
+  String get mockViewReview;
+
+  /// No description provided for @mockBackToMocks.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Mock Tests'**
+  String get mockBackToMocks;
+
+  /// No description provided for @mockViewResult.
+  ///
+  /// In en, this message translates to:
+  /// **'View result'**
+  String get mockViewResult;
+
+  /// No description provided for @mockNoAttemptYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No attempt submitted yet.'**
+  String get mockNoAttemptYet;
 }
 
 class _AppLocalizationsDelegate

@@ -67,6 +67,8 @@ class MockSection {
     required this.questions,
     this.subjectId,
     this.minutes,
+    this.marksPerQuestion,
+    this.negativePerQuestion,
   });
 
   final String name;
@@ -74,12 +76,53 @@ class MockSection {
   final int questions;
   final int? minutes;
 
+  /// Full-length tests: marking of this section (null for older tests).
+  final double? marksPerQuestion;
+  final double? negativePerQuestion;
+
   factory MockSection.fromJson(Map<String, dynamic> json) => MockSection(
     name: json['name'] as String,
     subjectId: json['subjectId'] as String?,
     questions: (json['questions'] as num).toInt(),
     minutes: (json['minutes'] as num?)?.toInt(),
+    marksPerQuestion: (json['marksPerQuestion'] as num?)?.toDouble(),
+    negativePerQuestion: (json['negativePerQuestion'] as num?)?.toDouble(),
   );
+}
+
+/// Server clock of a timed mock test (`session.clock`). The backend owns the
+/// deadline; the app only counts down from it with a monotonic stopwatch, so
+/// changing the device clock cannot add time.
+@immutable
+class MockClock {
+  const MockClock({
+    required this.endsAt,
+    required this.serverNow,
+    required this.remainingSeconds,
+    this.startedAt,
+    this.sectionIndex,
+  });
+
+  final DateTime? startedAt;
+  final DateTime endsAt;
+
+  /// Server time when this session JSON was produced.
+  final DateTime serverNow;
+  final int remainingSeconds;
+
+  /// Open section of a sectional-timed test (null otherwise).
+  final int? sectionIndex;
+
+  static MockClock? fromJson(Map<String, dynamic>? json) {
+    if (json == null || json['governed'] != true) return null;
+    return MockClock(
+      startedAt: DateTime.tryParse(json['startedAt'] as String? ?? ''),
+      endsAt: DateTime.parse(json['endsAt'] as String),
+      serverNow: DateTime.parse(json['serverNow'] as String),
+      remainingSeconds: (json['remainingSeconds'] as num? ?? 0).toInt(),
+      sectionIndex: (json['sectionIndex'] as num?)?.toInt(),
+    );
+  }
 }
 
 /// Mock-test details of a session (never contains answers).
@@ -91,6 +134,10 @@ class MockInfo {
     required this.totalMarks,
     this.patternId,
     this.difficulty = 'mixed',
+    this.stage,
+    this.sectionalTiming = false,
+    this.patternVersion,
+    this.language,
   });
 
   final MockKind kind;
@@ -99,10 +146,22 @@ class MockInfo {
   final List<MockSection> sections;
   final double totalMarks;
 
+  /// Full-length tests only (null / false for older or non-full tests).
+  final String? stage;
+
+  /// Officially separate section timers: sections run in order, one at a time.
+  final bool sectionalTiming;
+  final int? patternVersion;
+  final String? language;
+
   factory MockInfo.fromJson(Map<String, dynamic> json) => MockInfo(
     kind: MockKind.fromJson(json['kind'] as String?),
     patternId: json['patternId'] as String?,
     difficulty: json['difficulty'] as String? ?? 'mixed',
+    stage: json['stage'] as String?,
+    sectionalTiming: json['sectionalTiming'] as bool? ?? false,
+    patternVersion: (json['patternVersion'] as num?)?.toInt(),
+    language: json['language'] as String?,
     totalMarks: (json['totalMarks'] as num? ?? 0).toDouble(),
     sections: (json['sections'] as List<dynamic>? ?? const [])
         .map((s) => MockSection.fromJson(s as Map<String, dynamic>))
@@ -168,10 +227,14 @@ class PracticeSession {
     this.questionSource,
     this.mock,
     this.progress,
+    this.clock,
   });
 
   /// Set for mock tests (kind, sections, marking); null for practice.
   final MockInfo? mock;
+
+  /// Server-owned deadline of a timed mock test (null for practice / older tests).
+  final MockClock? clock;
 
   /// Saved state when a mock test is resumed.
   final TestProgress? progress;
@@ -225,6 +288,7 @@ class PracticeSession {
         progress: json['progress'] == null
             ? null
             : TestProgress.fromJson(json['progress'] as Map<String, dynamic>),
+        clock: MockClock.fromJson(json['clock'] as Map<String, dynamic>?),
       );
 }
 

@@ -135,7 +135,27 @@ class ExamPattern {
     this.totalMarks,
     this.unavailableReason,
     this.sourceNote = '',
+    this.sourceTitle,
+    this.sourceUrls = const [],
+    this.examYear,
+    this.verifiedOn,
+    this.version = 1,
+    this.sectionalTiming = false,
+    this.languages = const ['en', 'hi'],
   });
+
+  /// Official document the figures were read from (null when unverified).
+  final String? sourceTitle;
+  final List<String> sourceUrls;
+  final String? examYear;
+
+  /// ISO date the figures were last checked against the official document.
+  final String? verifiedOn;
+  final int version;
+
+  /// Official separate section timers.
+  final bool sectionalTiming;
+  final List<String> languages;
 
   final String id;
   final String stage;
@@ -164,6 +184,18 @@ class ExamPattern {
     totalMarks: (j['totalMarks'] as num?)?.toDouble(),
     sourceNote:
         ((j['source'] as Map<String, dynamic>?)?['note'] as String?) ?? '',
+    sourceTitle: (j['source'] as Map<String, dynamic>?)?['title'] as String?,
+    sourceUrls:
+        ((j['source'] as Map<String, dynamic>?)?['urls'] as List<dynamic>? ??
+                const [])
+            .cast<String>(),
+    examYear: (j['source'] as Map<String, dynamic>?)?['examYear'] as String?,
+    verifiedOn:
+        (j['source'] as Map<String, dynamic>?)?['verifiedOn'] as String?,
+    version: (j['version'] as num? ?? 1).toInt(),
+    sectionalTiming: j['sectionalTiming'] as bool? ?? false,
+    languages: (j['languages'] as List<dynamic>? ?? const ['en', 'hi'])
+        .cast<String>(),
     sections: [
       for (final s in j['sections'] as List<dynamic>? ?? const [])
         PatternSection.fromJson(s as Map<String, dynamic>),
@@ -308,8 +340,153 @@ extension ReportReasonJson on ReportReason {
 
 /// Mock-test backend contract. Submit / results / retake reuse the practice
 /// and Library repositories.
+/// One subject's figures in [MockAnalysis].
+@immutable
+class SubjectAnalysis {
+  const SubjectAnalysis({
+    required this.subjectId,
+    required this.subjectName,
+    required this.total,
+    required this.attempted,
+    required this.correct,
+    required this.incorrect,
+    required this.accuracy,
+    required this.score,
+    required this.maxScore,
+  });
+
+  final String subjectId;
+  final String subjectName;
+  final int total;
+  final int attempted;
+  final int correct;
+  final int incorrect;
+  final double accuracy;
+  final double score;
+  final double maxScore;
+
+  int get unattempted => total - attempted;
+
+  factory SubjectAnalysis.fromJson(Map<String, dynamic> j) => SubjectAnalysis(
+    subjectId: j['subjectId'] as String? ?? '',
+    subjectName: j['subjectName'] as String? ?? '',
+    total: (j['total'] as num? ?? 0).toInt(),
+    attempted: (j['attempted'] as num? ?? 0).toInt(),
+    correct: (j['correct'] as num? ?? 0).toInt(),
+    incorrect: (j['incorrect'] as num? ?? 0).toInt(),
+    accuracy: (j['accuracy'] as num? ?? 0).toDouble(),
+    score: (j['score'] as num? ?? 0).toDouble(),
+    maxScore: (j['maxScore'] as num? ?? 0).toDouble(),
+  );
+}
+
+/// A weak topic to revise, from the student's own wrong answers.
+@immutable
+class RevisionRecommendation {
+  const RevisionRecommendation({
+    required this.topicId,
+    required this.topicName,
+    required this.incorrect,
+    required this.attempted,
+    required this.accuracy,
+    this.subjectId,
+    this.subjectName,
+  });
+
+  final String topicId;
+  final String topicName;
+  final String? subjectId;
+  final String? subjectName;
+  final int incorrect;
+  final int attempted;
+  final double accuracy;
+
+  factory RevisionRecommendation.fromJson(Map<String, dynamic> j) =>
+      RevisionRecommendation(
+        topicId: j['topicId'] as String,
+        topicName: j['topicName'] as String? ?? j['topicId'] as String,
+        subjectId: j['subjectId'] as String?,
+        subjectName: j['subjectName'] as String?,
+        incorrect: (j['incorrect'] as num? ?? 0).toInt(),
+        attempted: (j['attempted'] as num? ?? 0).toInt(),
+        accuracy: (j['accuracy'] as num? ?? 0).toDouble(),
+      );
+}
+
+/// A rule-based observation (`code` + optional number), localized in the app.
+@immutable
+class AnalysisInsight {
+  const AnalysisInsight(this.code, [this.value]);
+  final String code;
+  final double? value;
+
+  factory AnalysisInsight.fromJson(Map<String, dynamic> j) => AnalysisInsight(
+    j['code'] as String,
+    (j['value'] as num?)?.toDouble(),
+  );
+}
+
+/// `GET /mock/results/:resultId/analysis` — built only from this attempt.
+@immutable
+class MockAnalysis {
+  const MockAnalysis({
+    required this.negativeMarks,
+    required this.accuracy,
+    required this.attemptRate,
+    required this.subjects,
+    required this.weakSubjects,
+    required this.strongSubjects,
+    required this.recommendations,
+    required this.insights,
+    this.timeUsedPct,
+    this.aiSummary,
+    this.aiTips = const [],
+  });
+
+  final double negativeMarks;
+  final double accuracy;
+  final double attemptRate;
+  final double? timeUsedPct;
+  final List<SubjectAnalysis> subjects;
+  final List<String> weakSubjects;
+  final List<String> strongSubjects;
+  final List<RevisionRecommendation> recommendations;
+  final List<AnalysisInsight> insights;
+
+  /// Present only when the server's AI wrote a summary (else rule-based only).
+  final String? aiSummary;
+  final List<String> aiTips;
+
+  factory MockAnalysis.fromJson(Map<String, dynamic> j) {
+    final overall = j['overall'] as Map<String, dynamic>? ?? const {};
+    final ai = j['ai'] as Map<String, dynamic>?;
+    List<T> list<T>(String key, T Function(Map<String, dynamic>) f) => [
+      for (final x in j[key] as List<dynamic>? ?? const [])
+        f(x as Map<String, dynamic>),
+    ];
+    return MockAnalysis(
+      negativeMarks: (j['negativeMarks'] as num? ?? 0).toDouble(),
+      accuracy: (overall['accuracy'] as num? ?? 0).toDouble(),
+      attemptRate: (overall['attemptRate'] as num? ?? 0).toDouble(),
+      timeUsedPct: (overall['timeUsedPct'] as num?)?.toDouble(),
+      subjects: list('subjects', SubjectAnalysis.fromJson),
+      weakSubjects: (j['weakSubjects'] as List<dynamic>? ?? const [])
+          .cast<String>(),
+      strongSubjects: (j['strongSubjects'] as List<dynamic>? ?? const [])
+          .cast<String>(),
+      recommendations: list('recommendations', RevisionRecommendation.fromJson),
+      insights: list('insights', AnalysisInsight.fromJson),
+      aiSummary: ai?['summary'] as String?,
+      aiTips: (ai?['tips'] as List<dynamic>? ?? const []).cast<String>(),
+    );
+  }
+}
+
 abstract interface class MockTestRepository {
   Future<MockDashboard> dashboard(String examId, String language);
+
+  /// Post-submit analysis + revision recommendations of one mock result.
+  Future<MockAnalysis> analysis(String resultId);
   Future<PracticeSession> start(MockStartRequest request);
   Future<PracticeSession> resume(String sessionId);
   Future<void> saveProgress(String sessionId, TestProgress progress);
