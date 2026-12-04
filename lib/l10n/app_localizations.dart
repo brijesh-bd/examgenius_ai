@@ -7285,6 +7285,810 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This mock test is no longer available. The list has been refreshed.'**
   String get mockPaperUnavailable;
+
+  /// No description provided for @paperReviewWarnings.
+  ///
+  /// In en, this message translates to:
+  /// **'Review {count} warnings'**
+  String paperReviewWarnings(int count);
+
+  /// No description provided for @paperReviewWarningsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue only if you have checked these and accept the paper as it is. Your decision is recorded.'**
+  String get paperReviewWarningsBody;
+
+  /// No description provided for @visualUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The chart for this question could not be shown. Report the question if you cannot answer it.'**
+  String get visualUnavailable;
+
+  /// No description provided for @visualUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Values in {unit}'**
+  String visualUnit(String unit);
+
+  /// No description provided for @visualBar.
+  ///
+  /// In en, this message translates to:
+  /// **'Bar chart'**
+  String get visualBar;
+
+  /// No description provided for @visualGroupedBar.
+  ///
+  /// In en, this message translates to:
+  /// **'Grouped bar chart'**
+  String get visualGroupedBar;
+
+  /// No description provided for @visualStackedBar.
+  ///
+  /// In en, this message translates to:
+  /// **'Stacked bar chart'**
+  String get visualStackedBar;
+
+  /// No description provided for @visualLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Line graph'**
+  String get visualLine;
+
+  /// No description provided for @visualPie.
+  ///
+  /// In en, this message translates to:
+  /// **'Pie chart'**
+  String get visualPie;
+
+  /// No description provided for @visualDoughnut.
+  ///
+  /// In en, this message translates to:
+  /// **'Doughnut chart'**
+  String get visualDoughnut;
+
+  /// No description provided for @visualTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Data table'**
+  String get visualTable;
+
+  /// No description provided for @noteFigureUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'this figure could not be shown'**
+  String get noteFigureUnavailable;
+
+  /// No description provided for @noteIllustrativeData.
+  ///
+  /// In en, this message translates to:
+  /// **'Illustrative data (worked example)'**
+  String get noteIllustrativeData;
+
+  /// No description provided for @noteFigureZoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom'**
+  String get noteFigureZoom;
+
+  /// No description provided for @noteWriting.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing…'**
+  String get noteWriting;
+
+  /// No description provided for @noteNewSection.
+  ///
+  /// In en, this message translates to:
+  /// **'New section added'**
+  String get noteNewSection;
+
+  /// No description provided for @adminFullAccessControl.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Access & Control'**
+  String get adminFullAccessControl;
+
+  /// No description provided for @adminQuestionStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Question status'**
+  String get adminQuestionStatus;
+
+  /// No description provided for @adminMockStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Full-length mock tests'**
+  String get adminMockStatus;
+
+  /// No description provided for @adminStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Started'**
+  String get adminStarted;
+
+  /// No description provided for @adminCompletionRate.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of started mocks completed'**
+  String adminCompletionRate(int percent);
+
+  /// No description provided for @adminApprovedShare.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of bank questions approved'**
+  String adminApprovedShare(int percent);
+
+  /// No description provided for @adminFilterAllRoles.
+  ///
+  /// In en, this message translates to:
+  /// **'All roles'**
+  String get adminFilterAllRoles;
+
+  /// No description provided for @adminFilterAllStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'All statuses'**
+  String get adminFilterAllStatus;
+
+  /// No description provided for @adminSuspendConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} will not be able to sign in until the account is reactivated.'**
+  String adminSuspendConfirm(String name);
+
+  /// No description provided for @adminReactivateConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} will be able to sign in again.'**
+  String adminReactivateConfirm(String name);
+
+  /// No description provided for @adminRoleConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the role of {name} to {role}?'**
+  String adminRoleConfirm(String name, String role);
+
+  /// No description provided for @adminUserDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'User details'**
+  String get adminUserDetail;
+
+  /// No description provided for @adminUserAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get adminUserAccount;
+
+  /// No description provided for @adminMobileLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile'**
+  String get adminMobileLabel;
+
+  /// No description provided for @adminEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get adminEmailLabel;
+
+  /// No description provided for @adminTargetExam.
+  ///
+  /// In en, this message translates to:
+  /// **'Target exam'**
+  String get adminTargetExam;
+
+  /// No description provided for @adminJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined'**
+  String get adminJoined;
+
+  /// No description provided for @adminLastLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Last sign-in'**
+  String get adminLastLogin;
+
+  /// No description provided for @adminNoPermissions.
+  ///
+  /// In en, this message translates to:
+  /// **'No admin permissions assigned'**
+  String get adminNoPermissions;
+
+  /// No description provided for @adminActionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get adminActionsTitle;
+
+  /// No description provided for @adminReadOnlyUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Only a Super Admin can change roles or account status.'**
+  String get adminReadOnlyUsers;
+
+  /// No description provided for @adminHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity history'**
+  String get adminHistoryTitle;
+
+  /// No description provided for @adminNoHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'No role or status changes yet'**
+  String get adminNoHistory;
+
+  /// No description provided for @adminActionRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Role changed'**
+  String get adminActionRole;
+
+  /// No description provided for @adminActionStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Account status changed'**
+  String get adminActionStatus;
+
+  /// No description provided for @adminActionProvision.
+  ///
+  /// In en, this message translates to:
+  /// **'Super Admin set up'**
+  String get adminActionProvision;
+
+  /// No description provided for @adminPatternStages.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam stages'**
+  String get adminPatternStages;
+
+  /// No description provided for @adminPatternVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get adminPatternVerified;
+
+  /// No description provided for @adminPatternUnverified.
+  ///
+  /// In en, this message translates to:
+  /// **'Not verified'**
+  String get adminPatternUnverified;
+
+  /// No description provided for @adminPatternReadyShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get adminPatternReadyShort;
+
+  /// No description provided for @adminPatternPendingShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Not ready'**
+  String get adminPatternPendingShort;
+
+  /// No description provided for @adminPatternSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search exam or stage'**
+  String get adminPatternSearchHint;
+
+  /// No description provided for @adminNoPatterns.
+  ///
+  /// In en, this message translates to:
+  /// **'No patterns match these filters'**
+  String get adminNoPatterns;
+
+  /// No description provided for @adminPatternSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Pattern summary'**
+  String get adminPatternSummary;
+
+  /// No description provided for @adminPatternQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions'**
+  String get adminPatternQuestions;
+
+  /// No description provided for @adminPatternMarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Total marks'**
+  String get adminPatternMarks;
+
+  /// No description provided for @adminPatternDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get adminPatternDuration;
+
+  /// No description provided for @adminPatternNegative.
+  ///
+  /// In en, this message translates to:
+  /// **'Negative marking'**
+  String get adminPatternNegative;
+
+  /// No description provided for @adminNoNegative.
+  ///
+  /// In en, this message translates to:
+  /// **'No negative marking'**
+  String get adminNoNegative;
+
+  /// No description provided for @adminNegativeBySection.
+  ///
+  /// In en, this message translates to:
+  /// **'Varies by section'**
+  String get adminNegativeBySection;
+
+  /// No description provided for @adminPatternSections.
+  ///
+  /// In en, this message translates to:
+  /// **'Sections'**
+  String get adminPatternSections;
+
+  /// No description provided for @adminPatternVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version'**
+  String get adminPatternVersion;
+
+  /// No description provided for @adminPatternVerification.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification'**
+  String get adminPatternVerification;
+
+  /// No description provided for @adminPatternStructure.
+  ///
+  /// In en, this message translates to:
+  /// **'Section structure'**
+  String get adminPatternStructure;
+
+  /// No description provided for @adminSources.
+  ///
+  /// In en, this message translates to:
+  /// **'Sources'**
+  String get adminSources;
+
+  /// No description provided for @adminNoSources.
+  ///
+  /// In en, this message translates to:
+  /// **'No source recorded'**
+  String get adminNoSources;
+
+  /// No description provided for @adminPatternReadOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Patterns are read-only here. They change only through the verified pattern data on the server.'**
+  String get adminPatternReadOnly;
+
+  /// No description provided for @adminMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String adminMinutes(int minutes);
+
+  /// No description provided for @adminQuestionsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} questions'**
+  String adminQuestionsCount(int count);
+
+  /// No description provided for @adminMarksEach.
+  ///
+  /// In en, this message translates to:
+  /// **'{marks} marks each'**
+  String adminMarksEach(String marks);
+
+  /// No description provided for @adminActivitySearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search admin or user'**
+  String get adminActivitySearchHint;
+
+  /// No description provided for @adminNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches these filters'**
+  String get adminNoMatches;
+
+  /// No description provided for @adminActivityLatest.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing the latest 30 changes'**
+  String get adminActivityLatest;
+
+  /// No description provided for @refresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get refresh;
+
+  /// No description provided for @jobStatusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get jobStatusFailed;
+
+  /// No description provided for @paperBudgetUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Used {count}'**
+  String paperBudgetUsed(int count);
+
+  /// No description provided for @paperBudgetLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget {count}'**
+  String paperBudgetLimit(int count);
+
+  /// No description provided for @paperBudgetRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining {count}'**
+  String paperBudgetRemaining(int count);
+
+  /// No description provided for @paperAiThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'AI questions this month'**
+  String get paperAiThisMonth;
+
+  /// No description provided for @paperListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Papers'**
+  String get paperListTitle;
+
+  /// No description provided for @paperSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search paper or exam'**
+  String get paperSearchHint;
+
+  /// No description provided for @paperAllExams.
+  ///
+  /// In en, this message translates to:
+  /// **'All exams'**
+  String get paperAllExams;
+
+  /// No description provided for @paperAllStages.
+  ///
+  /// In en, this message translates to:
+  /// **'All stages'**
+  String get paperAllStages;
+
+  /// No description provided for @paperAllLanguages.
+  ///
+  /// In en, this message translates to:
+  /// **'All languages'**
+  String get paperAllLanguages;
+
+  /// No description provided for @paperChecksOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Checks passed'**
+  String get paperChecksOk;
+
+  /// No description provided for @paperNoReadyStage.
+  ///
+  /// In en, this message translates to:
+  /// **'No exam stage has a verified pattern yet.'**
+  String get paperNoReadyStage;
+
+  /// No description provided for @paperUnpublishConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Students will no longer see this paper. Attempts already made are kept.'**
+  String get paperUnpublishConfirm;
+
+  /// No description provided for @paperErrorsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} errors'**
+  String paperErrorsTitle(int count);
+
+  /// No description provided for @paperErrorsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Errors block approval. Replace the questions or reject the paper.'**
+  String get paperErrorsHint;
+
+  /// No description provided for @paperWarningsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} warnings'**
+  String paperWarningsTitle(int count);
+
+  /// No description provided for @paperWarningsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Warnings must be reviewed and accepted before approval.'**
+  String get paperWarningsHint;
+
+  /// No description provided for @jobSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search exam or stage'**
+  String get jobSearchHint;
+
+  /// No description provided for @jobCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Created'**
+  String get jobCreated;
+
+  /// No description provided for @jobUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated'**
+  String get jobUpdated;
+
+  /// No description provided for @jobStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Started'**
+  String get jobStarted;
+
+  /// No description provided for @jobFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get jobFinished;
+
+  /// No description provided for @jobTriggerManual.
+  ///
+  /// In en, this message translates to:
+  /// **'admin request'**
+  String get jobTriggerManual;
+
+  /// No description provided for @jobTriggerReplenish.
+  ///
+  /// In en, this message translates to:
+  /// **'automatic replenishment'**
+  String get jobTriggerReplenish;
+
+  /// No description provided for @jobTriggerRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'retry'**
+  String get jobTriggerRetry;
+
+  /// No description provided for @jobTriggerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Started by'**
+  String get jobTriggerLabel;
+
+  /// No description provided for @jobDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Job details'**
+  String get jobDetail;
+
+  /// No description provided for @jobScope.
+  ///
+  /// In en, this message translates to:
+  /// **'Scope'**
+  String get jobScope;
+
+  /// No description provided for @paperLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get paperLanguage;
+
+  /// No description provided for @jobPapers.
+  ///
+  /// In en, this message translates to:
+  /// **'Papers'**
+  String get jobPapers;
+
+  /// No description provided for @jobAttempts.
+  ///
+  /// In en, this message translates to:
+  /// **'Attempts'**
+  String get jobAttempts;
+
+  /// No description provided for @jobRetryOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry of'**
+  String get jobRetryOf;
+
+  /// No description provided for @jobFailureReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Failure reason'**
+  String get jobFailureReason;
+
+  /// No description provided for @jobLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Server log'**
+  String get jobLog;
+
+  /// No description provided for @jobNoLog.
+  ///
+  /// In en, this message translates to:
+  /// **'No log entries yet'**
+  String get jobNoLog;
+
+  /// No description provided for @paperAutomationAdminNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change replenishment and AI top-up. The AI budget, the emergency stop and auto-publishing are Super Admin only.'**
+  String get paperAutomationAdminNote;
+
+  /// No description provided for @paperAutoPublishTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-publishing'**
+  String get paperAutoPublishTitle;
+
+  /// No description provided for @paperStopOnConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'No paper will be published without an admin until you turn this off again.'**
+  String get paperStopOnConfirm;
+
+  /// No description provided for @paperStopOffConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Stages with auto-publish turned on will publish clean papers again without review.'**
+  String get paperStopOffConfirm;
+
+  /// No description provided for @paperStopActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency stop on'**
+  String get paperStopActive;
+
+  /// No description provided for @paperStopInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency stop off'**
+  String get paperStopInactive;
+
+  /// No description provided for @paperAutoPublishStages.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-publish on in {count} stages'**
+  String paperAutoPublishStages(int count);
+
+  /// No description provided for @paperStageSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings by exam stage'**
+  String get paperStageSettings;
+
+  /// No description provided for @paperNoStages.
+  ///
+  /// In en, this message translates to:
+  /// **'No exam stages configured'**
+  String get paperNoStages;
+
+  /// No description provided for @paperInReview.
+  ///
+  /// In en, this message translates to:
+  /// **'In review'**
+  String get paperInReview;
+
+  /// No description provided for @paperReplenishGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Replenishment'**
+  String get paperReplenishGroup;
+
+  /// No description provided for @paperAiGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'AI generation'**
+  String get paperAiGroup;
+
+  /// No description provided for @paperAutoPublishWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean papers of this stage will reach students without an admin review. Turn this on only after enough reviewed papers. You can still save without it.'**
+  String get paperAutoPublishWarning;
+
+  /// No description provided for @paperAutoPublishEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get paperAutoPublishEnable;
+
+  /// No description provided for @paperAutoPublishOnNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-publish will be on for this stage after you save.'**
+  String get paperAutoPublishOnNote;
+
+  /// No description provided for @paperUnsaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsaved changes'**
+  String get paperUnsaved;
+
+  /// No description provided for @auditSubjectTrees.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject trees'**
+  String get auditSubjectTrees;
+
+  /// No description provided for @auditExams.
+  ///
+  /// In en, this message translates to:
+  /// **'Exams audited'**
+  String get auditExams;
+
+  /// No description provided for @auditChaptersTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapters in all trees'**
+  String get auditChaptersTotal;
+
+  /// No description provided for @auditIssuesTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Open issues'**
+  String get auditIssuesTotal;
+
+  /// No description provided for @auditOfficialChapters.
+  ///
+  /// In en, this message translates to:
+  /// **'Official chapters'**
+  String get auditOfficialChapters;
+
+  /// No description provided for @auditUnverifiedChapters.
+  ///
+  /// In en, this message translates to:
+  /// **'Unverified or draft'**
+  String get auditUnverifiedChapters;
+
+  /// No description provided for @auditSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search exam or subject'**
+  String get auditSearchHint;
+
+  /// No description provided for @auditClean.
+  ///
+  /// In en, this message translates to:
+  /// **'No issues'**
+  String get auditClean;
+
+  /// No description provided for @auditIssueCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} issues'**
+  String auditIssueCount(int count);
+
+  /// No description provided for @auditChaptersLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapters'**
+  String get auditChaptersLabel;
+
+  /// No description provided for @auditTopicsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Topics'**
+  String get auditTopicsLabel;
+
+  /// No description provided for @auditUnitsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Final units'**
+  String get auditUnitsLabel;
+
+  /// No description provided for @auditIssueSections.
+  ///
+  /// In en, this message translates to:
+  /// **'Checks'**
+  String get auditIssueSections;
 }
 
 class _AppLocalizationsDelegate

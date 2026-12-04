@@ -48,7 +48,12 @@ class _MockReviewScreenState extends State<MockReviewScreen> {
       ReviewFilter.incorrect => l10n.statusIncorrect,
       ReviewFilter.unattempted => l10n.statusUnattempted,
     };
-    const order = [ReviewFilter.all, ReviewFilter.incorrect, ReviewFilter.unattempted, ReviewFilter.correct];
+    const order = [
+      ReviewFilter.all,
+      ReviewFilter.incorrect,
+      ReviewFilter.unattempted,
+      ReviewFilter.correct,
+    ];
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.mockViewReview)),
@@ -63,7 +68,9 @@ class _MockReviewScreenState extends State<MockReviewScreen> {
                 for (final f in order)
                   ChoiceChip(
                     key: ValueKey('review-filter-${f.name}'),
-                    label: Text(l10n.filterWithCount(label(f), f.apply(r.reviews).length)),
+                    label: Text(
+                      l10n.filterWithCount(label(f), f.apply(r.reviews).length),
+                    ),
                     selected: _filter == f,
                     onSelected: (_) => setState(() {
                       _filter = f;
@@ -75,7 +82,10 @@ class _MockReviewScreenState extends State<MockReviewScreen> {
           ),
           Expanded(
             child: items.isEmpty
-                ? StateMessage(icon: Icons.filter_alt_off_outlined, title: l10n.filterAll)
+                ? StateMessage(
+                    icon: Icons.filter_alt_off_outlined,
+                    title: l10n.filterAll,
+                  )
                 : ListView(
                     padding: const EdgeInsets.only(bottom: 16),
                     children: [
@@ -87,7 +97,9 @@ class _MockReviewScreenState extends State<MockReviewScreen> {
                             _MetaLine(review: items[pos].$2),
                             const SizedBox(height: 8),
                             ReviewQuestionCard(
-                              key: ValueKey('review-${items[pos].$2.questionId}'),
+                              key: ValueKey(
+                                'review-${items[pos].$2.questionId}',
+                              ),
                               number: items[pos].$1,
                               review: items[pos].$2,
                             ),
@@ -107,20 +119,31 @@ class _MockReviewScreenState extends State<MockReviewScreen> {
                     Expanded(
                       child: OutlinedButton(
                         key: const ValueKey('review-previous'),
-                        style: OutlinedButton.styleFrom(minimumSize: const Size(0, 48)),
-                        onPressed: pos > 0 ? () => setState(() => _pos = pos - 1) : null,
+                        style: OutlinedButton.styleFrom(
+                          minimumSize: const Size(0, 48),
+                        ),
+                        onPressed: pos > 0
+                            ? () => setState(() => _pos = pos - 1)
+                            : null,
                         child: Text(l10n.mockPrevious),
                       ),
                     ),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 12),
-                      child: Text('${pos + 1} / ${items.length}', style: AppTextStyles.labelBold),
+                      child: Text(
+                        '${pos + 1} / ${items.length}',
+                        style: AppTextStyles.labelBold,
+                      ),
                     ),
                     Expanded(
                       child: FilledButton(
                         key: const ValueKey('review-next'),
-                        style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
-                        onPressed: pos < items.length - 1 ? () => setState(() => _pos = pos + 1) : null,
+                        style: FilledButton.styleFrom(
+                          minimumSize: const Size(0, 48),
+                        ),
+                        onPressed: pos < items.length - 1
+                            ? () => setState(() => _pos = pos + 1)
+                            : null,
                         child: Text(l10n.mockNext),
                       ),
                     ),
@@ -158,7 +181,9 @@ class _MetaLine extends StatelessWidget {
         ),
         if (awarded != null)
           Text(
-            awarded > 0 ? '+${marksText(awarded)}' : (awarded < 0 ? '−${marksText(-awarded)}' : '0'),
+            awarded > 0
+                ? '+${marksText(awarded)}'
+                : (awarded < 0 ? '−${marksText(-awarded)}' : '0'),
             key: const ValueKey('review-marks'),
             style: AppTextStyles.labelBold.copyWith(color: color),
           ),

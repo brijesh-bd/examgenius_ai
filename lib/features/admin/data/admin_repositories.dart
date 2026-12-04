@@ -53,8 +53,14 @@ class ApiAdminRepository implements AdminRepository {
   ];
 
   @override
-  Future<List<AuditEntry>> auditLog() async => [
-    for (final x in (await _api.get('/admin/audit'))['items'] as List)
+  Future<List<AuditEntry>> auditLog({String? targetId}) async => [
+    for (final x
+        in (await _api.get(
+              targetId == null
+                  ? '/admin/audit'
+                  : '/admin/audit?targetId=${Uri.encodeQueryComponent(targetId)}',
+            ))['items']
+            as List)
       AuditEntry.fromJson(_map(x)),
   ];
 }
@@ -158,6 +164,7 @@ class MockAdminRepository implements AdminRepository {
         id: '${_log.length}',
         action: 'change_role',
         actorName: 'You',
+        targetId: u.id,
         targetName: u.name,
         to: role,
         at: DateTime.now(),
@@ -167,18 +174,35 @@ class MockAdminRepository implements AdminRepository {
   }
 
   @override
-  Future<AdminUser> setStatus(String userId, String status) async => _replace(
-    userId,
-    (u) => AdminUser(
-      id: u.id,
-      name: u.name,
-      mobile: u.mobile,
-      email: u.email,
-      role: u.role,
-      permissions: u.permissions,
-      status: status,
-    ),
-  );
+  Future<AdminUser> setStatus(String userId, String status) async {
+    final before = _users.firstWhere((u) => u.id == userId).status;
+    final u = _replace(
+      userId,
+      (u) => AdminUser(
+        id: u.id,
+        name: u.name,
+        mobile: u.mobile,
+        email: u.email,
+        role: u.role,
+        permissions: u.permissions,
+        status: status,
+      ),
+    );
+    _log.insert(
+      0,
+      AuditEntry(
+        id: '${_log.length}',
+        action: 'change_status',
+        actorName: 'You',
+        targetId: u.id,
+        targetName: u.name,
+        from: before,
+        to: status,
+        at: DateTime.now(),
+      ),
+    );
+    return u;
+  }
 
   @override
   Future<List<PatternStatusRow>> patterns() async => const [
@@ -194,6 +218,33 @@ class MockAdminRepository implements AdminRepository {
       verified: true,
       available: true,
       verifiedOn: '2026-11-20',
+      sourceUrls: ['https://ssc.gov.in'],
+      sections: [
+        PatternSection(
+          name: 'General Intelligence and Reasoning',
+          questions: 25,
+          marksPerQuestion: 2,
+          negativePerQuestion: 0.5,
+        ),
+        PatternSection(
+          name: 'General Awareness',
+          questions: 25,
+          marksPerQuestion: 2,
+          negativePerQuestion: 0.5,
+        ),
+        PatternSection(
+          name: 'Quantitative Aptitude',
+          questions: 25,
+          marksPerQuestion: 2,
+          negativePerQuestion: 0.5,
+        ),
+        PatternSection(
+          name: 'English Comprehension',
+          questions: 25,
+          marksPerQuestion: 2,
+          negativePerQuestion: 0.5,
+        ),
+      ],
     ),
     PatternStatusRow(
       examId: 'ibps_po',
@@ -206,5 +257,8 @@ class MockAdminRepository implements AdminRepository {
   ];
 
   @override
-  Future<List<AuditEntry>> auditLog() async => List.of(_log);
+  Future<List<AuditEntry>> auditLog({String? targetId}) async => [
+    for (final e in _log)
+      if (targetId == null || e.targetId == targetId) e,
+  ];
 }

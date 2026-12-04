@@ -59,9 +59,25 @@ class ApiStudyNotesRepository implements StudyNotesRepository {
       ...request.toJson(),
       'requestKey': key,
       if (regenerate) 'regenerate': true,
+      // Completed blocks as they are written (an older server ignores it and
+      // keeps sending `partial`, which is still handled below).
+      'protocol': 2,
     });
     await for (final e in events) {
       switch (e.name) {
+        case 'block':
+          yield NotesBlock(
+            e.data['key'] as String? ?? '',
+            (e.data['index'] as num?)?.toInt() ?? 0,
+            e.data['item'],
+          );
+        case 'draft':
+          final item = e.data['item'];
+          if (item is Map<String, dynamic>) {
+            yield NotesDraft((e.data['index'] as num?)?.toInt() ?? 0, item);
+          }
+        case 'reset':
+          yield const NotesReset();
         case 'status':
           yield NotesStatus(switch (e.data['stage']) {
             'generating' => NotesStage.generating,

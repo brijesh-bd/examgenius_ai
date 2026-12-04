@@ -5,6 +5,7 @@ import '../../../../core/theme/app_typography.dart';
 import '../../../../core/utils/l10n_ext.dart';
 import '../../domain/practice_result.dart';
 import 'practice_question_card.dart';
+import 'question_visual_renderer.dart';
 
 /// One reviewed question: number + status, question text, the four options
 /// coloured (correct = green, the student's wrong pick = red), answer summary
@@ -107,6 +108,11 @@ class ReviewQuestionCard extends StatelessWidget {
               color: scheme.onSurface,
             ),
           ),
+          // The same chart / table the student answered from.
+          if (r.visual != null || r.visualBroken) ...[
+            const SizedBox(height: 12),
+            QuestionVisualRenderer(visual: r.visual, broken: r.visualBroken),
+          ],
           const SizedBox(height: 12),
           for (var i = 0; i < r.options.length; i++) ...[
             ReviewOptionTile(

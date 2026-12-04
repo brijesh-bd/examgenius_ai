@@ -4137,4 +4137,452 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get mockPaperUnavailable =>
       'This mock test is no longer available. The list has been refreshed.';
+
+  @override
+  String paperReviewWarnings(int count) {
+    return 'Review $count warnings';
+  }
+
+  @override
+  String get paperReviewWarningsBody =>
+      'Continue only if you have checked these and accept the paper as it is. Your decision is recorded.';
+
+  @override
+  String get visualUnavailable =>
+      'The chart for this question could not be shown. Report the question if you cannot answer it.';
+
+  @override
+  String visualUnit(String unit) {
+    return 'Values in $unit';
+  }
+
+  @override
+  String get visualBar => 'Bar chart';
+
+  @override
+  String get visualGroupedBar => 'Grouped bar chart';
+
+  @override
+  String get visualStackedBar => 'Stacked bar chart';
+
+  @override
+  String get visualLine => 'Line graph';
+
+  @override
+  String get visualPie => 'Pie chart';
+
+  @override
+  String get visualDoughnut => 'Doughnut chart';
+
+  @override
+  String get visualTable => 'Data table';
+
+  @override
+  String get noteFigureUnavailable => 'this figure could not be shown';
+
+  @override
+  String get noteIllustrativeData => 'Illustrative data (worked example)';
+
+  @override
+  String get noteFigureZoom => 'Zoom';
+
+  @override
+  String get noteWriting => 'Writing…';
+
+  @override
+  String get noteNewSection => 'New section added';
+
+  @override
+  String get adminFullAccessControl => 'Full Access & Control';
+
+  @override
+  String get adminQuestionStatus => 'Question status';
+
+  @override
+  String get adminMockStatus => 'Full-length mock tests';
+
+  @override
+  String get adminStarted => 'Started';
+
+  @override
+  String adminCompletionRate(int percent) {
+    return '$percent% of started mocks completed';
+  }
+
+  @override
+  String adminApprovedShare(int percent) {
+    return '$percent% of bank questions approved';
+  }
+
+  @override
+  String get adminFilterAllRoles => 'All roles';
+
+  @override
+  String get adminFilterAllStatus => 'All statuses';
+
+  @override
+  String adminSuspendConfirm(String name) {
+    return '$name will not be able to sign in until the account is reactivated.';
+  }
+
+  @override
+  String adminReactivateConfirm(String name) {
+    return '$name will be able to sign in again.';
+  }
+
+  @override
+  String adminRoleConfirm(String name, String role) {
+    return 'Change the role of $name to $role?';
+  }
+
+  @override
+  String get adminUserDetail => 'User details';
+
+  @override
+  String get adminUserAccount => 'Account';
+
+  @override
+  String get adminMobileLabel => 'Mobile';
+
+  @override
+  String get adminEmailLabel => 'Email';
+
+  @override
+  String get adminTargetExam => 'Target exam';
+
+  @override
+  String get adminJoined => 'Joined';
+
+  @override
+  String get adminLastLogin => 'Last sign-in';
+
+  @override
+  String get adminNoPermissions => 'No admin permissions assigned';
+
+  @override
+  String get adminActionsTitle => 'Actions';
+
+  @override
+  String get adminReadOnlyUsers =>
+      'Only a Super Admin can change roles or account status.';
+
+  @override
+  String get adminHistoryTitle => 'Activity history';
+
+  @override
+  String get adminNoHistory => 'No role or status changes yet';
+
+  @override
+  String get adminActionRole => 'Role changed';
+
+  @override
+  String get adminActionStatus => 'Account status changed';
+
+  @override
+  String get adminActionProvision => 'Super Admin set up';
+
+  @override
+  String get adminPatternStages => 'Exam stages';
+
+  @override
+  String get adminPatternVerified => 'Verified';
+
+  @override
+  String get adminPatternUnverified => 'Not verified';
+
+  @override
+  String get adminPatternReadyShort => 'Ready';
+
+  @override
+  String get adminPatternPendingShort => 'Not ready';
+
+  @override
+  String get adminPatternSearchHint => 'Search exam or stage';
+
+  @override
+  String get adminNoPatterns => 'No patterns match these filters';
+
+  @override
+  String get adminPatternSummary => 'Pattern summary';
+
+  @override
+  String get adminPatternQuestions => 'Questions';
+
+  @override
+  String get adminPatternMarks => 'Total marks';
+
+  @override
+  String get adminPatternDuration => 'Duration';
+
+  @override
+  String get adminPatternNegative => 'Negative marking';
+
+  @override
+  String get adminNoNegative => 'No negative marking';
+
+  @override
+  String get adminNegativeBySection => 'Varies by section';
+
+  @override
+  String get adminPatternSections => 'Sections';
+
+  @override
+  String get adminPatternVersion => 'Version';
+
+  @override
+  String get adminPatternVerification => 'Verification';
+
+  @override
+  String get adminPatternStructure => 'Section structure';
+
+  @override
+  String get adminSources => 'Sources';
+
+  @override
+  String get adminNoSources => 'No source recorded';
+
+  @override
+  String get adminPatternReadOnly =>
+      'Patterns are read-only here. They change only through the verified pattern data on the server.';
+
+  @override
+  String adminMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String adminQuestionsCount(int count) {
+    return '$count questions';
+  }
+
+  @override
+  String adminMarksEach(String marks) {
+    return '$marks marks each';
+  }
+
+  @override
+  String get adminActivitySearchHint => 'Search admin or user';
+
+  @override
+  String get adminNoMatches => 'Nothing matches these filters';
+
+  @override
+  String get adminActivityLatest => 'Showing the latest 30 changes';
+
+  @override
+  String get refresh => 'Refresh';
+
+  @override
+  String get jobStatusFailed => 'Failed';
+
+  @override
+  String paperBudgetUsed(int count) {
+    return 'Used $count';
+  }
+
+  @override
+  String paperBudgetLimit(int count) {
+    return 'Budget $count';
+  }
+
+  @override
+  String paperBudgetRemaining(int count) {
+    return 'Remaining $count';
+  }
+
+  @override
+  String get paperAiThisMonth => 'AI questions this month';
+
+  @override
+  String get paperListTitle => 'Papers';
+
+  @override
+  String get paperSearchHint => 'Search paper or exam';
+
+  @override
+  String get paperAllExams => 'All exams';
+
+  @override
+  String get paperAllStages => 'All stages';
+
+  @override
+  String get paperAllLanguages => 'All languages';
+
+  @override
+  String get paperChecksOk => 'Checks passed';
+
+  @override
+  String get paperNoReadyStage => 'No exam stage has a verified pattern yet.';
+
+  @override
+  String get paperUnpublishConfirm =>
+      'Students will no longer see this paper. Attempts already made are kept.';
+
+  @override
+  String paperErrorsTitle(int count) {
+    return '$count errors';
+  }
+
+  @override
+  String get paperErrorsHint =>
+      'Errors block approval. Replace the questions or reject the paper.';
+
+  @override
+  String paperWarningsTitle(int count) {
+    return '$count warnings';
+  }
+
+  @override
+  String get paperWarningsHint =>
+      'Warnings must be reviewed and accepted before approval.';
+
+  @override
+  String get jobSearchHint => 'Search exam or stage';
+
+  @override
+  String get jobCreated => 'Created';
+
+  @override
+  String get jobUpdated => 'Updated';
+
+  @override
+  String get jobStarted => 'Started';
+
+  @override
+  String get jobFinished => 'Finished';
+
+  @override
+  String get jobTriggerManual => 'admin request';
+
+  @override
+  String get jobTriggerReplenish => 'automatic replenishment';
+
+  @override
+  String get jobTriggerRetry => 'retry';
+
+  @override
+  String get jobTriggerLabel => 'Started by';
+
+  @override
+  String get jobDetail => 'Job details';
+
+  @override
+  String get jobScope => 'Scope';
+
+  @override
+  String get paperLanguage => 'Language';
+
+  @override
+  String get jobPapers => 'Papers';
+
+  @override
+  String get jobAttempts => 'Attempts';
+
+  @override
+  String get jobRetryOf => 'Retry of';
+
+  @override
+  String get jobFailureReason => 'Failure reason';
+
+  @override
+  String get jobLog => 'Server log';
+
+  @override
+  String get jobNoLog => 'No log entries yet';
+
+  @override
+  String get paperAutomationAdminNote =>
+      'You can change replenishment and AI top-up. The AI budget, the emergency stop and auto-publishing are Super Admin only.';
+
+  @override
+  String get paperAutoPublishTitle => 'Auto-publishing';
+
+  @override
+  String get paperStopOnConfirm =>
+      'No paper will be published without an admin until you turn this off again.';
+
+  @override
+  String get paperStopOffConfirm =>
+      'Stages with auto-publish turned on will publish clean papers again without review.';
+
+  @override
+  String get paperStopActive => 'Emergency stop on';
+
+  @override
+  String get paperStopInactive => 'Emergency stop off';
+
+  @override
+  String paperAutoPublishStages(int count) {
+    return 'Auto-publish on in $count stages';
+  }
+
+  @override
+  String get paperStageSettings => 'Settings by exam stage';
+
+  @override
+  String get paperNoStages => 'No exam stages configured';
+
+  @override
+  String get paperInReview => 'In review';
+
+  @override
+  String get paperReplenishGroup => 'Replenishment';
+
+  @override
+  String get paperAiGroup => 'AI generation';
+
+  @override
+  String get paperAutoPublishWarning =>
+      'Clean papers of this stage will reach students without an admin review. Turn this on only after enough reviewed papers. You can still save without it.';
+
+  @override
+  String get paperAutoPublishEnable => 'Turn on';
+
+  @override
+  String get paperAutoPublishOnNote =>
+      'Auto-publish will be on for this stage after you save.';
+
+  @override
+  String get paperUnsaved => 'Unsaved changes';
+
+  @override
+  String get auditSubjectTrees => 'Subject trees';
+
+  @override
+  String get auditExams => 'Exams audited';
+
+  @override
+  String get auditChaptersTotal => 'Chapters in all trees';
+
+  @override
+  String get auditIssuesTotal => 'Open issues';
+
+  @override
+  String get auditOfficialChapters => 'Official chapters';
+
+  @override
+  String get auditUnverifiedChapters => 'Unverified or draft';
+
+  @override
+  String get auditSearchHint => 'Search exam or subject';
+
+  @override
+  String get auditClean => 'No issues';
+
+  @override
+  String auditIssueCount(int count) {
+    return '$count issues';
+  }
+
+  @override
+  String get auditChaptersLabel => 'Chapters';
+
+  @override
+  String get auditTopicsLabel => 'Topics';
+
+  @override
+  String get auditUnitsLabel => 'Final units';
+
+  @override
+  String get auditIssueSections => 'Checks';
 }

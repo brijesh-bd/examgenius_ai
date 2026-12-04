@@ -4,6 +4,9 @@ library;
 import '../../question_generator/domain/concept_hierarchy.dart';
 import '../../library/domain/library_models.dart' show LibraryFacets;
 import 'learning_path.dart';
+import 'note_visual.dart';
+
+export 'note_visual.dart';
 import 'notes_library.dart';
 
 /// How deep the explanation goes. Wire values: basic / exam / advanced.
@@ -171,6 +174,29 @@ class NotesDone extends NotesStreamEvent {
   final String source;
 }
 
+/// Protocol 2: one completed, server-validated piece of the notes being
+/// written (the overview, an explanation section with its figures, a
+/// concept, a table …). `index` is its position inside `key`.
+class NotesBlock extends NotesStreamEvent {
+  const NotesBlock(this.key, this.index, this.item);
+  final String key;
+  final int index;
+  final Object? item;
+}
+
+/// The explanation section being written: heading + finished paragraphs
+/// only. Replaced by its [NotesBlock] when complete.
+class NotesDraft extends NotesStreamEvent {
+  const NotesDraft(this.index, this.item);
+  final int index;
+  final Map<String, dynamic> item;
+}
+
+/// The AI restarted its answer: drop what was shown.
+class NotesReset extends NotesStreamEvent {
+  const NotesReset();
+}
+
 /// Short overview of a selected topic, shown before generating full notes
 /// (`POST /notes/topic-summary`; shared and cached on the server).
 class TopicSummary {
@@ -235,12 +261,21 @@ List<String> _strings(Object? v) =>
 String _s(Object? v) => v is String ? v : '';
 
 class NoteParagraph {
-  const NoteParagraph(this.heading, this.body, {this.level = 1});
+  const NoteParagraph(
+    this.heading,
+    this.body, {
+    this.level = 1,
+    this.visuals = const [],
+  });
   final String heading;
   final String body;
 
   /// 1 = major topic, 2 = subtopic, 3 = smaller concept (older notes: 1).
   final int level;
+
+  /// Figures of this section (schema v2): diagrams, flowcharts, charts,
+  /// graphs, tables, formulas — drawn where the section explains them.
+  final List<NoteVisual> visuals;
 }
 
 class NoteConcept {
@@ -478,6 +513,10 @@ class NoteContent {
         _s(m['heading']),
         _s(m['body']),
         level: ((m['level'] as num?)?.toInt() ?? 1).clamp(1, 3),
+        visuals: [
+          for (final v in (m['visuals'] as List?) ?? const [])
+            NoteVisual.parse(v),
+        ],
       ),
     ),
     concepts: _list(

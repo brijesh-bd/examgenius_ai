@@ -9,6 +9,7 @@ import '../../../../core/widgets/app_widgets.dart';
 import '../../../mock_test/domain/mock_test_models.dart' show ReportReason;
 import '../../../mock_test/presentation/widgets/mock_widgets.dart'
     show reportReasonText;
+import '../../../practice_test/presentation/widgets/question_visual_renderer.dart';
 import '../providers/learn_providers.dart';
 import '../widgets/learn_widgets.dart';
 
@@ -213,6 +214,13 @@ class LearnSessionScreen extends ConsumerWidget {
                   Text(q.topicName, style: AppTextStyles.bodySmall),
                 const SizedBox(height: 6),
                 Text('${s.index + 1}. ${q.question}', style: AppTextStyles.h3),
+                if (q.visual != null || q.visualBroken) ...[
+                  const SizedBox(height: 12),
+                  QuestionVisualRenderer(
+                    visual: q.visual,
+                    broken: q.visualBroken,
+                  ),
+                ],
                 const SizedBox(height: 16),
                 for (final (i, o) in q.options.indexed)
                   Padding(

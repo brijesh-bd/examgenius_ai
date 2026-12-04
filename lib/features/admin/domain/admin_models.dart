@@ -215,6 +215,7 @@ class PatternStatusRow {
     this.unavailableReason,
     this.verifiedOn,
     this.sourceUrls = const [],
+    this.sections = const [],
   });
 
   final String examId;
@@ -231,6 +232,9 @@ class PatternStatusRow {
   final String? verifiedOn;
   final List<String> sourceUrls;
 
+  /// Section structure (name, questions, marks, negative marking, minutes).
+  final List<PatternSection> sections;
+
   factory PatternStatusRow.fromJson(Map<String, dynamic> j) => PatternStatusRow(
     examId: j['examId'] as String,
     examName: j['examName'] as String? ?? j['examId'] as String,
@@ -245,6 +249,37 @@ class PatternStatusRow {
     unavailableReason: j['unavailableReason'] as String?,
     verifiedOn: j['verifiedOn'] as String?,
     sourceUrls: [for (final u in (j['sourceUrls'] as List?) ?? []) '$u'],
+    sections: [
+      for (final s in (j['sectionDetails'] as List?) ?? [])
+        PatternSection.fromJson(_m(s)),
+    ],
+  );
+}
+
+/// One section of an exam pattern (read-only).
+class PatternSection {
+  const PatternSection({
+    required this.name,
+    this.subjectName,
+    this.questions,
+    this.marksPerQuestion,
+    this.negativePerQuestion,
+    this.minutes,
+  });
+  final String name;
+  final String? subjectName;
+  final int? questions;
+  final num? marksPerQuestion;
+  final num? negativePerQuestion;
+  final int? minutes;
+
+  factory PatternSection.fromJson(Map<String, dynamic> j) => PatternSection(
+    name: '${j['name'] ?? ''}',
+    subjectName: j['subjectName'] as String?,
+    questions: (j['questions'] as num?)?.toInt(),
+    marksPerQuestion: j['marksPerQuestion'] as num?,
+    negativePerQuestion: j['negativePerQuestion'] as num?,
+    minutes: (j['minutes'] as num?)?.toInt(),
   );
 }
 
@@ -253,6 +288,8 @@ class AuditEntry {
     required this.id,
     required this.action,
     required this.actorName,
+    this.targetId,
+    this.reason,
     this.targetName,
     this.from,
     this.to,
@@ -261,6 +298,8 @@ class AuditEntry {
   final String id;
   final String action;
   final String actorName;
+  final String? targetId;
+  final String? reason;
   final String? targetName;
   final String? from;
   final String? to;
@@ -270,6 +309,8 @@ class AuditEntry {
     id: j['id'] as String,
     action: j['action'] as String? ?? '',
     actorName: '${j['actorName'] ?? j['actorId'] ?? ''}',
+    targetId: j['targetId'] == null ? null : '${j['targetId']}',
+    reason: j['reason'] as String?,
     targetName: j['targetName'] as String?,
     from: j['from'] as String?,
     to: j['to'] as String?,
@@ -288,5 +329,7 @@ abstract interface class AdminRepository {
   });
   Future<AdminUser> setStatus(String userId, String status);
   Future<List<PatternStatusRow>> patterns();
-  Future<List<AuditEntry>> auditLog();
+
+  /// Newest first; [targetId] = only changes made to that user.
+  Future<List<AuditEntry>> auditLog({String? targetId});
 }

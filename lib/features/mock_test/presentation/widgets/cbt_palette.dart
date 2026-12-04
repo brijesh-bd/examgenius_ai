@@ -56,7 +56,9 @@ class CbtCell extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final color = cbtStatusColor(context, status);
-    final onColor = status == CbtStatus.notVisited ? scheme.onSurface : AppColors.white;
+    final onColor = status == CbtStatus.notVisited
+        ? scheme.onSurface
+        : AppColors.white;
     final icon = cbtStatusIcon(status);
     return Semantics(
       button: true,
@@ -75,7 +77,9 @@ class CbtCell extends StatelessWidget {
             decoration: BoxDecoration(
               color: color,
               borderRadius: BorderRadius.circular(
-                status == CbtStatus.marked || status == CbtStatus.answeredMarked ? 24 : 10,
+                status == CbtStatus.marked || status == CbtStatus.answeredMarked
+                    ? 24
+                    : 10,
               ),
               border: Border.all(
                 color: isCurrent ? scheme.primary : Colors.transparent,
@@ -85,7 +89,10 @@ class CbtCell extends StatelessWidget {
             child: Stack(
               alignment: Alignment.center,
               children: [
-                Text('$number', style: AppTextStyles.labelBold.copyWith(color: onColor)),
+                Text(
+                  '$number',
+                  style: AppTextStyles.labelBold.copyWith(color: onColor),
+                ),
                 if (icon != null)
                   Positioned(
                     right: 3,
@@ -137,7 +144,12 @@ class CbtLegend extends StatelessWidget {
                 alignment: Alignment.centerLeft,
                 child: SizedBox(
                   width: 48,
-                  child: CbtCell(number: 0, status: s, isCurrent: false, enabled: true),
+                  child: CbtCell(
+                    number: 0,
+                    status: s,
+                    isCurrent: false,
+                    enabled: true,
+                  ),
                 ),
               ),
               Text(

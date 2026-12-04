@@ -163,7 +163,9 @@ class MockExamController extends Notifier<MockExamState> {
     } else {
       // Older sessions without a server clock: resume from the saved time left.
       final left = session.progress?.remainingSeconds;
-      _elapsedAtLoad = left == null ? Duration.zero : _limit - Duration(seconds: left);
+      _elapsedAtLoad = left == null
+          ? Duration.zero
+          : _limit - Duration(seconds: left);
     }
 
     var start = 0;
@@ -221,10 +223,9 @@ class MockExamController extends Notifier<MockExamState> {
       _sectionEnds.isNotEmpty;
 
   /// The open section's question range (whole test when not sectional).
-  SectionRange get openRange =>
-      sectional && state.sectionIndex != null
-          ? _ranges[state.sectionIndex!]
-          : (start: 0, end: session.questions.length);
+  SectionRange get openRange => sectional && state.sectionIndex != null
+      ? _ranges[state.sectionIndex!]
+      : (start: 0, end: session.questions.length);
 
   List<SectionRange> get sectionRanges => List.unmodifiable(_ranges);
 
@@ -282,14 +283,18 @@ class MockExamController extends Notifier<MockExamState> {
 
   void select(int option) {
     if (!_editable(state.current)) return;
-    state = state.copyWith(answers: {...state.answers, state.question.id: option});
+    state = state.copyWith(
+      answers: {...state.answers, state.question.id: option},
+    );
     _changed();
   }
 
   /// Removes the answer; the review mark stays as it is.
   void clearResponse() {
     if (!_editable(state.current) || state.selected == null) return;
-    state = state.copyWith(answers: {...state.answers}..remove(state.question.id));
+    state = state.copyWith(
+      answers: {...state.answers}..remove(state.question.id),
+    );
     _changed();
   }
 
@@ -420,13 +425,19 @@ class MockExamController extends Notifier<MockExamState> {
             PracticeSubmission(
               sessionId: session.sessionId,
               answers: state.answers,
-              timeTaken: elapsed > _limit && _limit > Duration.zero ? _limit : elapsed,
+              timeTaken: elapsed > _limit && _limit > Duration.zero
+                  ? _limit
+                  : elapsed,
               autoSubmitted: auto,
             ),
           );
       if (!ref.mounted) return;
       _retry?.cancel();
-      state = state.copyWith(submitting: false, result: result, saveFailed: false);
+      state = state.copyWith(
+        submitting: false,
+        result: result,
+        saveFailed: false,
+      );
       ref.read(libraryRevisionProvider.notifier).bump();
     } on Object catch (e) {
       if (!ref.mounted) return;

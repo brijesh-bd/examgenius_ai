@@ -44,6 +44,13 @@ final adminAuditLogProvider = FutureProvider.autoDispose<List<AuditEntry>>(
   (ref) => ref.watch(adminRepositoryProvider).auditLog(),
 );
 
+/// Role / status history of one user (newest first).
+final adminUserAuditProvider = FutureProvider.autoDispose
+    .family<List<AuditEntry>, String>(
+      (ref, userId) =>
+          ref.watch(adminRepositoryProvider).auditLog(targetId: userId),
+    );
+
 /// Role / status changes. The server enforces every rule (Super Admin only,
 /// not yourself, never the last Super Admin); errors are surfaced as-is.
 class AdminUserActions {
@@ -72,7 +79,8 @@ class AdminUserActions {
     _ref
       ..invalidate(adminUsersProvider)
       ..invalidate(adminOverviewProvider)
-      ..invalidate(adminAuditLogProvider);
+      ..invalidate(adminAuditLogProvider)
+      ..invalidate(adminUserAuditProvider);
   }
 }
 

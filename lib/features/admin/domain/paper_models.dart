@@ -2,6 +2,8 @@
 /// `paperRoutes.js`.
 library;
 
+import '../../practice_test/domain/question_visual.dart';
+
 int _i(Object? v) => (v as num?)?.toInt() ?? 0;
 double? _dn(Object? v) => (v as num?)?.toDouble();
 DateTime? _d(Object? v) => v is String ? DateTime.tryParse(v)?.toLocal() : null;
@@ -144,7 +146,13 @@ class PaperQuestion {
     required this.marks,
     required this.negative,
     this.aiGenerated = false,
+    this.visual,
+    this.visualBroken = false,
   });
+
+  /// Chart / table of a DI question (what the reviewer checks the key against).
+  final QuestionVisual? visual;
+  final bool visualBroken;
 
   final String bankId;
   final String question;
@@ -172,6 +180,9 @@ class PaperQuestion {
     marks: _dn(j['marks']) ?? 0,
     negative: _dn(j['negative']) ?? 0,
     aiGenerated: j['aiGenerated'] as bool? ?? false,
+    visual: QuestionVisual.tryParse(j['visual']),
+    visualBroken:
+        j['visual'] != null && QuestionVisual.tryParse(j['visual']) == null,
   );
 }
 
@@ -182,6 +193,7 @@ class PaperDetail {
     required this.errors,
     required this.warnings,
     this.supersedes,
+    this.acknowledgedWarnings = const [],
   });
 
   final PaperSummary summary;
@@ -189,6 +201,15 @@ class PaperDetail {
   final List<ValidationIssue> errors;
   final List<ValidationIssue> warnings;
   final String? supersedes;
+
+  /// Warning codes a reviewer already accepted (at approval / publication).
+  final List<String> acknowledgedWarnings;
+
+  /// Current warnings nobody has accepted yet (what Publish must show).
+  List<ValidationIssue> get newWarnings => [
+    for (final w in warnings)
+      if (!acknowledgedWarnings.contains(w.code)) w,
+  ];
 
   factory PaperDetail.fromJson(Map<String, dynamic> j) {
     final v = _m(j['validation']);
@@ -202,6 +223,9 @@ class PaperDetail {
         for (final e in _l(v['warnings'])) ValidationIssue.fromJson(e),
       ],
       supersedes: j['supersedes'] as String?,
+      acknowledgedWarnings: [
+        for (final c in (j['acknowledgedWarnings'] as List?) ?? const []) '$c',
+      ],
     );
   }
 }
@@ -233,10 +257,25 @@ class PaperJob {
     this.errorMessage,
     this.createdAt,
     this.finishedAt,
+    this.patternId,
+    this.startedAt,
+    this.retryOf,
+    this.log = const [],
   });
 
   final String id;
   final String scope;
+  final String? patternId;
+  final DateTime? startedAt;
+
+  /// Id of the failed job this one retries.
+  final String? retryOf;
+
+  /// Server progress notes (one per paper produced or per failure).
+  final List<({DateTime? at, String msg})> log;
+
+  /// Last time the server changed the job.
+  DateTime? get updatedAt => finishedAt ?? startedAt ?? createdAt;
   final String language;
 
   /// queued | running | succeeded | failed.
@@ -269,6 +308,13 @@ class PaperJob {
       errorMessage: e['message'] as String?,
       createdAt: _d(j['createdAt']),
       finishedAt: _d(j['finishedAt']),
+      patternId: j['patternId'] as String?,
+      startedAt: _d(j['startedAt']),
+      retryOf: j['retryOf'] as String?,
+      log: [
+        for (final x in (j['log'] as List?) ?? const [])
+          (at: _d(_m(x)['at']), msg: '${_m(x)['msg'] ?? ''}'),
+      ],
     );
   }
 }
@@ -478,12 +524,16 @@ abstract interface class PaperAdminRepository {
   Future<PaperDetail> paper(String id);
   Future<PaperStats> stats();
   Future<PaperJob> generate(String patternId, String language, int count);
+
+  /// [acknowledgeWarnings] = warning codes the reviewer saw and accepts; the
+  /// server refuses approval / publication while a warning is unacknowledged.
   Future<PaperDetail> review(
     String id, {
     required bool approve,
     String? comment,
+    List<String> acknowledgeWarnings,
   });
-  Future<PaperDetail> publish(String id);
+  Future<PaperDetail> publish(String id, {List<String> acknowledgeWarnings});
   Future<PaperDetail> unpublish(String id);
   Future<PaperDetail> revalidate(String id);
   Future<PaperDetail> replaceQuestion(String id, int index);

@@ -114,7 +114,7 @@ void main() {
   });
 
   testWidgets('review flow: pending → approve → publish', (tester) async {
-    await _pump(tester, '/admin/papers');
+    final repo = await _pump(tester, '/admin/papers');
     expect(find.byKey(const Key('paper_p_pending_review')), findsOneWidget);
     expect(
       find.byKey(const Key('paper_p_published')),
@@ -126,17 +126,37 @@ void main() {
 
     // Preview shows answer keys, the validation report and review actions.
     expect(find.text('Sample question 1?'), findsOneWidget);
+    // DI questions show their chart in the preview (same renderer as students).
+    expect(find.byKey(const ValueKey('visual-bar')), findsOneWidget);
     expect(find.text('60% medium (target 50%).'), findsOneWidget);
     expect(
       find.byKey(const Key('paperPublish')),
       findsNothing,
       reason: 'approval first',
     );
+    // Approve shows the warnings first; Cancel changes nothing.
     await tester.tap(find.byKey(const Key('paperApprove')));
     await tester.pumpAndSettle();
+    expect(find.text('Review 1 warnings'), findsOneWidget);
+    expect(find.text('• 60% medium (target 50%).'), findsOneWidget);
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('paperPublish')), findsNothing);
+    expect(
+      (await repo.paper('p_pending_review')).summary.status,
+      PaperStatus.pendingReview,
+    );
+    // Acknowledge: approved, and the acknowledged codes reach the server.
+    await tester.tap(find.byKey(const Key('paperApprove')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('paperAckConfirm')));
+    await tester.pumpAndSettle();
+    expect(repo.lastAcknowledged, ['DIFFICULTY_MIX']);
     expect(find.byKey(const Key('paperPublish')), findsOneWidget);
+    // Already-acknowledged warnings do not ask again at publication.
     await tester.tap(find.byKey(const Key('paperPublish')));
     await tester.pumpAndSettle();
+    expect(find.byKey(const Key('paperAckConfirm')), findsNothing);
     expect(find.byKey(const Key('paperUnpublish')), findsOneWidget);
     expect(
       find.byKey(const Key('paperReplace_0')),
@@ -229,6 +249,11 @@ void main() {
         find.byKey(const Key('globalAutoPublishDisabled')),
       );
       expect(stop.onChanged, isNull);
+      await tester.scrollUntilVisible(
+        find.text('Pattern under verification'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(
         find.text('Pattern under verification'),
         findsOneWidget,
@@ -241,9 +266,18 @@ void main() {
     tester,
   ) async {
     final repo = await _pump(tester, '/admin/paper-automation');
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('autopublish_ssc_cgl:tier_1:en')),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.tap(find.byKey(const Key('replenish_ssc_cgl:tier_1:en')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('autopublish_ssc_cgl:tier_1:en')));
+    await tester.pumpAndSettle();
+    // Enabling auto-publish asks for confirmation first.
+    expect(find.byKey(const Key('autopublishConfirm')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('autopublishConfirm')));
     await tester.pumpAndSettle();
     final save = find.byKey(const Key('saveScope_ssc_cgl:tier_1:en'));
     await tester.scrollUntilVisible(save, 200);

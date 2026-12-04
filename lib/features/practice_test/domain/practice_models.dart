@@ -2,6 +2,9 @@ import 'package:flutter/foundation.dart';
 
 import '../../question_generator/domain/generated_question.dart';
 import 'practice_result.dart';
+import 'question_visual.dart';
+
+export 'question_visual.dart';
 
 /// A question as the student sees it during a test.
 ///
@@ -20,6 +23,8 @@ class PracticeQuestion {
     this.section,
     this.marks,
     this.negative,
+    this.visual,
+    this.visualBroken = false,
   });
 
   final String id;
@@ -27,6 +32,12 @@ class PracticeQuestion {
   final String topicName;
   final String text;
   final List<String> options;
+
+  /// Chart / table the question needs (Data Interpretation), else null.
+  final QuestionVisual? visual;
+
+  /// The server sent visual data that could not be read: say so, never guess.
+  final bool visualBroken;
 
   /// Mock tests only: subject, pattern section and marking of this question.
   final String? subjectName;
@@ -45,6 +56,10 @@ class PracticeQuestion {
         section: json['section'] as String?,
         marks: (json['marks'] as num?)?.toDouble(),
         negative: (json['negative'] as num?)?.toDouble(),
+        visual: QuestionVisual.tryParse(json['visual']),
+        visualBroken:
+            json['visual'] != null &&
+            QuestionVisual.tryParse(json['visual']) == null,
       );
 }
 

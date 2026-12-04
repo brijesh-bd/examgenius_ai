@@ -66,8 +66,14 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
         title: Text(l10n.mockLeaveTitle),
         content: Text(l10n.mockLeaveBody),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l10n.mockContinueTest)),
-          TextButton(onPressed: () => Navigator.pop(c, true), child: Text(l10n.mockLeave)),
+          TextButton(
+            onPressed: () => Navigator.pop(c, false),
+            child: Text(l10n.mockContinueTest),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(c, true),
+            child: Text(l10n.mockLeave),
+          ),
         ],
       ),
     );
@@ -89,10 +95,25 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               _SummaryRow(label: l10n.mockSumTotal, value: st.total),
-              _SummaryRow(label: l10n.mockSumAnswered, value: st.answeredCount, color: AppColors.success),
-              _SummaryRow(label: l10n.mockSumNotAnswered, value: st.notAnsweredCount, color: AppColors.error),
-              _SummaryRow(label: l10n.mockSumMarked, value: st.markedCount, color: AppColors.accent),
-              _SummaryRow(label: l10n.mockSumNotVisited, value: st.notVisitedCount),
+              _SummaryRow(
+                label: l10n.mockSumAnswered,
+                value: st.answeredCount,
+                color: AppColors.success,
+              ),
+              _SummaryRow(
+                label: l10n.mockSumNotAnswered,
+                value: st.notAnsweredCount,
+                color: AppColors.error,
+              ),
+              _SummaryRow(
+                label: l10n.mockSumMarked,
+                value: st.markedCount,
+                color: AppColors.accent,
+              ),
+              _SummaryRow(
+                label: l10n.mockSumNotVisited,
+                value: st.notVisitedCount,
+              ),
               const SizedBox(height: 12),
               Text(l10n.mockSubmitConfirmBody, style: AppTextStyles.body),
             ],
@@ -124,7 +145,9 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
       isScrollControlled: true,
       builder: (sheet) => SafeArea(
         child: ConstrainedBox(
-          constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.75),
+          constraints: BoxConstraints(
+            maxHeight: MediaQuery.sizeOf(context).height * 0.75,
+          ),
           child: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
             child: Consumer(
@@ -135,7 +158,11 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
                   children: [
                     Text(l10n.questionPalette, style: AppTextStyles.h3),
                     const SizedBox(height: 12),
-                    _palette(live, c, onPicked: () => Navigator.of(sheet).pop()),
+                    _palette(
+                      live,
+                      c,
+                      onPicked: () => Navigator.of(sheet).pop(),
+                    ),
                   ],
                 );
               },
@@ -146,13 +173,19 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
     );
   }
 
-  Widget _palette(MockExamState st, MockExamController c, {VoidCallback? onPicked}) {
+  Widget _palette(
+    MockExamState st,
+    MockExamController c, {
+    VoidCallback? onPicked,
+  }) {
     final sections = st.session.mock?.sections ?? const <MockSection>[];
     final ranges = c.sectionRanges;
     return CbtPalette(
       state: st,
       sections: ranges,
-      sectionNames: ranges.length == sections.length ? [for (final s in sections) s.name] : const [],
+      sectionNames: ranges.length == sections.length
+          ? [for (final s in sections) s.name]
+          : const [],
       openRange: c.openRange,
       onTap: (i) {
         c.goTo(i);
@@ -193,7 +226,8 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
 
     final q = st.question;
     final sections = session.mock?.sections ?? const <MockSection>[];
-    final sectionName = st.sectionIndex != null && st.sectionIndex! < sections.length
+    final sectionName =
+        st.sectionIndex != null && st.sectionIndex! < sections.length
         ? sections[st.sectionIndex!].name
         : q.section ?? q.subjectName;
     final wide = MediaQuery.sizeOf(context).width >= 840;
@@ -213,9 +247,17 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
           title: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(session.examName, style: AppTextStyles.labelBold, overflow: TextOverflow.ellipsis),
+              Text(
+                session.examName,
+                style: AppTextStyles.labelBold,
+                overflow: TextOverflow.ellipsis,
+              ),
               if (session.mock?.stage != null)
-                Text(session.mock!.stage!, style: AppTextStyles.caption, overflow: TextOverflow.ellipsis),
+                Text(
+                  session.mock!.stage!,
+                  style: AppTextStyles.caption,
+                  overflow: TextOverflow.ellipsis,
+                ),
             ],
           ),
           actions: [
@@ -234,9 +276,17 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
                 _HeaderBar(state: st, sectionName: sectionName),
                 if (st.saveFailed)
                   MaterialBanner(
-                    content: Text(l10n.mockSaveOffline, style: AppTextStyles.bodySmall),
-                    leading: const Icon(Icons.cloud_off_rounded, color: AppColors.warning),
-                    actions: [TextButton(onPressed: c.saveNow, child: Text(l10n.retry))],
+                    content: Text(
+                      l10n.mockSaveOffline,
+                      style: AppTextStyles.bodySmall,
+                    ),
+                    leading: const Icon(
+                      Icons.cloud_off_rounded,
+                      color: AppColors.warning,
+                    ),
+                    actions: [
+                      TextButton(onPressed: c.saveNow, child: Text(l10n.retry)),
+                    ],
                   ),
                 Expanded(
                   child: Row(
@@ -255,7 +305,10 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
                                     Padding(
                                       padding: const EdgeInsets.only(bottom: 8),
                                       child: Text(
-                                        l10n.mockQuestionMarks(marksText(q.marks!), marksText(q.negative ?? 0)),
+                                        l10n.mockQuestionMarks(
+                                          marksText(q.marks!),
+                                          marksText(q.negative ?? 0),
+                                        ),
                                         style: AppTextStyles.caption,
                                         textAlign: TextAlign.end,
                                       ),
@@ -291,7 +344,10 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
                 ),
               ],
             ),
-            if (st.submitting || st.timeUp || st.submitError != null || st.closed)
+            if (st.submitting ||
+                st.timeUp ||
+                st.submitError != null ||
+                st.closed)
               _SubmitOverlay(state: st, controller: c),
           ],
         ),
@@ -330,7 +386,9 @@ class _HeaderBar extends StatelessWidget {
                   child: Text(
                     l10n.mockTimeRemaining(formatHms(state.remaining)),
                     key: const ValueKey('mock-time-remaining'),
-                    style: AppTextStyles.labelBold.copyWith(color: low ? AppColors.error : AppColors.primary),
+                    style: AppTextStyles.labelBold.copyWith(
+                      color: low ? AppColors.error : AppColors.primary,
+                    ),
                   ),
                 ),
               ],
@@ -339,10 +397,15 @@ class _HeaderBar extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 state.sectionRemaining != null
-                    ? l10n.mockSectionTime(sectionName!, formatHms(state.sectionRemaining!))
+                    ? l10n.mockSectionTime(
+                        sectionName!,
+                        formatHms(state.sectionRemaining!),
+                      )
                     : sectionName!,
                 key: const ValueKey('mock-section-line'),
-                style: AppTextStyles.bodySmall.copyWith(color: scheme.onSurfaceVariant),
+                style: AppTextStyles.bodySmall.copyWith(
+                  color: scheme.onSurfaceVariant,
+                ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -361,7 +424,11 @@ class _HeaderBar extends StatelessWidget {
 }
 
 class _ActionBar extends StatelessWidget {
-  const _ActionBar({required this.state, required this.controller, required this.onSubmit});
+  const _ActionBar({
+    required this.state,
+    required this.controller,
+    required this.onSubmit,
+  });
   final MockExamState state;
   final MockExamController controller;
   final VoidCallback onSubmit;
@@ -372,7 +439,10 @@ class _ActionBar extends StatelessWidget {
     final c = controller;
     final busy = state.locked;
     const small = Size(0, 48);
-    ButtonStyle outlined() => OutlinedButton.styleFrom(minimumSize: small, padding: const EdgeInsets.symmetric(horizontal: 8));
+    ButtonStyle outlined() => OutlinedButton.styleFrom(
+      minimumSize: small,
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+    );
     return Material(
       elevation: 8,
       child: SafeArea(
@@ -389,9 +459,15 @@ class _ActionBar extends StatelessWidget {
                       key: const ValueKey('mock-mark'),
                       style: outlined(),
                       onPressed: busy ? null : c.toggleMark,
-                      icon: Icon(state.isMarked ? Icons.flag_rounded : Icons.outlined_flag_rounded),
+                      icon: Icon(
+                        state.isMarked
+                            ? Icons.flag_rounded
+                            : Icons.outlined_flag_rounded,
+                      ),
                       label: Text(
-                        state.isMarked ? l10n.mockUnmarkReview : l10n.mockMarkReview,
+                        state.isMarked
+                            ? l10n.mockUnmarkReview
+                            : l10n.mockMarkReview,
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
@@ -401,9 +477,14 @@ class _ActionBar extends StatelessWidget {
                     child: OutlinedButton.icon(
                       key: const ValueKey('mock-clear'),
                       style: outlined(),
-                      onPressed: busy || state.selected == null ? null : c.clearResponse,
+                      onPressed: busy || state.selected == null
+                          ? null
+                          : c.clearResponse,
                       icon: const Icon(Icons.backspace_outlined),
-                      label: Text(l10n.mockClearResponse, overflow: TextOverflow.ellipsis),
+                      label: Text(
+                        l10n.mockClearResponse,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
                   ),
                 ],
@@ -416,7 +497,10 @@ class _ActionBar extends StatelessWidget {
                       key: const ValueKey('mock-previous'),
                       style: outlined(),
                       onPressed: busy || !c.canGoPrevious ? null : c.previous,
-                      child: Text(l10n.mockPrevious, overflow: TextOverflow.ellipsis),
+                      child: Text(
+                        l10n.mockPrevious,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -425,7 +509,10 @@ class _ActionBar extends StatelessWidget {
                       key: const ValueKey('mock-next'),
                       style: outlined(),
                       onPressed: busy || !c.canGoNext ? null : c.next,
-                      child: Text(l10n.mockNext, overflow: TextOverflow.ellipsis),
+                      child: Text(
+                        l10n.mockNext,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -435,7 +522,10 @@ class _ActionBar extends StatelessWidget {
                       key: const ValueKey('mock-save-next'),
                       style: FilledButton.styleFrom(minimumSize: small),
                       onPressed: busy ? null : c.saveAndNext,
-                      child: Text(l10n.mockSaveNext, overflow: TextOverflow.ellipsis),
+                      child: Text(
+                        l10n.mockSaveNext,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
                   ),
                 ],
@@ -479,7 +569,11 @@ class _SubmitOverlay extends StatelessWidget {
         children: [
           const Icon(Icons.lock_outline_rounded, size: 40),
           const SizedBox(height: 12),
-          Text(l10n.mockClosedBody, textAlign: TextAlign.center, style: AppTextStyles.body),
+          Text(
+            l10n.mockClosedBody,
+            textAlign: TextAlign.center,
+            style: AppTextStyles.body,
+          ),
           const SizedBox(height: 16),
           FilledButton(
             style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
@@ -492,11 +586,23 @@ class _SubmitOverlay extends StatelessWidget {
       body = Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.cloud_off_rounded, size: 40, color: AppColors.warning),
+          const Icon(
+            Icons.cloud_off_rounded,
+            size: 40,
+            color: AppColors.warning,
+          ),
           const SizedBox(height: 12),
-          Text(l10n.mockSubmitFailedRetry, textAlign: TextAlign.center, style: AppTextStyles.body),
+          Text(
+            l10n.mockSubmitFailedRetry,
+            textAlign: TextAlign.center,
+            style: AppTextStyles.body,
+          ),
           const SizedBox(height: 4),
-          Text(apiErrorText(l10n, error), textAlign: TextAlign.center, style: AppTextStyles.caption),
+          Text(
+            apiErrorText(l10n, error),
+            textAlign: TextAlign.center,
+            style: AppTextStyles.caption,
+          ),
           const SizedBox(height: 16),
           FilledButton(
             key: const ValueKey('mock-submit-retry'),
@@ -547,7 +653,11 @@ class _SummaryRow extends StatelessWidget {
     padding: const EdgeInsets.symmetric(vertical: 4),
     child: Row(
       children: [
-        Icon(Icons.circle, size: 10, color: color ?? Theme.of(context).colorScheme.outline),
+        Icon(
+          Icons.circle,
+          size: 10,
+          color: color ?? Theme.of(context).colorScheme.outline,
+        ),
         const SizedBox(width: 8),
         Expanded(child: Text(label, style: AppTextStyles.body)),
         Text('$value', style: AppTextStyles.labelBold),

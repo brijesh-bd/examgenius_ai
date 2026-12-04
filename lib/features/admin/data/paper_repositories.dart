@@ -1,4 +1,5 @@
 import '../../../core/network/api_client.dart';
+import '../../practice_test/domain/question_visual.dart';
 import '../domain/paper_models.dart';
 
 class ApiPaperAdminRepository implements PaperAdminRepository {
@@ -43,16 +44,26 @@ class ApiPaperAdminRepository implements PaperAdminRepository {
     String id, {
     required bool approve,
     String? comment,
+    List<String> acknowledgeWarnings = const [],
   }) => _detail(
     _api.post('/admin/papers/${_e(id)}/review', {
       'action': approve ? 'approve' : 'reject',
       'comment': ?comment,
+      if (acknowledgeWarnings.isNotEmpty)
+        'acknowledgeWarnings': acknowledgeWarnings,
     }),
   );
 
   @override
-  Future<PaperDetail> publish(String id) =>
-      _detail(_api.post('/admin/papers/${_e(id)}/publish', {}));
+  Future<PaperDetail> publish(
+    String id, {
+    List<String> acknowledgeWarnings = const [],
+  }) => _detail(
+    _api.post('/admin/papers/${_e(id)}/publish', {
+      if (acknowledgeWarnings.isNotEmpty)
+        'acknowledgeWarnings': acknowledgeWarnings,
+    }),
+  );
 
   @override
   Future<PaperDetail> unpublish(String id) =>
@@ -141,6 +152,14 @@ class MockPaperAdminRepository implements PaperAdminRepository {
       trigger: 'replenish',
       errorCode: 'INSUFFICIENT_QUESTIONS',
       errorMessage: 'Not enough approved questions for Quantitative Aptitude.',
+      patternId: 'ssc_cgl:tier_1',
+      attempts: 3,
+      log: [
+        (
+          at: null,
+          msg: 'Attempt 3 of 3 stopped: not enough approved questions.',
+        ),
+      ],
     ),
   ];
   ScopeConfig _cfg = const ScopeConfig();
@@ -178,6 +197,20 @@ class MockPaperAdminRepository implements PaperAdminRepository {
             difficulty: 'medium',
             marks: 2,
             negative: 0.5,
+            // Q1 is a Data Interpretation question with its chart.
+            visual: i == 0
+                ? QuestionVisual.tryParse({
+                    'type': 'bar',
+                    'title': 'Annual Sales',
+                    'categories': ['2022', '2023'],
+                    'series': [
+                      {
+                        'name': 'Sales',
+                        'data': [120, 180],
+                      },
+                    ],
+                  })
+                : null,
           ),
       ],
       errors: failed
@@ -198,9 +231,21 @@ class MockPaperAdminRepository implements PaperAdminRepository {
     );
   }
 
-  PaperDetail _set(String id, PaperStatus s) {
+  PaperDetail _set(String id, PaperStatus s, {List<String>? acknowledged}) {
     final p = _papers[id]!;
-    return _papers[id] = _make(id, s, version: p.summary.version);
+    final next = _make(id, s, version: p.summary.version);
+    return _papers[id] = PaperDetail(
+      summary: next.summary,
+      questions: next.questions,
+      errors: next.errors,
+      warnings: next.warnings,
+      supersedes: next.supersedes,
+      // Like the server: accepted warnings are remembered for publication.
+      acknowledgedWarnings: {
+        ...p.acknowledgedWarnings,
+        ...?acknowledged,
+      }.toList(),
+    );
   }
 
   @override
@@ -259,11 +304,47 @@ class MockPaperAdminRepository implements PaperAdminRepository {
     String id, {
     required bool approve,
     String? comment,
-  }) async => _set(id, approve ? PaperStatus.approved : PaperStatus.rejected);
+    List<String> acknowledgeWarnings = const [],
+  }) async {
+    if (approve) _requireAck(id, acknowledgeWarnings);
+    return _set(
+      id,
+      approve ? PaperStatus.approved : PaperStatus.rejected,
+      acknowledged: approve ? acknowledgeWarnings : null,
+    );
+  }
 
   @override
-  Future<PaperDetail> publish(String id) async =>
-      _set(id, PaperStatus.published);
+  Future<PaperDetail> publish(
+    String id, {
+    List<String> acknowledgeWarnings = const [],
+  }) async {
+    _requireAck(id, acknowledgeWarnings);
+    return _set(id, PaperStatus.published, acknowledged: acknowledgeWarnings);
+  }
+
+  /// Warning codes sent with the last approve / publish (tests).
+  List<String> lastAcknowledged = const [];
+
+  /// Same rule as the server: every current warning must be acknowledged.
+  void _requireAck(String id, List<String> acknowledged) {
+    final p = _papers[id]!;
+    final missing = p.warnings
+        .where(
+          (w) =>
+              !acknowledged.contains(w.code) &&
+              !p.acknowledgedWarnings.contains(w.code),
+        )
+        .toList();
+    if (missing.isNotEmpty) {
+      throw const ApiException(
+        'Review these warnings first.',
+        statusCode: 409,
+        code: 'WARNINGS_NOT_ACKNOWLEDGED',
+      );
+    }
+    lastAcknowledged = acknowledged;
+  }
 
   @override
   Future<PaperDetail> unpublish(String id) async =>

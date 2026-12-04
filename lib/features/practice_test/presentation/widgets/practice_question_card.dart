@@ -5,6 +5,7 @@ import '../../../../core/theme/app_typography.dart';
 import '../../../../core/utils/l10n_ext.dart';
 import '../../domain/practice_models.dart';
 import 'option_tile.dart';
+import 'question_visual_renderer.dart';
 
 /// One question with its four lettered options. Shows only what the student
 /// chose — never right/wrong (that comes after submission).
@@ -88,6 +89,14 @@ class PracticeQuestionCard extends StatelessWidget {
               color: scheme.onSurface,
             ),
           ),
+          // Chart / table the question needs (Data Interpretation).
+          if (question.visual != null || question.visualBroken) ...[
+            const SizedBox(height: 12),
+            QuestionVisualRenderer(
+              visual: question.visual,
+              broken: question.visualBroken,
+            ),
+          ],
           const SizedBox(height: 6),
           Text(
             l10n.selectOptionHint,

@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../../question_generator/domain/generated_question.dart';
+import 'question_visual.dart';
 
 /// Body of `POST /api/v1/practice/:sessionId/submit`.
 @immutable
@@ -49,7 +50,13 @@ class QuestionReview {
     this.subjectName,
     this.marks,
     this.negative,
+    this.visual,
+    this.visualBroken = false,
   });
+
+  /// The same chart / table the student saw during the test (null if none).
+  final QuestionVisual? visual;
+  final bool visualBroken;
 
   /// Mock tests only (null for practice): subject and this question's marking.
   final String? subjectName;
@@ -105,6 +112,7 @@ class QuestionReview {
     'formula': formula,
     'steps': steps,
     'wrongReason': wrongReason,
+    'visual': ?visual?.toJson(),
   };
 
   factory QuestionReview.fromJson(Map<String, dynamic> json) => QuestionReview(
@@ -124,6 +132,10 @@ class QuestionReview {
     subjectName: json['subjectName'] as String?,
     marks: (json['marks'] as num?)?.toDouble(),
     negative: (json['negative'] as num?)?.toDouble(),
+    visual: QuestionVisual.tryParse(json['visual']),
+    visualBroken:
+        json['visual'] != null &&
+        QuestionVisual.tryParse(json['visual']) == null,
   );
 }
 

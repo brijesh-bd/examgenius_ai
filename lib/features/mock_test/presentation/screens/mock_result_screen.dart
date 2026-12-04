@@ -89,14 +89,54 @@ class MockResultScreen extends ConsumerWidget {
                   builder: (context, c) {
                     final cols = c.maxWidth >= 600 ? 4 : 2;
                     final tiles = [
-                      (Icons.edit_note_rounded, '$attempted / ${r.total}', l10n.mockAttempted, AppColors.primary),
-                      (Icons.check_circle_rounded, '${r.correct}', l10n.mockCorrect, AppColors.success),
-                      (Icons.cancel_rounded, '${r.incorrect}', l10n.mockIncorrect, AppColors.error),
-                      (Icons.radio_button_unchecked_rounded, '${r.unattempted}', l10n.mockUnattempted, AppColors.textMuted),
-                      (Icons.add_circle_outline_rounded, '+${marksText(split.gained)}', l10n.mockMarksObtained, AppColors.success),
-                      (Icons.remove_circle_outline_rounded, '−${marksText(split.lost)}', l10n.mockNegativeMarks, AppColors.error),
-                      (Icons.star_outline_rounded, marksText(r.maxScore), l10n.mockMaxMarks, AppColors.accent),
-                      (Icons.timer_outlined, formatHms(r.timeTaken), l10n.mockTimeTaken, AppColors.secondary),
+                      (
+                        Icons.edit_note_rounded,
+                        '$attempted / ${r.total}',
+                        l10n.mockAttempted,
+                        AppColors.primary,
+                      ),
+                      (
+                        Icons.check_circle_rounded,
+                        '${r.correct}',
+                        l10n.mockCorrect,
+                        AppColors.success,
+                      ),
+                      (
+                        Icons.cancel_rounded,
+                        '${r.incorrect}',
+                        l10n.mockIncorrect,
+                        AppColors.error,
+                      ),
+                      (
+                        Icons.radio_button_unchecked_rounded,
+                        '${r.unattempted}',
+                        l10n.mockUnattempted,
+                        AppColors.textMuted,
+                      ),
+                      (
+                        Icons.add_circle_outline_rounded,
+                        '+${marksText(split.gained)}',
+                        l10n.mockMarksObtained,
+                        AppColors.success,
+                      ),
+                      (
+                        Icons.remove_circle_outline_rounded,
+                        '−${marksText(split.lost)}',
+                        l10n.mockNegativeMarks,
+                        AppColors.error,
+                      ),
+                      (
+                        Icons.star_outline_rounded,
+                        marksText(r.maxScore),
+                        l10n.mockMaxMarks,
+                        AppColors.accent,
+                      ),
+                      (
+                        Icons.timer_outlined,
+                        formatHms(r.timeTaken),
+                        l10n.mockTimeTaken,
+                        AppColors.secondary,
+                      ),
                     ];
                     return GridView.count(
                       crossAxisCount: cols,
@@ -107,7 +147,12 @@ class MockResultScreen extends ConsumerWidget {
                       childAspectRatio: cols == 4 ? 1.4 : 1.6,
                       children: [
                         for (final (icon, value, label, color) in tiles)
-                          ScoreStatCard(icon: icon, value: value, label: label, color: color),
+                          ScoreStatCard(
+                            icon: icon,
+                            value: value,
+                            label: label,
+                            color: color,
+                          ),
                       ],
                     );
                   },
@@ -157,7 +202,11 @@ class MockResultScreen extends ConsumerWidget {
   }
 
   /// A new attempt on the same set; this result stays in the history.
-  Future<void> _retake(BuildContext context, WidgetRef ref, String setId) async {
+  Future<void> _retake(
+    BuildContext context,
+    WidgetRef ref,
+    String setId,
+  ) async {
     try {
       final s = await ref.read(libraryRepositoryProvider).startSet(setId);
       if (!context.mounted) return;
@@ -198,7 +247,12 @@ class _ScoreHeader extends StatelessWidget {
                   style: AppTextStyles.label.copyWith(color: AppColors.white),
                 ),
                 const SizedBox(height: 8),
-                Text(l10n.mockFinalScore, style: AppTextStyles.bodySmall.copyWith(color: AppColors.white)),
+                Text(
+                  l10n.mockFinalScore,
+                  style: AppTextStyles.bodySmall.copyWith(
+                    color: AppColors.white,
+                  ),
+                ),
                 Text(
                   '${marksText(r.score)} / ${marksText(r.maxScore)}',
                   key: const ValueKey('mock-final-score'),
@@ -208,7 +262,9 @@ class _ScoreHeader extends StatelessWidget {
                 Chip(
                   visualDensity: VisualDensity.compact,
                   avatar: Icon(
-                    r.autoSubmitted ? Icons.timer_off_outlined : Icons.task_alt_rounded,
+                    r.autoSubmitted
+                        ? Icons.timer_off_outlined
+                        : Icons.task_alt_rounded,
                     size: 16,
                   ),
                   label: Text(
@@ -240,12 +296,21 @@ class _TimeUse extends StatelessWidget {
       children: [
         Row(
           children: [
-            Expanded(child: Text(l10n.mockTimeTaken, style: AppTextStyles.label)),
-            Text('${formatHms(taken)} / ${formatHms(limit)}', style: AppTextStyles.labelBold),
+            Expanded(
+              child: Text(l10n.mockTimeTaken, style: AppTextStyles.label),
+            ),
+            Text(
+              '${formatHms(taken)} / ${formatHms(limit)}',
+              style: AppTextStyles.labelBold,
+            ),
           ],
         ),
         const SizedBox(height: 6),
-        LinearProgressIndicator(value: used, minHeight: 8, borderRadius: BorderRadius.circular(8)),
+        LinearProgressIndicator(
+          value: used,
+          minHeight: 8,
+          borderRadius: BorderRadius.circular(8),
+        ),
       ],
     );
   }
@@ -261,7 +326,9 @@ class _SectionCard extends StatelessWidget {
     final s = stat;
     final attempted = s.correct + s.incorrect;
     final accuracy = attempted == 0 ? 0.0 : s.correct * 100 / attempted;
-    final share = s.maxScore <= 0 ? 0.0 : (s.score / s.maxScore).clamp(0.0, 1.0);
+    final share = s.maxScore <= 0
+        ? 0.0
+        : (s.score / s.maxScore).clamp(0.0, 1.0);
     return Card(
       margin: const EdgeInsets.only(bottom: 8),
       child: Padding(
@@ -272,11 +339,21 @@ class _SectionCard extends StatelessWidget {
             Text(s.subjectName, style: AppTextStyles.labelBold),
             const SizedBox(height: 4),
             Text(
-              l10n.mockSectionStats(attempted, s.total, s.correct, s.incorrect, s.total - attempted),
+              l10n.mockSectionStats(
+                attempted,
+                s.total,
+                s.correct,
+                s.incorrect,
+                s.total - attempted,
+              ),
               style: AppTextStyles.bodySmall,
             ),
             Text(
-              l10n.mockSectionMarks(marksText(s.score), marksText(s.maxScore), accuracy.toStringAsFixed(0)),
+              l10n.mockSectionMarks(
+                marksText(s.score),
+                marksText(s.maxScore),
+                accuracy.toStringAsFixed(0),
+              ),
               style: AppTextStyles.bodySmall,
             ),
             const SizedBox(height: 8),
@@ -284,7 +361,9 @@ class _SectionCard extends StatelessWidget {
               value: share,
               minHeight: 6,
               borderRadius: BorderRadius.circular(6),
-              color: share >= 0.6 ? AppColors.success : (share >= 0.35 ? AppColors.warning : AppColors.error),
+              color: share >= 0.6
+                  ? AppColors.success
+                  : (share >= 0.35 ? AppColors.warning : AppColors.error),
             ),
           ],
         ),
@@ -325,7 +404,11 @@ class _AnalysisSection extends ConsumerWidget {
         const SizedBox(height: 8),
         analysis.when(
           loading: () => const Column(
-            children: [Skeleton(height: 80), SizedBox(height: 8), Skeleton(height: 120)],
+            children: [
+              Skeleton(height: 80),
+              SizedBox(height: 8),
+              Skeleton(height: 120),
+            ],
           ),
           error: (e, _) => StateMessage(
             icon: Icons.insights_outlined,
@@ -351,11 +434,24 @@ class _AnalysisBody extends StatelessWidget {
     final l10n = context.l10n;
     final a = analysis;
     final scheme = Theme.of(context).colorScheme;
-    String nameOf(String id) =>
-        a.subjects.firstWhere((s) => s.subjectId == id, orElse: () => SubjectAnalysis(
-          subjectId: id, subjectName: id, total: 0, attempted: 0, correct: 0, incorrect: 0, accuracy: 0, score: 0, maxScore: 0,
-        )).subjectName;
-    final insights = [for (final i in a.insights) insightText(l10n, i)].where((t) => t.isNotEmpty);
+    String nameOf(String id) => a.subjects
+        .firstWhere(
+          (s) => s.subjectId == id,
+          orElse: () => SubjectAnalysis(
+            subjectId: id,
+            subjectName: id,
+            total: 0,
+            attempted: 0,
+            correct: 0,
+            incorrect: 0,
+            accuracy: 0,
+            score: 0,
+            maxScore: 0,
+          ),
+        )
+        .subjectName;
+    final insights = [for (final i in a.insights) insightText(l10n, i)]
+        .where((t) => t.isNotEmpty);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -369,9 +465,18 @@ class _AnalysisBody extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      const Icon(Icons.auto_awesome_rounded, color: AppColors.accent, size: 18),
+                      const Icon(
+                        Icons.auto_awesome_rounded,
+                        color: AppColors.accent,
+                        size: 18,
+                      ),
                       const SizedBox(width: 8),
-                      Expanded(child: Text(l10n.mockAiSummary, style: AppTextStyles.labelBold)),
+                      Expanded(
+                        child: Text(
+                          l10n.mockAiSummary,
+                          style: AppTextStyles.labelBold,
+                        ),
+                      ),
                     ],
                   ),
                   const SizedBox(height: 6),
@@ -391,7 +496,11 @@ class _AnalysisBody extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Icon(Icons.lightbulb_outline_rounded, size: 18, color: AppColors.warning),
+                const Icon(
+                  Icons.lightbulb_outline_rounded,
+                  size: 18,
+                  color: AppColors.warning,
+                ),
                 const SizedBox(width: 8),
                 Expanded(child: Text(t, style: AppTextStyles.body)),
               ],
@@ -405,19 +514,30 @@ class _AnalysisBody extends StatelessWidget {
             children: [
               for (final id in a.strongSubjects)
                 Chip(
-                  avatar: const Icon(Icons.trending_up_rounded, size: 16, color: AppColors.success),
+                  avatar: const Icon(
+                    Icons.trending_up_rounded,
+                    size: 16,
+                    color: AppColors.success,
+                  ),
                   label: Text('${l10n.mockStrong}: ${nameOf(id)}'),
                 ),
               for (final id in a.weakSubjects)
                 Chip(
-                  avatar: const Icon(Icons.trending_down_rounded, size: 16, color: AppColors.error),
+                  avatar: const Icon(
+                    Icons.trending_down_rounded,
+                    size: 16,
+                    color: AppColors.error,
+                  ),
                   label: Text('${l10n.mockWeak}: ${nameOf(id)}'),
                 ),
             ],
           ),
         ],
         const SizedBox(height: 6),
-        Text(l10n.mockRuleBased, style: AppTextStyles.caption.copyWith(color: scheme.onSurfaceVariant)),
+        Text(
+          l10n.mockRuleBased,
+          style: AppTextStyles.caption.copyWith(color: scheme.onSurfaceVariant),
+        ),
         const SizedBox(height: 20),
         SectionHeader(title: l10n.mockRevisionTitle),
         const SizedBox(height: 8),
@@ -433,7 +553,11 @@ class _AnalysisBody extends StatelessWidget {
 
 /// One weak topic → the existing Quick Revision / Study Notes / Practice.
 class _RecommendationCard extends StatelessWidget {
-  const _RecommendationCard({required this.rec, required this.examId, required this.language});
+  const _RecommendationCard({
+    required this.rec,
+    required this.examId,
+    required this.language,
+  });
   final RevisionRecommendation rec;
   final String? examId;
   final String language;
@@ -451,10 +575,15 @@ class _RecommendationCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(rec.topicName, style: AppTextStyles.labelBold),
-            if (rec.subjectName != null) Text(rec.subjectName!, style: AppTextStyles.caption),
+            if (rec.subjectName != null)
+              Text(rec.subjectName!, style: AppTextStyles.caption),
             const SizedBox(height: 4),
             Text(
-              l10n.mockRevisionReason(rec.incorrect, rec.attempted, rec.accuracy.toStringAsFixed(0)),
+              l10n.mockRevisionReason(
+                rec.incorrect,
+                rec.attempted,
+                rec.accuracy.toStringAsFixed(0),
+              ),
               style: AppTextStyles.bodySmall,
             ),
             if (exam != null)
@@ -465,20 +594,29 @@ class _RecommendationCard extends StatelessWidget {
                     style: TextButton.styleFrom(minimumSize: small),
                     onPressed: () => context.push(
                       AppRoutes.revisionRead,
-                      extra: RevisionKey(examId: exam, itemId: rec.topicId, language: language, title: rec.topicName),
+                      extra: RevisionKey(
+                        examId: exam,
+                        itemId: rec.topicId,
+                        language: language,
+                        title: rec.topicName,
+                      ),
                     ),
                     icon: const Icon(Icons.bolt_rounded),
                     label: Text(l10n.mockOpenRevision),
                   ),
                   TextButton.icon(
                     style: TextButton.styleFrom(minimumSize: small),
-                    onPressed: () => context.push(AppRoutes.notesCreateFor(exam, rec.topicId)),
+                    onPressed: () => context.push(
+                      AppRoutes.notesCreateFor(exam, rec.topicId),
+                    ),
                     icon: const Icon(Icons.menu_book_rounded),
                     label: Text(l10n.mockOpenNotes),
                   ),
                   TextButton.icon(
                     style: TextButton.styleFrom(minimumSize: small),
-                    onPressed: () => context.push(AppRoutes.syllabus.replaceFirst(':examId', exam)),
+                    onPressed: () => context.push(
+                      AppRoutes.syllabus.replaceFirst(':examId', exam),
+                    ),
                     icon: const Icon(Icons.quiz_outlined),
                     label: Text(l10n.mockPractiseTopic),
                   ),
