@@ -52,6 +52,8 @@ import '../../features/quick_revision/domain/revision_models.dart';
 import '../../features/quick_revision/presentation/screens/quick_revision_screen.dart';
 import '../../features/quick_revision/presentation/screens/revision_library_screen.dart';
 import '../../features/quick_revision/presentation/screens/revision_reader_screen.dart';
+import '../../features/admin/presentation/providers/admin_providers.dart';
+import '../../features/admin/presentation/screens/admin_screens.dart';
 import 'app_routes.dart';
 
 final _rootKey = GlobalKey<NavigatorState>(debugLabel: 'root');
@@ -73,6 +75,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       final isPublic = AppRoutes.publicRoutes.contains(loc);
       if (!loggedIn && !isPublic) return AppRoutes.login;
       if (loggedIn && isPublic) return AppRoutes.home;
+      // Admin pages: once the server has said "not an admin", send students
+      // home. While the check is loading, AdminGate shows the page's own
+      // guard; every admin API is enforced on the server regardless.
+      if (loc.startsWith('/admin')) {
+        final access = ref.read(adminAccessProvider).value;
+        if (access != null && !access.isAdmin) return AppRoutes.home;
+      }
       return null;
     },
     routes: [
@@ -166,6 +175,26 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (_, _) => const SyllabusAuditScreen(),
       ),
       GoRoute(
+        path: AppRoutes.adminDashboard,
+        parentNavigatorKey: _rootKey,
+        builder: (_, _) => const AdminDashboardScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.adminUsers,
+        parentNavigatorKey: _rootKey,
+        builder: (_, _) => const AdminUsersScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.adminPatterns,
+        parentNavigatorKey: _rootKey,
+        builder: (_, _) => const AdminPatternsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.adminActivity,
+        parentNavigatorKey: _rootKey,
+        builder: (_, _) => const AdminActivityScreen(),
+      ),
+      GoRoute(
         path: AppRoutes.currentAffairs,
         parentNavigatorKey: _rootKey,
         builder: (_, _) => const CurrentAffairsScreen(),
@@ -195,7 +224,9 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.mockExam,
         parentNavigatorKey: _rootKey,
         builder: (_, s) => MockExamScreen(
-          session: s.extra is PracticeSession ? s.extra as PracticeSession : null,
+          session: s.extra is PracticeSession
+              ? s.extra as PracticeSession
+              : null,
         ),
       ),
       GoRoute(

@@ -3634,4 +3634,219 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mockNoAttemptYet => 'No attempt submitted yet.';
+
+  @override
+  String get errorAccountSuspended =>
+      'This account is suspended. Please contact support.';
+
+  @override
+  String get previous => 'Previous';
+
+  @override
+  String get adminDashboardTitle => 'Admin Dashboard';
+
+  @override
+  String get adminEntrySub => 'Users, roles, exam patterns and live statistics';
+
+  @override
+  String get adminDeniedTitle => 'Admins only';
+
+  @override
+  String get adminDeniedBody =>
+      'Your account does not have access to this page.';
+
+  @override
+  String get adminFullAccess => 'Full access';
+
+  @override
+  String get adminOverview => 'Overview';
+
+  @override
+  String get adminManage => 'Manage';
+
+  @override
+  String get adminRoleSuper => 'Super Admin';
+
+  @override
+  String get adminRoleAdmin => 'Admin';
+
+  @override
+  String get adminRoleUser => 'Student';
+
+  @override
+  String get adminStatusActive => 'Active';
+
+  @override
+  String get adminStatusSuspended => 'Suspended';
+
+  @override
+  String get adminUsersTitle => 'Users & roles';
+
+  @override
+  String get adminUsersSub => 'Search accounts, assign Admin, suspend';
+
+  @override
+  String get adminPatternsTitle => 'Exam patterns';
+
+  @override
+  String get adminPatternsSub => 'Verification status of every exam stage';
+
+  @override
+  String get adminPatternsHelp =>
+      'Only verified patterns with verified marking can run full-length mock tests. Patterns are updated in the backend research file.';
+
+  @override
+  String get adminActivityTitle => 'Admin activity';
+
+  @override
+  String get adminActivitySub => 'Role and account status changes';
+
+  @override
+  String get adminStudentPreview => 'Open student app';
+
+  @override
+  String get adminStudentPreviewSub =>
+      'Use the app as a student with this account';
+
+  @override
+  String get adminStatUsers => 'Registered users';
+
+  @override
+  String get adminStatActive => 'Active (30 days)';
+
+  @override
+  String get adminStatAdmins => 'Admins';
+
+  @override
+  String get adminStatSuspended => 'Suspended';
+
+  @override
+  String get adminStatExams => 'Exams';
+
+  @override
+  String get adminStatPatterns => 'Patterns ready / total';
+
+  @override
+  String get adminStatBankApproved => 'Approved questions';
+
+  @override
+  String get adminStatBankPending => 'Questions to review';
+
+  @override
+  String get adminStatMockAttempts => 'Full mocks completed / started';
+
+  @override
+  String get adminStatAiCalls => 'AI calls (24 h)';
+
+  @override
+  String get adminPermQuestions => 'Question bank';
+
+  @override
+  String get adminPermPapers => 'Mock papers';
+
+  @override
+  String get adminPermPatterns => 'Exam patterns';
+
+  @override
+  String get adminPermContent => 'Notes & revision';
+
+  @override
+  String get adminPermAnalytics => 'Analytics';
+
+  @override
+  String get adminPermUsers => 'View users';
+
+  @override
+  String get adminPermissionsTitle => 'Admin permissions';
+
+  @override
+  String get adminUserSearchHint => 'Name, email or mobile';
+
+  @override
+  String get adminFilterAll => 'All';
+
+  @override
+  String get adminNoUsers => 'No matching users';
+
+  @override
+  String adminUsersCount(int count) {
+    return '$count users';
+  }
+
+  @override
+  String get adminManageUser => 'Manage user';
+
+  @override
+  String get adminMakeAdmin => 'Make Admin…';
+
+  @override
+  String get adminEditPermissions => 'Edit permissions…';
+
+  @override
+  String get adminMakeSuper => 'Make Super Admin';
+
+  @override
+  String get adminRevoke => 'Revoke admin access';
+
+  @override
+  String get adminSuspend => 'Suspend account';
+
+  @override
+  String get adminReactivate => 'Reactivate account';
+
+  @override
+  String get adminConfirm => 'Confirm';
+
+  @override
+  String get adminSaved => 'Saved';
+
+  @override
+  String get adminErrLastSuper =>
+      'The last active Super Admin cannot be removed or suspended.';
+
+  @override
+  String get adminErrSelf => 'You cannot change your own role or status.';
+
+  @override
+  String get adminErrNoPermission =>
+      'You do not have permission for this action.';
+
+  @override
+  String get adminReasonNotVerified => 'Pattern under verification';
+
+  @override
+  String get adminReasonMarking => 'Marking scheme not verified';
+
+  @override
+  String get adminReasonNoSections => 'Sections or duration missing';
+
+  @override
+  String get adminReasonUnmapped => 'A section is not mapped to the syllabus';
+
+  @override
+  String get adminReasonNoPattern => 'No pattern researched yet';
+
+  @override
+  String get adminPatternReady => 'Ready for full-length mocks';
+
+  @override
+  String get adminPatternPending => 'Not available to students';
+
+  @override
+  String adminPatternFigures(int questions, String marks, int minutes) {
+    return '$questions questions · $marks marks · $minutes min';
+  }
+
+  @override
+  String adminVerifiedOn(String date) {
+    return 'Verified on $date';
+  }
+
+  @override
+  String get adminNoActivity => 'No admin activity yet';
+
+  @override
+  String adminBy(String name) {
+    return 'by $name';
+  }
 }

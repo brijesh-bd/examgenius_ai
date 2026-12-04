@@ -6391,6 +6391,408 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No attempt submitted yet.'**
   String get mockNoAttemptYet;
+
+  /// No description provided for @errorAccountSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'This account is suspended. Please contact support.'**
+  String get errorAccountSuspended;
+
+  /// No description provided for @previous.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get previous;
+
+  /// No description provided for @adminDashboardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin Dashboard'**
+  String get adminDashboardTitle;
+
+  /// No description provided for @adminEntrySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Users, roles, exam patterns and live statistics'**
+  String get adminEntrySub;
+
+  /// No description provided for @adminDeniedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Admins only'**
+  String get adminDeniedTitle;
+
+  /// No description provided for @adminDeniedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account does not have access to this page.'**
+  String get adminDeniedBody;
+
+  /// No description provided for @adminFullAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Full access'**
+  String get adminFullAccess;
+
+  /// No description provided for @adminOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get adminOverview;
+
+  /// No description provided for @adminManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage'**
+  String get adminManage;
+
+  /// No description provided for @adminRoleSuper.
+  ///
+  /// In en, this message translates to:
+  /// **'Super Admin'**
+  String get adminRoleSuper;
+
+  /// No description provided for @adminRoleAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get adminRoleAdmin;
+
+  /// No description provided for @adminRoleUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Student'**
+  String get adminRoleUser;
+
+  /// No description provided for @adminStatusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get adminStatusActive;
+
+  /// No description provided for @adminStatusSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspended'**
+  String get adminStatusSuspended;
+
+  /// No description provided for @adminUsersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Users & roles'**
+  String get adminUsersTitle;
+
+  /// No description provided for @adminUsersSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Search accounts, assign Admin, suspend'**
+  String get adminUsersSub;
+
+  /// No description provided for @adminPatternsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam patterns'**
+  String get adminPatternsTitle;
+
+  /// No description provided for @adminPatternsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification status of every exam stage'**
+  String get adminPatternsSub;
+
+  /// No description provided for @adminPatternsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Only verified patterns with verified marking can run full-length mock tests. Patterns are updated in the backend research file.'**
+  String get adminPatternsHelp;
+
+  /// No description provided for @adminActivityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin activity'**
+  String get adminActivityTitle;
+
+  /// No description provided for @adminActivitySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Role and account status changes'**
+  String get adminActivitySub;
+
+  /// No description provided for @adminStudentPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Open student app'**
+  String get adminStudentPreview;
+
+  /// No description provided for @adminStudentPreviewSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the app as a student with this account'**
+  String get adminStudentPreviewSub;
+
+  /// No description provided for @adminStatUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered users'**
+  String get adminStatUsers;
+
+  /// No description provided for @adminStatActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active (30 days)'**
+  String get adminStatActive;
+
+  /// No description provided for @adminStatAdmins.
+  ///
+  /// In en, this message translates to:
+  /// **'Admins'**
+  String get adminStatAdmins;
+
+  /// No description provided for @adminStatSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspended'**
+  String get adminStatSuspended;
+
+  /// No description provided for @adminStatExams.
+  ///
+  /// In en, this message translates to:
+  /// **'Exams'**
+  String get adminStatExams;
+
+  /// No description provided for @adminStatPatterns.
+  ///
+  /// In en, this message translates to:
+  /// **'Patterns ready / total'**
+  String get adminStatPatterns;
+
+  /// No description provided for @adminStatBankApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved questions'**
+  String get adminStatBankApproved;
+
+  /// No description provided for @adminStatBankPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions to review'**
+  String get adminStatBankPending;
+
+  /// No description provided for @adminStatMockAttempts.
+  ///
+  /// In en, this message translates to:
+  /// **'Full mocks completed / started'**
+  String get adminStatMockAttempts;
+
+  /// No description provided for @adminStatAiCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'AI calls (24 h)'**
+  String get adminStatAiCalls;
+
+  /// No description provided for @adminPermQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Question bank'**
+  String get adminPermQuestions;
+
+  /// No description provided for @adminPermPapers.
+  ///
+  /// In en, this message translates to:
+  /// **'Mock papers'**
+  String get adminPermPapers;
+
+  /// No description provided for @adminPermPatterns.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam patterns'**
+  String get adminPermPatterns;
+
+  /// No description provided for @adminPermContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes & revision'**
+  String get adminPermContent;
+
+  /// No description provided for @adminPermAnalytics.
+  ///
+  /// In en, this message translates to:
+  /// **'Analytics'**
+  String get adminPermAnalytics;
+
+  /// No description provided for @adminPermUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'View users'**
+  String get adminPermUsers;
+
+  /// No description provided for @adminPermissionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin permissions'**
+  String get adminPermissionsTitle;
+
+  /// No description provided for @adminUserSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, email or mobile'**
+  String get adminUserSearchHint;
+
+  /// No description provided for @adminFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get adminFilterAll;
+
+  /// No description provided for @adminNoUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching users'**
+  String get adminNoUsers;
+
+  /// No description provided for @adminUsersCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} users'**
+  String adminUsersCount(int count);
+
+  /// No description provided for @adminManageUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage user'**
+  String get adminManageUser;
+
+  /// No description provided for @adminMakeAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Make Admin…'**
+  String get adminMakeAdmin;
+
+  /// No description provided for @adminEditPermissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit permissions…'**
+  String get adminEditPermissions;
+
+  /// No description provided for @adminMakeSuper.
+  ///
+  /// In en, this message translates to:
+  /// **'Make Super Admin'**
+  String get adminMakeSuper;
+
+  /// No description provided for @adminRevoke.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke admin access'**
+  String get adminRevoke;
+
+  /// No description provided for @adminSuspend.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspend account'**
+  String get adminSuspend;
+
+  /// No description provided for @adminReactivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Reactivate account'**
+  String get adminReactivate;
+
+  /// No description provided for @adminConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get adminConfirm;
+
+  /// No description provided for @adminSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get adminSaved;
+
+  /// No description provided for @adminErrLastSuper.
+  ///
+  /// In en, this message translates to:
+  /// **'The last active Super Admin cannot be removed or suspended.'**
+  String get adminErrLastSuper;
+
+  /// No description provided for @adminErrSelf.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot change your own role or status.'**
+  String get adminErrSelf;
+
+  /// No description provided for @adminErrNoPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have permission for this action.'**
+  String get adminErrNoPermission;
+
+  /// No description provided for @adminReasonNotVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Pattern under verification'**
+  String get adminReasonNotVerified;
+
+  /// No description provided for @adminReasonMarking.
+  ///
+  /// In en, this message translates to:
+  /// **'Marking scheme not verified'**
+  String get adminReasonMarking;
+
+  /// No description provided for @adminReasonNoSections.
+  ///
+  /// In en, this message translates to:
+  /// **'Sections or duration missing'**
+  String get adminReasonNoSections;
+
+  /// No description provided for @adminReasonUnmapped.
+  ///
+  /// In en, this message translates to:
+  /// **'A section is not mapped to the syllabus'**
+  String get adminReasonUnmapped;
+
+  /// No description provided for @adminReasonNoPattern.
+  ///
+  /// In en, this message translates to:
+  /// **'No pattern researched yet'**
+  String get adminReasonNoPattern;
+
+  /// No description provided for @adminPatternReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready for full-length mocks'**
+  String get adminPatternReady;
+
+  /// No description provided for @adminPatternPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available to students'**
+  String get adminPatternPending;
+
+  /// No description provided for @adminPatternFigures.
+  ///
+  /// In en, this message translates to:
+  /// **'{questions} questions · {marks} marks · {minutes} min'**
+  String adminPatternFigures(int questions, String marks, int minutes);
+
+  /// No description provided for @adminVerifiedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified on {date}'**
+  String adminVerifiedOn(String date);
+
+  /// No description provided for @adminNoActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'No admin activity yet'**
+  String get adminNoActivity;
+
+  /// No description provided for @adminBy.
+  ///
+  /// In en, this message translates to:
+  /// **'by {name}'**
+  String adminBy(String name);
 }
 
 class _AppLocalizationsDelegate

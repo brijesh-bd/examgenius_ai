@@ -3626,4 +3626,218 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get mockNoAttemptYet => 'अभी कोई प्रयास सबमिट नहीं हुआ।';
+
+  @override
+  String get errorAccountSuspended =>
+      'यह खाता निलंबित है। कृपया सहायता से संपर्क करें।';
+
+  @override
+  String get previous => 'पिछला';
+
+  @override
+  String get adminDashboardTitle => 'एडमिन डैशबोर्ड';
+
+  @override
+  String get adminEntrySub =>
+      'उपयोगकर्ता, भूमिकाएँ, परीक्षा पैटर्न और लाइव आँकड़े';
+
+  @override
+  String get adminDeniedTitle => 'केवल एडमिन';
+
+  @override
+  String get adminDeniedBody => 'आपके खाते को इस पेज की अनुमति नहीं है।';
+
+  @override
+  String get adminFullAccess => 'पूर्ण अनुमति';
+
+  @override
+  String get adminOverview => 'अवलोकन';
+
+  @override
+  String get adminManage => 'प्रबंधन';
+
+  @override
+  String get adminRoleSuper => 'सुपर एडमिन';
+
+  @override
+  String get adminRoleAdmin => 'एडमिन';
+
+  @override
+  String get adminRoleUser => 'छात्र';
+
+  @override
+  String get adminStatusActive => 'सक्रिय';
+
+  @override
+  String get adminStatusSuspended => 'निलंबित';
+
+  @override
+  String get adminUsersTitle => 'उपयोगकर्ता और भूमिकाएँ';
+
+  @override
+  String get adminUsersSub => 'खाते खोजें, एडमिन बनाएँ, निलंबित करें';
+
+  @override
+  String get adminPatternsTitle => 'परीक्षा पैटर्न';
+
+  @override
+  String get adminPatternsSub => 'हर परीक्षा चरण की सत्यापन स्थिति';
+
+  @override
+  String get adminPatternsHelp =>
+      'केवल सत्यापित पैटर्न और सत्यापित अंकन वाले चरणों पर ही फुल-लेंथ मॉक टेस्ट चलते हैं। पैटर्न बैकएंड रिसर्च फ़ाइल में अपडेट होते हैं।';
+
+  @override
+  String get adminActivityTitle => 'एडमिन गतिविधि';
+
+  @override
+  String get adminActivitySub => 'भूमिका और खाता स्थिति में बदलाव';
+
+  @override
+  String get adminStudentPreview => 'छात्र ऐप खोलें';
+
+  @override
+  String get adminStudentPreviewSub =>
+      'इसी खाते से छात्र के रूप में ऐप उपयोग करें';
+
+  @override
+  String get adminStatUsers => 'पंजीकृत उपयोगकर्ता';
+
+  @override
+  String get adminStatActive => 'सक्रिय (30 दिन)';
+
+  @override
+  String get adminStatAdmins => 'एडमिन';
+
+  @override
+  String get adminStatSuspended => 'निलंबित';
+
+  @override
+  String get adminStatExams => 'परीक्षाएँ';
+
+  @override
+  String get adminStatPatterns => 'तैयार / कुल पैटर्न';
+
+  @override
+  String get adminStatBankApproved => 'स्वीकृत प्रश्न';
+
+  @override
+  String get adminStatBankPending => 'समीक्षा हेतु प्रश्न';
+
+  @override
+  String get adminStatMockAttempts => 'पूर्ण मॉक पूरे / शुरू';
+
+  @override
+  String get adminStatAiCalls => 'AI कॉल (24 घंटे)';
+
+  @override
+  String get adminPermQuestions => 'प्रश्न बैंक';
+
+  @override
+  String get adminPermPapers => 'मॉक पेपर';
+
+  @override
+  String get adminPermPatterns => 'परीक्षा पैटर्न';
+
+  @override
+  String get adminPermContent => 'नोट्स और रिवीजन';
+
+  @override
+  String get adminPermAnalytics => 'विश्लेषण';
+
+  @override
+  String get adminPermUsers => 'उपयोगकर्ता देखें';
+
+  @override
+  String get adminPermissionsTitle => 'एडमिन अनुमतियाँ';
+
+  @override
+  String get adminUserSearchHint => 'नाम, ईमेल या मोबाइल';
+
+  @override
+  String get adminFilterAll => 'सभी';
+
+  @override
+  String get adminNoUsers => 'कोई उपयोगकर्ता नहीं मिला';
+
+  @override
+  String adminUsersCount(int count) {
+    return '$count उपयोगकर्ता';
+  }
+
+  @override
+  String get adminManageUser => 'उपयोगकर्ता प्रबंधित करें';
+
+  @override
+  String get adminMakeAdmin => 'एडमिन बनाएँ…';
+
+  @override
+  String get adminEditPermissions => 'अनुमतियाँ बदलें…';
+
+  @override
+  String get adminMakeSuper => 'सुपर एडमिन बनाएँ';
+
+  @override
+  String get adminRevoke => 'एडमिन अनुमति हटाएँ';
+
+  @override
+  String get adminSuspend => 'खाता निलंबित करें';
+
+  @override
+  String get adminReactivate => 'खाता फिर सक्रिय करें';
+
+  @override
+  String get adminConfirm => 'पुष्टि करें';
+
+  @override
+  String get adminSaved => 'सहेजा गया';
+
+  @override
+  String get adminErrLastSuper =>
+      'अंतिम सक्रिय सुपर एडमिन को हटाया या निलंबित नहीं किया जा सकता।';
+
+  @override
+  String get adminErrSelf => 'आप अपनी भूमिका या स्थिति नहीं बदल सकते।';
+
+  @override
+  String get adminErrNoPermission => 'इस कार्य की अनुमति आपके पास नहीं है।';
+
+  @override
+  String get adminReasonNotVerified => 'पैटर्न सत्यापन में है';
+
+  @override
+  String get adminReasonMarking => 'अंकन योजना सत्यापित नहीं';
+
+  @override
+  String get adminReasonNoSections => 'अनुभाग या अवधि नहीं';
+
+  @override
+  String get adminReasonUnmapped => 'एक अनुभाग पाठ्यक्रम से नहीं जुड़ा';
+
+  @override
+  String get adminReasonNoPattern => 'अभी कोई पैटर्न शोधित नहीं';
+
+  @override
+  String get adminPatternReady => 'फुल-लेंथ मॉक के लिए तैयार';
+
+  @override
+  String get adminPatternPending => 'छात्रों के लिए उपलब्ध नहीं';
+
+  @override
+  String adminPatternFigures(int questions, String marks, int minutes) {
+    return '$questions प्रश्न · $marks अंक · $minutes मिनट';
+  }
+
+  @override
+  String adminVerifiedOn(String date) {
+    return '$date को सत्यापित';
+  }
+
+  @override
+  String get adminNoActivity => 'अभी कोई एडमिन गतिविधि नहीं';
+
+  @override
+  String adminBy(String name) {
+    return '$name द्वारा';
+  }
 }

@@ -94,6 +94,9 @@ class ApiAuthRepository implements AuthRepository {
 
   AuthFailure _toFailure(ApiException e) {
     if (e.isNetwork) return const AuthFailure(AuthFailureKind.network);
+    if (e.code == 'ACCOUNT_SUSPENDED') {
+      return const AuthFailure(AuthFailureKind.suspended);
+    }
     if (e.statusCode == 401) {
       return const AuthFailure(AuthFailureKind.invalidCredentials);
     }

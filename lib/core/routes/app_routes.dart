@@ -71,6 +71,12 @@ abstract final class AppRoutes {
   static const mockTests = '/mock';
   static const currentAffairs = '/current-affairs';
   static const syllabusAudit = '/admin/syllabus-audit';
+
+  /// Admin console (role checked on the server; see AdminGate).
+  static const adminDashboard = '/admin';
+  static const adminUsers = '/admin/users';
+  static const adminPatterns = '/admin/patterns';
+  static const adminActivity = '/admin/activity';
   static const mockSetup = '/mock/setup';
   static const mockTest = '/mock/test';
 
