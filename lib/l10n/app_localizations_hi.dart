@@ -4121,4 +4121,8 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get paperSave => 'सहेजें';
+
+  @override
+  String get mockPaperUnavailable =>
+      'यह मॉक टेस्ट अब उपलब्ध नहीं है। सूची ताज़ा कर दी गई है।';
 }

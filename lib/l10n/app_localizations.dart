@@ -7279,6 +7279,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save'**
   String get paperSave;
+
+  /// No description provided for @mockPaperUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This mock test is no longer available. The list has been refreshed.'**
+  String get mockPaperUnavailable;
 }
 
 class _AppLocalizationsDelegate

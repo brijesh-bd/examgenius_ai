@@ -21,6 +21,9 @@ class MockMockTestRepository implements MockTestRepository {
   /// Paper id sent with each full-length start (null = on-the-fly).
   final List<String?> startedPapers = [];
 
+  /// Papers an admin unpublished after the list was loaded (start → PAPER_UNAVAILABLE).
+  final Set<String> unpublishedPapers = {};
+
   final Duration latency;
 
   /// Full-length pattern with official section timers (10 min per section).
@@ -229,6 +232,13 @@ class MockMockTestRepository implements MockTestRepository {
   @override
   Future<PracticeSession> start(MockStartRequest r) async {
     await Future<void>.delayed(latency);
+    if (unpublishedPapers.contains(r.paperId)) {
+      throw const ApiException(
+        'This mock test is not available any more.',
+        statusCode: 404,
+        code: 'PAPER_UNAVAILABLE',
+      );
+    }
     final dash = await dashboard(r.examId, r.language);
     int available;
     int count;

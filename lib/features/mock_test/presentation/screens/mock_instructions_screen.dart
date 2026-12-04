@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/network/api_client.dart';
 import '../../../../core/routes/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/utils/l10n_ext.dart';
 import '../../../../core/widgets/app_widgets.dart';
+import '../../../library/presentation/providers/library_providers.dart';
 import '../../../practice_test/domain/practice_models.dart';
 import '../../domain/mock_test_models.dart';
 import '../providers/mock_setup_controller.dart';
@@ -84,7 +86,11 @@ class _MockInstructionsScreenState
     if (s != null) {
       context.pushReplacement(AppRoutes.mockExam, extra: s);
     } else if (ref.read(mockStartProvider).error case final e?) {
+      final gone = e is ApiException && e.code == 'PAPER_UNAVAILABLE';
+      // The paper was unpublished meanwhile: reload the list and go back to it.
+      if (gone) ref.read(libraryRevisionProvider.notifier).bump();
       await showMockStartError(context, e, allowPartial: false);
+      if (gone && mounted) context.pop();
     }
   }
 

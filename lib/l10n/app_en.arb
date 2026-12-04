@@ -2096,5 +2096,6 @@
   "paperAllowAiSub": "Write questions with AI only when the bank is short",
   "paperAutoPublish": "Auto-publish clean papers",
   "paperAutoPublishSub": "Off by default. Turn on only after enough reviewed papers.",
-  "paperSave": "Save"
+  "paperSave": "Save",
+  "mockPaperUnavailable": "This mock test is no longer available. The list has been refreshed."
 }

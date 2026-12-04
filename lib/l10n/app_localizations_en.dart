@@ -4133,4 +4133,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paperSave => 'Save';
+
+  @override
+  String get mockPaperUnavailable =>
+      'This mock test is no longer available. The list has been refreshed.';
 }

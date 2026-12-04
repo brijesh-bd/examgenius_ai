@@ -100,11 +100,13 @@ Future<bool> showMockStartError(
     ..showSnackBar(
       SnackBar(
         behavior: SnackBarBehavior.floating,
-        content: Text(
-          error is ApiException && error.code == 'PATTERN_UNAVAILABLE'
-              ? l10n.mockPatternUnverified
-              : apiErrorText(l10n, error),
-        ),
+        content: Text(switch (error) {
+          ApiException(code: 'PATTERN_UNAVAILABLE') =>
+            l10n.mockPatternUnverified,
+          // Unpublished or replaced by an admin since the list was loaded.
+          ApiException(code: 'PAPER_UNAVAILABLE') => l10n.mockPaperUnavailable,
+          _ => apiErrorText(l10n, error),
+        }),
       ),
     );
   return false;

@@ -518,6 +518,50 @@ void main() {
       },
     );
 
+    testWidgets(
+      'paper unpublished after the list loaded: clear message, back to the list, no attempt',
+      (tester) async {
+        final repo = MockMockTestRepository();
+        await pumpAt(tester, _FakePractice(), repo: repo);
+        repo.unpublishedPapers.add('paper_1');
+        final start = find.byKey(const ValueKey('mock-paper-start-paper_1'));
+        await tester.scrollUntilVisible(
+          start,
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.tap(start);
+        await tester.pumpAndSettle();
+        final startBtn = find.byKey(const ValueKey('mock-start'));
+        await tester.scrollUntilVisible(
+          startBtn,
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
+        final ack = find.byKey(const ValueKey('mock-ack'));
+        await tester.ensureVisible(ack);
+        await tester.pumpAndSettle();
+        await tester.tap(ack);
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(startBtn);
+        await tester.pumpAndSettle();
+        await tester.tap(startBtn);
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const ValueKey('mock-start-yes')));
+        await tester.pump(const Duration(milliseconds: 500));
+        await tester.pumpAndSettle();
+        expect(
+          find.text(
+            'This mock test is no longer available. The list has been refreshed.',
+          ),
+          findsOneWidget,
+        );
+        expect(find.text('Exam instructions'), findsNothing);
+        expect(repo.started, isEmpty);
+        expect(tester.takeException(), isNull);
+      },
+    );
+
     test('paper attempt status parses every server state', () {
       MockPaper p(String? s) => MockPaper.fromJson({
         'id': 'x',
