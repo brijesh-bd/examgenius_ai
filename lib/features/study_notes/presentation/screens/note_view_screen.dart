@@ -85,12 +85,19 @@ typedef NoteSec = ({
 /// Sections of a note, built from its content. [note] is null for a note
 /// still being written (streaming): parts that need the saved note
 /// ("What to Study Next" links) are left out until it is saved.
+///
+/// [reuse] (live notes): explanation sections that did not change get the
+/// SAME widget instance as last time, so Flutter skips rebuilding them when a
+/// new block arrives — only new or growing sections are built.
 List<NoteSec> noteSections(
   AppLocalizations l10n,
   NoteContent c, {
   StudyNote? note,
+  Map<String, Widget>? reuse,
 }) {
   final out = <NoteSec>[];
+  Widget once(String key, Widget Function() build) =>
+      reuse == null ? build() : (reuse[key] ??= build());
   void add(
     String id,
     String title,
@@ -120,20 +127,23 @@ List<NoteSec> noteSections(
   ]);
   add('detailed', l10n.nDetailed, Icons.menu_book_rounded, AppColors.primary, [
     for (final p in c.explanation)
-      Padding(
-        padding: const EdgeInsets.only(bottom: AppSpacing.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (p.heading.isNotEmpty)
-              NoteLevelHeading(p.heading, level: p.level),
-            NoteText(p.body),
-            // Figures of this section, right where the text explains them.
-            if (p.visuals.isNotEmpty) ...[
-              const SizedBox(height: AppSpacing.sm),
-              for (final v in p.visuals) NoteVisualView(v),
+      once(
+        'exp|${p.level}|${p.heading}|${p.visuals.length}|${p.body}',
+        () => Padding(
+          padding: const EdgeInsets.only(bottom: AppSpacing.md),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (p.heading.isNotEmpty)
+                NoteLevelHeading(p.heading, level: p.level),
+              NoteText(p.body),
+              // Figures of this section, right where the text explains them.
+              if (p.visuals.isNotEmpty) ...[
+                const SizedBox(height: AppSpacing.sm),
+                for (final v in p.visuals) NoteVisualView(v),
+              ],
             ],
-          ],
+          ),
         ),
       ),
   ]);

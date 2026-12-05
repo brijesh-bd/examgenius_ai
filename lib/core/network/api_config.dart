@@ -27,6 +27,12 @@ const Duration kGenerateTimeout = Duration(minutes: 3);
 /// request key), so nothing is generated or saved twice.
 const Duration kNotesTimeout = Duration(minutes: 6);
 
+/// Overall cap of one streamed notes generation in the app. The server stops
+/// the AI at its own deadline (AI_STREAM_DEADLINE_MS, 8 min by default) and
+/// then still saves, so the app waits a little longer than that; pings alone
+/// never keep the spinner running past this.
+const Duration kNotesStreamMaxDuration = Duration(minutes: 10);
+
 /// true → in-app mock repositories (no server). Used automatically by
 /// `flutter test`, or on demand with `--dart-define=USE_MOCK_BACKEND=true`.
 final useMockBackendProvider = Provider<bool>((ref) {

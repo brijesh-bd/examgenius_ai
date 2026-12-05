@@ -2279,6 +2279,65 @@ class AppLocalizationsEn extends AppLocalizations {
       'AI Study Notes are not available on this server yet.';
 
   @override
+  String get errorAiAuthFailed =>
+      'AI service authentication failed. This is a server setup problem — please contact the administrator. Trying again will not help.';
+
+  @override
+  String get errorAiBadRequest =>
+      'The AI service rejected this request. Nothing was saved. Please contact support if it keeps happening.';
+
+  @override
+  String get errorAiModelMissing =>
+      'The AI model set on the server is not available. Please contact the administrator.';
+
+  @override
+  String get errorAiProvider =>
+      'The AI service had a temporary internal error. Nothing was saved — please try again in a minute.';
+
+  @override
+  String get errorAiGateway =>
+      'The AI service could not be reached in time (gateway error). This is temporary — nothing was saved, please try again.';
+
+  @override
+  String get errorAiInterrupted =>
+      'The AI stopped in the middle of writing. The incomplete notes were not saved — please try again.';
+
+  @override
+  String get errorAiDeclined =>
+      'The AI declined to write about this request. Trying the same topic again will not help — please choose another topic.';
+
+  @override
+  String get errorAiInvalid =>
+      'The AI returned an invalid response. The incomplete content was not saved or marked as completed — please try again.';
+
+  @override
+  String get errorAiEmpty =>
+      'The AI returned an empty response. Nothing was saved — please try again.';
+
+  @override
+  String get errorNotesSaveFailed =>
+      'Your notes were generated, but saving them failed. Tap Retry to save them — no new AI generation is needed.';
+
+  @override
+  String get errorNotesSaveFailedLost =>
+      'Your notes were generated, but saving them failed, so they could not be kept. Please try again.';
+
+  @override
+  String get errorStreamTimeout =>
+      'This is taking much longer than expected, so the app stopped waiting. If the notes finish on the server they will be in your Library — tap Retry to check.';
+
+  @override
+  String get errorBadStreamEvent =>
+      'The server sent an update the app could not read. Nothing on screen was saved — please try again.';
+
+  @override
+  String get errorStreamDropped =>
+      'Connection interrupted. The server keeps writing your notes and saves them — tap Retry to continue. Nothing is generated twice.';
+
+  @override
+  String get errorFallbackTried => 'A backup AI model was also tried.';
+
+  @override
   String get genStageChecking => 'Checking your saved notes…';
 
   @override

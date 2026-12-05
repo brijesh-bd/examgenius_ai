@@ -62,7 +62,7 @@ class ApiStudyNotesRepository implements StudyNotesRepository {
       // Completed blocks as they are written (an older server ignores it and
       // keeps sending `partial`, which is still handled below).
       'protocol': 2,
-    });
+    }, maxDuration: kNotesStreamMaxDuration);
     await for (final e in events) {
       switch (e.name) {
         case 'block':
@@ -95,10 +95,13 @@ class ApiStudyNotesRepository implements StudyNotesRepository {
           );
           return;
         case 'error':
+          // details: retryable, stage, fallbackTried, saved, generated,
+          // cached (what the server knows about the failure).
           throw ApiException(
             e.data['error'] as String? ?? 'Notes were not generated',
             statusCode: 502,
             code: e.data['code'] as String?,
+            details: e.data,
           );
       }
     }

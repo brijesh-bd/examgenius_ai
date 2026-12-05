@@ -1,10 +1,14 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'api_config.dart';
+import 'sse_parser.dart';
 import 'token_store.dart';
+
+export 'sse_parser.dart' show SseEvent;
 
 /// Failure from the backend, with the server's message when it sent one.
 class ApiException implements Exception {
@@ -32,13 +36,12 @@ class ApiException implements Exception {
   String toString() => message;
 }
 
-/// One Server-Sent Event: its name and JSON data.
-class SseEvent {
-  const SseEvent(this.name, this.data);
+/// Codes the app itself gives a stream failure (no server code available).
+const kStreamTimeoutCode = 'STREAM_TIMEOUT';
+const kBadStreamEventCode = 'BAD_STREAM_EVENT';
 
-  final String name;
-  final Map<String, dynamic> data;
-}
+/// The stream had started and then the connection broke (network, idle).
+const kStreamDroppedCode = 'STREAM_DROPPED';
 
 /// Thin wrapper over Dio: base URL, bearer token, JSON, error mapping.
 class ApiClient {
@@ -81,67 +84,82 @@ class ApiClient {
   Future<void> delete(String path) => _send('DELETE', path);
 
   /// POSTs and reads a Server-Sent Events response: one [SseEvent] per
-  /// `event:`/`data:` block, as it arrives. A non-stream reply (e.g. a 400
-  /// JSON error before streaming starts) becomes an [ApiException]; a
-  /// dropped connection ends the stream with a network [ApiException].
+  /// event block, as it arrives (see [decodeSse]).
+  /// - A non-stream reply (e.g. a 400 JSON error before streaming starts)
+  ///   becomes an [ApiException] with the server's code.
+  /// - A dropped connection or silence longer than [idleTimeout] (the server
+  ///   pings every 15 s) → a network [ApiException] (resumable).
+  /// - An unreadable event → [kBadStreamEventCode] (NOT a network error).
+  /// - Longer than [maxDuration] in total → [kStreamTimeoutCode], even while
+  ///   pings keep arriving, so a spinner can never run forever.
+  /// - When the listener cancels (screen closed), the HTTP request is
+  ///   cancelled at once instead of staying open until the next event.
   Stream<SseEvent> postSse(
     String path,
     Object? body, {
     Duration idleTimeout = const Duration(seconds: 60),
+    Duration? maxDuration,
   }) async* {
     final token = _tokens.token;
-    final Response<ResponseBody> res;
+    final cancel = CancelToken();
+    var timedOut = false;
+    final deadline = maxDuration == null
+        ? null
+        : Timer(maxDuration, () {
+            timedOut = true;
+            cancel.cancel('overall time limit');
+          });
+    const tooLong = ApiException(
+      'The server took too long to finish',
+      code: kStreamTimeoutCode,
+    );
+    var completed = false;
     try {
-      res = await _dio.post<ResponseBody>(
-        path,
-        data: body,
-        options: Options(
-          responseType: ResponseType.stream,
-          // The server pings every 15 s; silence for longer = a dead link.
-          receiveTimeout: idleTimeout,
-          headers: {
-            'accept': 'text/event-stream',
-            if (token != null) 'Authorization': 'Bearer $token',
-          },
-        ),
-      );
-    } on DioException catch (e) {
-      throw await _streamError(e, token);
-    }
-    final lines = res.data!.stream
-        .cast<List<int>>()
-        .transform(utf8.decoder)
-        .transform(const LineSplitter());
-    String? event;
-    final data = StringBuffer();
-    try {
-      await for (final line in lines) {
-        if (line.isEmpty) {
-          if (event != null) {
-            final text = data.toString();
-            yield SseEvent(
-              event,
-              text.isEmpty
-                  ? const {}
-                  : jsonDecode(text) as Map<String, dynamic>,
-            );
-          }
-          event = null;
-          data.clear();
-        } else if (line.startsWith('event:')) {
-          event = line.substring(6).trim();
-        } else if (line.startsWith('data:')) {
-          data.write(line.substring(5).trim());
-        } // ':' comments are keep-alive pings
+      final Response<ResponseBody> res;
+      try {
+        res = await _dio.post<ResponseBody>(
+          path,
+          data: body,
+          cancelToken: cancel,
+          options: Options(
+            responseType: ResponseType.stream,
+            receiveTimeout: idleTimeout,
+            headers: {
+              'accept': 'text/event-stream',
+              if (token != null) 'Authorization': 'Bearer $token',
+            },
+          ),
+        );
+      } on DioException catch (e) {
+        if (timedOut) throw tooLong;
+        throw await _streamError(e, token);
       }
-    } on DioException catch (e) {
-      throw await _streamError(e, token);
-    } on Object catch (e) {
-      if (e is ApiException) rethrow;
-      throw const ApiException(
-        'Connection to the server was lost',
-        isNetwork: true,
-      );
+      try {
+        await for (final e in decodeSse(res.data!.stream.cast<List<int>>())) {
+          yield e;
+        }
+        completed = true;
+      } on SseFormatException catch (e) {
+        throw ApiException(
+          e.toString(),
+          statusCode: 502,
+          code: kBadStreamEventCode,
+        );
+      } on ApiException {
+        rethrow;
+      } on Object {
+        // Broken after the stream started (network loss, idle timeout).
+        if (timedOut) throw tooLong;
+        throw const ApiException(
+          'Connection to the server was lost',
+          isNetwork: true,
+          code: kStreamDroppedCode,
+        );
+      }
+    } finally {
+      deadline?.cancel();
+      // Listener gone early (screen closed) or failed: close the connection.
+      if (!completed && !cancel.isCancelled) cancel.cancel('closed');
     }
   }
 

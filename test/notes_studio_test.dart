@@ -78,6 +78,26 @@ class _Scripted extends MockStudyNotesRepository {
   }
 }
 
+/// Streams "generating" and then stays open; records when the app cancels.
+class _Endless extends MockStudyNotesRepository {
+  _Endless() : super(latency: Duration.zero);
+
+  bool cancelled = false;
+
+  @override
+  Stream<NotesStreamEvent> generateStream(
+    NotesRequest request, {
+    bool regenerate = false,
+  }) {
+    late final StreamController<NotesStreamEvent> c;
+    c = StreamController<NotesStreamEvent>(
+      onListen: () => c.add(const NotesStatus(NotesStage.generating)),
+      onCancel: () => cancelled = true,
+    );
+    return c.stream;
+  }
+}
+
 Map<String, dynamic> _section(int i, {bool diagram = false}) => {
   'level': i == 0 ? 1 : 2,
   'heading': 'Live section $i',
@@ -391,6 +411,22 @@ void main() {
     await tester.pumpAndSettle();
     expect(repo.saved, hasLength(1));
     await tester.pump(const Duration(seconds: 5)); // snackbar timer
+  });
+
+  testWidgets('closing the screen while notes are generating cancels the '
+      'stream at once (no open connection left behind)', (tester) async {
+    final repo = _Endless();
+    await _pump(tester, repo);
+    await _pickPercentage(tester);
+    await tester.tap(find.text('Generate complete notes'));
+    await tester.pump();
+    await tester.pump();
+    expect(find.byKey(const Key('generationStage')), findsOneWidget);
+    expect(repo.cancelled, isFalse);
+    // The whole screen (and its providers) goes away.
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump();
+    expect(repo.cancelled, isTrue);
   });
 
   testWidgets('overloaded AI: specific message, selection kept, retry works', (

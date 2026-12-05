@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/network/api_client.dart';
 import '../../../../core/network/api_error_text.dart';
 import '../../../../core/routes/app_routes.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -642,6 +643,15 @@ class _GenerationError extends StatelessWidget {
   /// Partial notes are still on screen; Retry resumes (same request key).
   final bool partialKept;
 
+  String? _footer(AppLocalizations l10n) {
+    final code = error is ApiException ? (error as ApiException).code : null;
+    if (code == kStreamTimeoutCode || code == 'NOTES_SAVE_FAILED') return null;
+    if (code == kStreamDroppedCode) {
+      return partialKept ? l10n.genPartialKept : null;
+    }
+    return l10n.genNothingSaved;
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -666,10 +676,17 @@ class _GenerationError extends StatelessWidget {
             apiErrorText(l10n, error),
             style: AppTextStyles.body.copyWith(color: scheme.onErrorContainer),
           ),
-          Text(
-            partialKept ? l10n.genPartialKept : l10n.genNothingSaved,
-            style: AppTextStyles.tiny.copyWith(color: scheme.onErrorContainer),
-          ),
+          // The footer must match what really happened: after a dropped or
+          // too-long stream the server keeps going and saves (the message
+          // says so), and a failed save says it itself; only a resumable
+          // drop "continues"; any other failure saved nothing.
+          if (_footer(l10n) case final f?)
+            Text(
+              f,
+              style: AppTextStyles.tiny.copyWith(
+                color: scheme.onErrorContainer,
+              ),
+            ),
         ],
       ),
     );
@@ -808,7 +825,12 @@ class _LiveNotesState extends State<_LiveNotes> {
   final _scroll = ScrollController();
   bool _newBelow = false;
 
-  int _count(NoteContent? c) => c == null ? 0 : c.explanation.length;
+  /// Unchanged sections keep their widget (see noteSections `reuse`).
+  final _reuse = <String, Widget>{};
+
+  /// Parts on the page last time: sections + explanation sub-sections, so a
+  /// new concept list, table or example also offers the "new section" button.
+  int _units = 0;
 
   bool get _nearBottom =>
       !_scroll.hasClients || _scroll.position.extentAfter < 120;
@@ -822,14 +844,6 @@ class _LiveNotesState extends State<_LiveNotes> {
   }
 
   @override
-  void didUpdateWidget(_LiveNotes old) {
-    super.didUpdateWidget(old);
-    if (_count(widget.content) > _count(old.content) && !_nearBottom) {
-      _newBelow = true;
-    }
-  }
-
-  @override
   void dispose() {
     _scroll.dispose();
     super.dispose();
@@ -840,9 +854,16 @@ class _LiveNotesState extends State<_LiveNotes> {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final content = widget.content;
+    // A replaced note (server reset) must not keep stale widgets around.
+    if (content == null || _reuse.length > 300) _reuse.clear();
     final sections = content == null
         ? const <NoteSec>[]
-        : noteSections(l10n, content);
+        : noteSections(l10n, content, reuse: _reuse);
+    final units = sections.length + (content?.explanation.length ?? 0);
+    // New parts while the student reads further up: offer a jump, never
+    // scroll for them.
+    if (units > _units && _units > 0 && !_nearBottom) _newBelow = true;
+    _units = units;
     // Same continuous page as the saved note, filled in as it is written.
     return Stack(
       children: [

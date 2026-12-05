@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../localization/settings_providers.dart';
@@ -171,8 +173,21 @@ class NotesStudioController extends Notifier<NotesStudio> {
   /// failure or timeout reuses the idempotency key (never a duplicate note).
   NotesRequest? _pending;
 
+  /// The running notes stream. Cancelled as soon as the screen goes away, so
+  /// the HTTP connection closes at once (the server still finishes and saves
+  /// the note; reopening with the same request returns it).
+  StreamIterator<NotesStreamEvent>? _events;
+
   @override
-  NotesStudio build() => NotesStudio(
+  NotesStudio build() {
+    ref.onDispose(() {
+      _events?.cancel();
+      _events = null;
+    });
+    return _initial();
+  }
+
+  NotesStudio _initial() => NotesStudio(
     categoryId: args.categoryId,
     examId: args.examId,
     subjectId: args.subjectId,
@@ -305,12 +320,13 @@ class NotesStudioController extends Notifier<NotesStudio> {
     // One automatic resume after a dropped connection: same request key, so
     // the server returns the saved note or rejoins (never a second AI call).
     for (var attempt = 0; ; attempt++) {
+      final events = _events = StreamIterator(
+        repo.generateStream(request, regenerate: regenerate && attempt == 0),
+      );
       try {
-        await for (final e in repo.generateStream(
-          request,
-          regenerate: regenerate && attempt == 0,
-        )) {
+        while (await events.moveNext()) {
           if (!ref.mounted) break;
+          final e = events.current;
           switch (e) {
             case NotesStatus(:final stage, :final joined):
               state = state.copyWith(
@@ -341,18 +357,23 @@ class NotesStudioController extends Notifier<NotesStudio> {
         if (!ref.mounted) return null;
         throw const ApiException('Connection lost', isNetwork: true);
       } catch (e) {
+        if (!ref.mounted) return null; // screen closed: nothing to show
         final dropped = e is ApiException && e.isNetwork;
-        if (dropped && attempt == 0 && ref.mounted) continue;
-        if (ref.mounted) {
-          // The partial notes stay visible; Retry resumes with the same key.
-          state = state.copyWith(
-            generating: false,
-            startedAt: () => null,
-            stage: () => null,
-            error: () => e,
-          );
-        }
+        if (dropped && attempt == 0) continue;
+        // The partial notes stay visible; Retry resumes with the same key.
+        state = state.copyWith(
+          generating: false,
+          startedAt: () => null,
+          stage: () => null,
+          error: () => e,
+        );
         return null;
+      } finally {
+        // Every exit closes this attempt's stream (and its HTTP connection).
+        // Not awaited: after a stream error the cancel future may never
+        // complete, and nothing here depends on it.
+        unawaited(events.cancel());
+        if (identical(_events, events)) _events = null;
       }
     }
   }

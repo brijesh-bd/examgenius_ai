@@ -158,6 +158,25 @@ List<String> _cells(String line) {
 bool _isTableSep(String line) =>
     RegExp(r'^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$').hasMatch(line);
 
+/// Parsed blocks of recently shown texts. While notes stream in, every new
+/// block rebuilds the page; without this, every section already on screen
+/// would be parsed again each time. Texts are immutable values, so the same
+/// text always gives the same blocks. Small LRU (oldest dropped first).
+final _parsedCache = <String, List<MdBlock>>{};
+const _kParsedCacheSize = 400;
+
+/// [parseNoteMarkdown] with a cache for rendering (results are read-only).
+List<MdBlock> parseNoteMarkdownCached(String source) {
+  final hit = _parsedCache.remove(source);
+  if (hit != null) return _parsedCache[source] = hit; // most recent last
+  final blocks = List<MdBlock>.unmodifiable(parseNoteMarkdown(source));
+  _parsedCache[source] = blocks;
+  if (_parsedCache.length > _kParsedCacheSize) {
+    _parsedCache.remove(_parsedCache.keys.first);
+  }
+  return blocks;
+}
+
 List<MdBlock> parseNoteMarkdown(String source) {
   final lines = tidyNoteText(source).split('\n');
   final out = <MdBlock>[];
@@ -330,7 +349,7 @@ class NoteMarkdown extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final body = theme.textTheme.bodyLarge?.copyWith(height: 1.6);
-    final blocks = parseNoteMarkdown(text);
+    final blocks = parseNoteMarkdownCached(text);
     final children = <Widget>[];
     for (final (i, b) in blocks.indexed) {
       final gap = i == 0 ? 0.0 : AppSpacing.sm;
