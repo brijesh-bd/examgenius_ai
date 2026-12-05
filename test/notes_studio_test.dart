@@ -50,6 +50,70 @@ class _Gated extends MockStudyNotesRepository {
   }
 }
 
+/// Protocol 2 script: each stream call plays its list — events are yielded,
+/// a Future is awaited (a gate the test opens), an Object is thrown.
+class _Scripted extends MockStudyNotesRepository {
+  _Scripted(this.scripts) : super(latency: Duration.zero);
+
+  final List<List<Object>> scripts;
+  int calls = 0;
+
+  @override
+  Stream<NotesStreamEvent> generateStream(
+    NotesRequest request, {
+    bool regenerate = false,
+  }) async* {
+    final script = scripts[calls++];
+    for (final step in script) {
+      if (step is NotesStreamEvent) {
+        yield step;
+      } else if (step is Future) {
+        await step;
+      } else if (step == #done) {
+        yield NotesDone(await generate(request), 'ai');
+      } else {
+        throw step;
+      }
+    }
+  }
+}
+
+Map<String, dynamic> _section(int i, {bool diagram = false}) => {
+  'level': i == 0 ? 1 : 2,
+  'heading': 'Live section $i',
+  'body': List.filled(
+    6,
+    'Sentence $i explains the process in some detail.',
+  ).join(' '),
+  if (diagram)
+    'visuals': [
+      {
+        'kind': 'diagram',
+        'v': 2,
+        'title': 'Figure: States',
+        'nodes': [
+          {'id': 'ready', 'label': 'Ready'},
+          {'id': 'running', 'label': 'Running'},
+        ],
+        'edges': [
+          {'from': 'ready', 'to': 'running', 'label': 'Dispatch'},
+          {'from': 'running', 'to': 'ready', 'label': 'Interrupt'},
+        ],
+      },
+    ],
+};
+
+ScrollPosition _liveScroll(WidgetTester tester) => tester
+    .state<ScrollableState>(
+      find
+          .descendant(
+            of: find.byKey(const Key('noteDocument')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    )
+    .position;
+
 Future<void> _pump(WidgetTester tester, MockStudyNotesRepository repo) async {
   tester.view.physicalSize = const Size(400, 900) * 3;
   tester.view.devicePixelRatio = 3;
@@ -162,6 +226,117 @@ void main() {
       tester.widget<Text>(find.byKey(const Key('generationStage'))).data,
       'Writing your notes · 1 parts so far',
     );
+    gate.complete();
+    await tester.pumpAndSettle();
+    expect(find.text('Saved to your Library'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 5));
+  });
+
+  testWidgets('protocol 2: sections appear one by one with their figures; '
+      'the reading position is kept; a button offers the new section', (
+    tester,
+  ) async {
+    final g1 = Completer<void>();
+    final g2 = Completer<void>();
+    final g3 = Completer<void>();
+    final repo = _Scripted([
+      [
+        const NotesStatus(NotesStage.generating),
+        const NotesBlock('overview', 0, 'Live overview text'),
+        const NotesDraft(0, {
+          'level': 1,
+          'heading': 'Live section 0',
+          'body': 'First finished paragraph.',
+        }),
+        g1.future,
+        NotesBlock('explanation', 0, _section(0, diagram: true)),
+        for (var i = 1; i < 4; i++) NotesBlock('explanation', i, _section(i)),
+        g2.future,
+        for (var i = 4; i < 9; i++) NotesBlock('explanation', i, _section(i)),
+        g3.future,
+        #done,
+      ],
+    ]);
+    await _pump(tester, repo);
+    await _pickPercentage(tester);
+    await tester.tap(find.text('Generate complete notes'));
+    await tester.pump();
+    await tester.pump();
+    // Readable before the notes are finished: overview + the draft paragraph.
+    expect(find.text('Live overview text'), findsOneWidget);
+    expect(find.text('First finished paragraph.'), findsOneWidget);
+    expect(find.byKey(const Key('liveWriting')), findsOneWidget);
+
+    g1.complete();
+    await tester.pump();
+    await tester.pump();
+    // The completed section replaced its draft (no duplicate) with its figure.
+    expect(find.text('Live section 0'), findsOneWidget);
+    expect(find.text('First finished paragraph.'), findsNothing);
+    expect(find.byKey(const ValueKey('note-diagram')), findsOneWidget);
+    expect(find.text('Overview so far'), findsNothing);
+
+    // The student scrolls up to read; more sections arrive below.
+    final pos = _liveScroll(tester);
+    pos.jumpTo(120);
+    await tester.pump();
+    g2.complete();
+    await tester.pump();
+    await tester.pump();
+    expect(
+      find.text('Live overview text'),
+      findsOneWidget,
+      reason: 'never cleared',
+    );
+    expect(_liveScroll(tester).pixels, 120, reason: 'reading position kept');
+    expect(find.byKey(const Key('liveNewSection')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('liveNewSection')));
+    // The "Writing…" spinner never settles while generating: pump the scroll.
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(_liveScroll(tester).pixels, greaterThan(120));
+    expect(find.byKey(const Key('liveNewSection')), findsNothing);
+
+    g3.complete();
+    await tester.pumpAndSettle();
+    expect(find.text('Saved to your Library'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.pump(const Duration(seconds: 5));
+  });
+
+  testWidgets('network drop mid-stream: content stays; the resume replays '
+      'blocks without duplicates and finishes', (tester) async {
+    final gate = Completer<void>();
+    final repo = _Scripted([
+      [
+        const NotesStatus(NotesStage.generating),
+        const NotesBlock('overview', 0, 'Live overview text'),
+        NotesBlock('explanation', 0, _section(0)),
+        const ApiException('Connection lost', isNetwork: true),
+      ],
+      [
+        const NotesStatus(NotesStage.generating, joined: true),
+        const NotesBlock('overview', 0, 'Live overview text'),
+        NotesBlock('explanation', 0, _section(0)),
+        NotesBlock('explanation', 1, _section(1)),
+        gate.future,
+        #done,
+      ],
+    ]);
+    await _pump(tester, repo);
+    await _pickPercentage(tester);
+    await tester.tap(find.text('Generate complete notes'));
+    for (var i = 0; i < 6; i++) {
+      await tester.pump();
+    }
+    expect(repo.calls, 2, reason: 'one automatic resume, same request');
+    expect(
+      find.text('Live section 0'),
+      findsOneWidget,
+      reason: 'replayed, not duplicated',
+    );
+    expect(find.text('Live section 1'), findsOneWidget);
+    expect(find.text('Live overview text'), findsOneWidget);
     gate.complete();
     await tester.pumpAndSettle();
     expect(find.text('Saved to your Library'), findsOneWidget);

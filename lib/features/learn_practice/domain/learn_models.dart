@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../../mock_test/domain/mock_test_models.dart' show ReportReason;
+import '../../practice_test/domain/question_visual.dart';
 
 /// Practice = learning mode (`/api/v1/learn/*`): approved shared-bank
 /// questions only, unseen first, instant feedback, no timer, no negative marks.
@@ -136,17 +137,26 @@ class LearnQuestion {
     required this.question,
     required this.options,
     this.topicName = '',
+    this.visual,
+    this.visualBroken = false,
   });
   factory LearnQuestion.fromJson(Map<String, dynamic> j) => LearnQuestion(
     id: j['id'] as String,
     question: j['question'] as String,
     options: [for (final o in (j['options'] as List)) o as String],
     topicName: j['topicName'] as String? ?? '',
+    visual: QuestionVisual.tryParse(j['visual']),
+    visualBroken:
+        j['visual'] != null && QuestionVisual.tryParse(j['visual']) == null,
   );
   final String id;
   final String question;
   final List<String> options;
   final String topicName;
+
+  /// Chart / table data (Data Interpretation), shared with practice / mocks.
+  final QuestionVisual? visual;
+  final bool visualBroken;
 }
 
 /// Shown only after the student answers.

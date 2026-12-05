@@ -71,8 +71,27 @@ abstract final class AppRoutes {
   static const mockTests = '/mock';
   static const currentAffairs = '/current-affairs';
   static const syllabusAudit = '/admin/syllabus-audit';
+
+  /// Admin console (role checked on the server; see AdminGate).
+  static const adminDashboard = '/admin';
+  static const adminUsers = '/admin/users';
+  static const adminPatterns = '/admin/patterns';
+  static const adminActivity = '/admin/activity';
+  static const adminPapers = '/admin/papers';
+  static const adminPaperPreview = '/admin/papers/view/:paperId';
+  static const adminPaperJobs = '/admin/paper-jobs';
+  static const adminPaperAutomation = '/admin/paper-automation';
   static const mockSetup = '/mock/setup';
   static const mockTest = '/mock/test';
+
+  /// Full-length mock: instructions (MockInstructionsArgs), CBT exam
+  /// (PracticeSession) and scorecard (MockResultArgs), each as `extra`.
+  static const mockInstructions = '/mock/instructions';
+  static const mockExam = '/mock/exam';
+  static const mockResult = '/mock/result';
+
+  /// Question-wise review of a mock result (PracticeResult as `extra`).
+  static const mockReview = '/mock/review';
 
   /// Learning practice session (Practice tab).
   static const learnSession = '/learn/:sessionId';

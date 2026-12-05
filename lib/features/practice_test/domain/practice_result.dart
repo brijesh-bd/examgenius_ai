@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../../question_generator/domain/generated_question.dart';
+import 'question_visual.dart';
 
 /// Body of `POST /api/v1/practice/:sessionId/submit`.
 @immutable
@@ -46,7 +47,28 @@ class QuestionReview {
     this.formula,
     this.steps = const [],
     this.wrongReason,
+    this.subjectName,
+    this.marks,
+    this.negative,
+    this.visual,
+    this.visualBroken = false,
   });
+
+  /// The same chart / table the student saw during the test (null if none).
+  final QuestionVisual? visual;
+  final bool visualBroken;
+
+  /// Mock tests only (null for practice): subject and this question's marking.
+  final String? subjectName;
+  final double? marks;
+  final double? negative;
+
+  /// Marks this answer earned under the attempt's marking (mock tests).
+  double? get marksAwarded {
+    if (marks == null) return null;
+    if (selectedIndex == null) return 0;
+    return selectedIndex == correctIndex ? marks : -(negative ?? 0);
+  }
 
   final String questionId;
   final String topicId;
@@ -90,6 +112,7 @@ class QuestionReview {
     'formula': formula,
     'steps': steps,
     'wrongReason': wrongReason,
+    'visual': ?visual?.toJson(),
   };
 
   factory QuestionReview.fromJson(Map<String, dynamic> json) => QuestionReview(
@@ -106,6 +129,13 @@ class QuestionReview {
     formula: json['formula'] as String?,
     steps: (json['steps'] as List<dynamic>? ?? const []).cast<String>(),
     wrongReason: json['wrongReason'] as String?,
+    subjectName: json['subjectName'] as String?,
+    marks: (json['marks'] as num?)?.toDouble(),
+    negative: (json['negative'] as num?)?.toDouble(),
+    visual: QuestionVisual.tryParse(json['visual']),
+    visualBroken:
+        json['visual'] != null &&
+        QuestionVisual.tryParse(json['visual']) == null,
   );
 }
 

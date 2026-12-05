@@ -2492,7 +2492,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mockPatternUnverified =>
-      'The official pattern for this exam could not be verified yet, so the full-length test is off. Subject-wise, chapter-wise and custom tests are available.';
+      'The official pattern for this exam is under verification, so this full-length test is not available yet.';
 
   @override
   String get mockPatternUnmapped =>
@@ -3198,4 +3198,1391 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get auditSecondarySource =>
       'Secondary reference (not proof of official syllabus)';
+
+  @override
+  String get caExam => 'Exam';
+
+  @override
+  String get caRefresh => 'Refresh';
+
+  @override
+  String get caCustomRange => 'Custom range';
+
+  @override
+  String get caRangeTooLong => 'A date range can cover at most 366 days.';
+
+  @override
+  String get caAllTopics => 'All topics';
+
+  @override
+  String get caSelection => 'Your selection';
+
+  @override
+  String get caClearSelection => 'Clear';
+
+  @override
+  String caRecordCount(int count) {
+    return '$count verified records';
+  }
+
+  @override
+  String get caPeriodHint =>
+      'Choose a month, a week, several months or a date range to study.';
+
+  @override
+  String get caActionNotes => 'Study Notes';
+
+  @override
+  String get caActionRevision => 'Quick Revision';
+
+  @override
+  String get caActionPractice => 'Practice Questions';
+
+  @override
+  String get caActionMock => 'Mock Test';
+
+  @override
+  String get caPreparing =>
+      'Preparing from verified records… this can take a minute.';
+
+  @override
+  String get caReusedNotes => 'Already available — loading saved notes';
+
+  @override
+  String get caReusedRevision => 'Already available — loading saved revision';
+
+  @override
+  String get caReusedQuestions =>
+      'Using questions already prepared for this selection';
+
+  @override
+  String get caErrNoRecords =>
+      'No verified current affairs match this selection.';
+
+  @override
+  String get caErrInsufficient =>
+      'Not enough verified current affairs for this. Choose a wider period or another category.';
+
+  @override
+  String get caErrTooLarge =>
+      'This selection has too many records. Narrow it to a week, a category or a topic.';
+
+  @override
+  String get caErrNoNewQuestions =>
+      'You have already practised every question for this selection. Choose another period or category.';
+
+  @override
+  String get caErrGenerating =>
+      'This is being prepared for another student right now. Please try again in a minute.';
+
+  @override
+  String get mockPatternUnderVerification => 'Pattern Under Verification';
+
+  @override
+  String get mockFullOnlyNote =>
+      'Mock Tests are full-length exams only. For subject-wise, chapter-wise or topic-wise tests, use Practice.';
+
+  @override
+  String get mockSelectExam => 'Select your examination';
+
+  @override
+  String get mockSelectStage => 'Select exam stage';
+
+  @override
+  String mockVerifiedSource(String title, String date) {
+    return 'Verified from $title · checked $date';
+  }
+
+  @override
+  String get mockSectionalTiming => 'Separate timer for each section';
+
+  @override
+  String get mockOverallTiming => 'One timer for the whole test';
+
+  @override
+  String get mockNegativeNone => 'No negative marking';
+
+  @override
+  String get mockTestsAvailable => 'Questions ready for a new test';
+
+  @override
+  String get mockTestsNotReady => 'Not enough approved questions yet';
+
+  @override
+  String get mockLatestPerformance => 'Latest performance';
+
+  @override
+  String get mockInstructionsTitle => 'Exam instructions';
+
+  @override
+  String get mockInstrQuestions => 'Total questions';
+
+  @override
+  String get mockInstrMarks => 'Total marks';
+
+  @override
+  String get mockInstrDuration => 'Duration';
+
+  @override
+  String get mockInstrLanguage => 'Language';
+
+  @override
+  String get mockInstrDistribution => 'Subject-wise distribution';
+
+  @override
+  String get mockInstrMarking => 'Marking scheme';
+
+  @override
+  String get mockInstrImportant => 'Important instructions';
+
+  @override
+  String mockInstrMinutes(int minutes) {
+    return '$minutes minutes';
+  }
+
+  @override
+  String mockInstrSectionRow(int questions, String marks) {
+    return '$questions Q · $marks marks';
+  }
+
+  @override
+  String mockInstrCorrect(String marks) {
+    return 'Correct answer: +$marks';
+  }
+
+  @override
+  String mockInstrWrong(String negative) {
+    return 'Wrong answer: −$negative';
+  }
+
+  @override
+  String get mockInstrBlank => 'Not answered: 0';
+
+  @override
+  String get mockInstr1 =>
+      'The timer starts only after you confirm the start. The server keeps the time, and it keeps running if you leave the app.';
+
+  @override
+  String get mockInstr2 =>
+      'When the time is over, the test is submitted automatically with your saved answers.';
+
+  @override
+  String get mockInstrSectional =>
+      'Each section has its own time. When it is over, the section closes and the next one opens. You cannot go back to a closed section.';
+
+  @override
+  String get mockInstrOverall =>
+      'You can move freely between all questions and sections.';
+
+  @override
+  String get mockInstr4 =>
+      'Answers are saved automatically. Use Mark for Review for questions you want to check again.';
+
+  @override
+  String get mockInstr5 =>
+      'Correct answers and explanations are shown only after you submit.';
+
+  @override
+  String get mockAcknowledge =>
+      'I have read and understood the examination instructions.';
+
+  @override
+  String get mockStartMockTest => 'Start Mock Test';
+
+  @override
+  String get mockStartConfirmBody =>
+      'Are you sure you want to start this Full-Length Mock Test?';
+
+  @override
+  String get mockYesStart => 'Yes, Start Test';
+
+  @override
+  String mockQuestionOf(int n, int total) {
+    return 'Question $n of $total';
+  }
+
+  @override
+  String mockTimeRemaining(String time) {
+    return 'Time Remaining: $time';
+  }
+
+  @override
+  String mockSectionTime(String section, String time) {
+    return '$section · $time left';
+  }
+
+  @override
+  String get mockPrevious => 'Previous';
+
+  @override
+  String get mockNext => 'Next';
+
+  @override
+  String get mockSaveNext => 'Save & Next';
+
+  @override
+  String get mockMarkReview => 'Mark for Review';
+
+  @override
+  String get mockUnmarkReview => 'Unmark Review';
+
+  @override
+  String get mockClearResponse => 'Clear Response';
+
+  @override
+  String get mockSubmitTest => 'Submit Test';
+
+  @override
+  String mockQuestionMarks(String marks, String negative) {
+    return '+$marks / −$negative';
+  }
+
+  @override
+  String get cbtAnsweredMarked => 'Answered & Marked for Review';
+
+  @override
+  String get mockSaveOffline =>
+      'Not saved yet — no connection. Your answers are kept here and will be saved when the connection returns.';
+
+  @override
+  String get mockSubmitConfirmTitle => 'Submit test?';
+
+  @override
+  String get mockSubmitConfirmBody =>
+      'Are you sure you want to submit your Full-Length Mock Test? You will not be able to change your answers after submission.';
+
+  @override
+  String get mockContinueTest => 'Continue Test';
+
+  @override
+  String get mockFinalSubmit => 'Final Submit';
+
+  @override
+  String get mockSumTotal => 'Total questions';
+
+  @override
+  String get mockSumAnswered => 'Answered';
+
+  @override
+  String get mockSumNotAnswered => 'Not Answered';
+
+  @override
+  String get mockSumMarked => 'Marked for Review';
+
+  @override
+  String get mockSumNotVisited => 'Not Visited';
+
+  @override
+  String get mockTimeUpSubmitting => 'Time is over. Submitting your test…';
+
+  @override
+  String get mockSubmitFailedRetry =>
+      'Your test could not be submitted yet. Your saved answers are safe on the server. Check your connection and try again.';
+
+  @override
+  String get mockClosedBody => 'This test has already been submitted.';
+
+  @override
+  String get mockLeaveTitle => 'Leave the test?';
+
+  @override
+  String get mockLeaveBody =>
+      'Your answers are saved and the timer keeps running. You can resume from Mock Tests.';
+
+  @override
+  String get mockLeave => 'Leave';
+
+  @override
+  String get mockResultTitle => 'Scorecard';
+
+  @override
+  String get mockFinalScore => 'Final score';
+
+  @override
+  String get mockMaxMarks => 'Maximum marks';
+
+  @override
+  String get mockMarksObtained => 'Marks for correct answers';
+
+  @override
+  String get mockNegativeMarks => 'Negative marks';
+
+  @override
+  String get mockAttempted => 'Attempted';
+
+  @override
+  String get mockCorrect => 'Correct';
+
+  @override
+  String get mockIncorrect => 'Incorrect';
+
+  @override
+  String get mockUnattempted => 'Unattempted';
+
+  @override
+  String get mockAccuracy => 'Accuracy';
+
+  @override
+  String get mockTimeTaken => 'Time taken';
+
+  @override
+  String get mockCompletion => 'Completion';
+
+  @override
+  String get mockCompletedManual => 'Submitted';
+
+  @override
+  String get mockCompletedAuto => 'Auto-submitted (time over)';
+
+  @override
+  String get mockSectionAnalysis => 'Section-wise analysis';
+
+  @override
+  String mockSectionStats(
+    int attempted,
+    int total,
+    int correct,
+    int incorrect,
+    int unattempted,
+  ) {
+    return '$attempted/$total attempted · $correct correct · $incorrect wrong · $unattempted skipped';
+  }
+
+  @override
+  String mockSectionMarks(String score, String max, String accuracy) {
+    return '$score / $max marks · $accuracy% accuracy';
+  }
+
+  @override
+  String get mockPerformanceAnalysis => 'Performance analysis';
+
+  @override
+  String get mockAiSummary => 'AI summary of this attempt';
+
+  @override
+  String get mockRuleBased => 'Based only on your answers in this test.';
+
+  @override
+  String get mockAnalysisUnavailable =>
+      'The analysis could not be loaded. Your score is not affected.';
+
+  @override
+  String get mockStrong => 'Strong areas';
+
+  @override
+  String get mockWeak => 'Needs work';
+
+  @override
+  String mockInsLowAccuracy(String value) {
+    return 'Accuracy is $value%. Fewer guesses can save negative marks.';
+  }
+
+  @override
+  String mockInsHighAccuracy(String value) {
+    return 'Accuracy is $value% — your attempted answers are reliable.';
+  }
+
+  @override
+  String mockInsLowAttempt(String value) {
+    return 'You attempted $value% of the questions.';
+  }
+
+  @override
+  String mockInsNegative(String value) {
+    return 'You lost $value marks to negative marking.';
+  }
+
+  @override
+  String get mockInsTimeRanOut => 'Time ran out before you submitted.';
+
+  @override
+  String mockInsFinishedEarly(String value) {
+    return 'You used only $value% of the time and left questions unanswered.';
+  }
+
+  @override
+  String get mockInsNoAttempts => 'No questions were attempted.';
+
+  @override
+  String get mockRevisionTitle => 'Quick Revision for you';
+
+  @override
+  String mockRevisionReason(int incorrect, int attempted, String accuracy) {
+    return '$incorrect wrong of $attempted attempted ($accuracy% accuracy)';
+  }
+
+  @override
+  String get mockOpenRevision => 'Quick Revision';
+
+  @override
+  String get mockOpenNotes => 'Study notes';
+
+  @override
+  String get mockPractiseTopic => 'Practice';
+
+  @override
+  String get mockNoWeakTopics => 'No weak topics in this attempt.';
+
+  @override
+  String get mockViewReview => 'Answer review';
+
+  @override
+  String get mockBackToMocks => 'Back to Mock Tests';
+
+  @override
+  String get mockViewResult => 'View result';
+
+  @override
+  String get mockNoAttemptYet => 'No attempt submitted yet.';
+
+  @override
+  String get errorAccountSuspended =>
+      'This account is suspended. Please contact support.';
+
+  @override
+  String get previous => 'Previous';
+
+  @override
+  String get adminDashboardTitle => 'Admin Dashboard';
+
+  @override
+  String get adminEntrySub => 'Users, roles, exam patterns and live statistics';
+
+  @override
+  String get adminDeniedTitle => 'Admins only';
+
+  @override
+  String get adminDeniedBody =>
+      'Your account does not have access to this page.';
+
+  @override
+  String get adminFullAccess => 'Full access';
+
+  @override
+  String get adminOverview => 'Overview';
+
+  @override
+  String get adminManage => 'Manage';
+
+  @override
+  String get adminRoleSuper => 'Super Admin';
+
+  @override
+  String get adminRoleAdmin => 'Admin';
+
+  @override
+  String get adminRoleUser => 'Student';
+
+  @override
+  String get adminStatusActive => 'Active';
+
+  @override
+  String get adminStatusSuspended => 'Suspended';
+
+  @override
+  String get adminUsersTitle => 'Users & roles';
+
+  @override
+  String get adminUsersSub => 'Search accounts, assign Admin, suspend';
+
+  @override
+  String get adminPatternsTitle => 'Exam patterns';
+
+  @override
+  String get adminPatternsSub => 'Verification status of every exam stage';
+
+  @override
+  String get adminPatternsHelp =>
+      'Only verified patterns with verified marking can run full-length mock tests. Patterns are updated in the backend research file.';
+
+  @override
+  String get adminActivityTitle => 'Admin activity';
+
+  @override
+  String get adminActivitySub => 'Role and account status changes';
+
+  @override
+  String get adminStudentPreview => 'Open student app';
+
+  @override
+  String get adminStudentPreviewSub =>
+      'Use the app as a student with this account';
+
+  @override
+  String get adminStatUsers => 'Registered users';
+
+  @override
+  String get adminStatActive => 'Active (30 days)';
+
+  @override
+  String get adminStatAdmins => 'Admins';
+
+  @override
+  String get adminStatSuspended => 'Suspended';
+
+  @override
+  String get adminStatExams => 'Exams';
+
+  @override
+  String get adminStatPatterns => 'Patterns ready / total';
+
+  @override
+  String get adminStatBankApproved => 'Approved questions';
+
+  @override
+  String get adminStatBankPending => 'Questions to review';
+
+  @override
+  String get adminStatMockAttempts => 'Full mocks completed / started';
+
+  @override
+  String get adminStatAiCalls => 'AI calls (24 h)';
+
+  @override
+  String get adminPermQuestions => 'Question bank';
+
+  @override
+  String get adminPermPapers => 'Mock papers';
+
+  @override
+  String get adminPermPatterns => 'Exam patterns';
+
+  @override
+  String get adminPermContent => 'Notes & revision';
+
+  @override
+  String get adminPermAnalytics => 'Analytics';
+
+  @override
+  String get adminPermUsers => 'View users';
+
+  @override
+  String get adminPermissionsTitle => 'Admin permissions';
+
+  @override
+  String get adminUserSearchHint => 'Name, email or mobile';
+
+  @override
+  String get adminFilterAll => 'All';
+
+  @override
+  String get adminNoUsers => 'No matching users';
+
+  @override
+  String adminUsersCount(int count) {
+    return '$count users';
+  }
+
+  @override
+  String get adminManageUser => 'Manage user';
+
+  @override
+  String get adminMakeAdmin => 'Make Admin…';
+
+  @override
+  String get adminEditPermissions => 'Edit permissions…';
+
+  @override
+  String get adminMakeSuper => 'Make Super Admin';
+
+  @override
+  String get adminRevoke => 'Revoke admin access';
+
+  @override
+  String get adminSuspend => 'Suspend account';
+
+  @override
+  String get adminReactivate => 'Reactivate account';
+
+  @override
+  String get adminConfirm => 'Confirm';
+
+  @override
+  String get adminSaved => 'Saved';
+
+  @override
+  String get adminErrLastSuper =>
+      'The last active Super Admin cannot be removed or suspended.';
+
+  @override
+  String get adminErrSelf => 'You cannot change your own role or status.';
+
+  @override
+  String get adminErrNoPermission =>
+      'You do not have permission for this action.';
+
+  @override
+  String get adminReasonNotVerified => 'Pattern under verification';
+
+  @override
+  String get adminReasonMarking => 'Marking scheme not verified';
+
+  @override
+  String get adminReasonNoSections => 'Sections or duration missing';
+
+  @override
+  String get adminReasonUnmapped => 'A section is not mapped to the syllabus';
+
+  @override
+  String get adminReasonNoPattern => 'No pattern researched yet';
+
+  @override
+  String get adminPatternReady => 'Ready for full-length mocks';
+
+  @override
+  String get adminPatternPending => 'Not available to students';
+
+  @override
+  String adminPatternFigures(int questions, String marks, int minutes) {
+    return '$questions questions · $marks marks · $minutes min';
+  }
+
+  @override
+  String adminVerifiedOn(String date) {
+    return 'Verified on $date';
+  }
+
+  @override
+  String get adminNoActivity => 'No admin activity yet';
+
+  @override
+  String adminBy(String name) {
+    return 'by $name';
+  }
+
+  @override
+  String get mockInProgress => 'In progress';
+
+  @override
+  String get mockExpired => 'Time over — not submitted';
+
+  @override
+  String get mockCompleted => 'Completed';
+
+  @override
+  String get mockFinish => 'Finish and submit';
+
+  @override
+  String get mockPapersTitle => 'Available mock tests';
+
+  @override
+  String get mockNoPapers =>
+      'No approved full-length mock test is currently available for this examination. New papers are being prepared.';
+
+  @override
+  String mockSectionQuestions(int count) {
+    return '$count questions';
+  }
+
+  @override
+  String get paperBankTitle => 'Mock Paper Bank';
+
+  @override
+  String get paperBankSub =>
+      'Generate, review, approve and publish full-length papers';
+
+  @override
+  String get paperJobsTitle => 'Generation jobs';
+
+  @override
+  String get paperJobsSub =>
+      'Queued, running and failed generation, with retry';
+
+  @override
+  String get paperAutomationTitle => 'Paper automation';
+
+  @override
+  String get paperAutomationSub =>
+      'Inventory, replenishment, AI budget, auto-publish';
+
+  @override
+  String get paperAutomationHelp =>
+      'Every generated paper waits for admin approval. Auto-publish stays off unless a Super Admin turns it on for an exam stage; even then only papers with no errors, no warnings and no AI-written questions are published automatically.';
+
+  @override
+  String get paperStatusFailed => 'Failed checks';
+
+  @override
+  String get paperStatusPending => 'Pending review';
+
+  @override
+  String get paperStatusApproved => 'Approved';
+
+  @override
+  String get paperStatusPublished => 'Published';
+
+  @override
+  String get paperStatusUnpublished => 'Unpublished';
+
+  @override
+  String get paperStatusRejected => 'Rejected';
+
+  @override
+  String get paperGenerate => 'Generate papers';
+
+  @override
+  String get paperGenerateHelp =>
+      'Papers are built from approved bank questions on the verified pattern. AI only fills a short section, within the monthly budget. New papers wait for review.';
+
+  @override
+  String get paperExamStage => 'Exam stage and language';
+
+  @override
+  String get paperCount => 'Number of papers';
+
+  @override
+  String get paperFewer => 'Fewer';
+
+  @override
+  String get paperMore => 'More';
+
+  @override
+  String get paperQueue => 'Queue generation';
+
+  @override
+  String get paperQueued =>
+      'Generation queued. It runs on the server even if you close the app.';
+
+  @override
+  String get paperNone => 'No papers here yet';
+
+  @override
+  String paperVersion(int version) {
+    return 'v$version';
+  }
+
+  @override
+  String paperErrors(int count) {
+    return '$count errors';
+  }
+
+  @override
+  String paperWarnings(int count) {
+    return '$count warnings';
+  }
+
+  @override
+  String paperAiQuestions(int count) {
+    return '$count AI questions';
+  }
+
+  @override
+  String get paperAutoPublished => 'Auto-published';
+
+  @override
+  String paperAiBudget(int used, int budget) {
+    return 'AI questions this month: $used of $budget';
+  }
+
+  @override
+  String get paperMostAttempted => 'Most attempted';
+
+  @override
+  String paperUsageLine(int attempts, int completed, String average) {
+    return '$attempts attempts · $completed completed · average $average%';
+  }
+
+  @override
+  String get paperPreviewTitle => 'Paper preview';
+
+  @override
+  String get paperApprove => 'Approve';
+
+  @override
+  String get paperPublish => 'Publish';
+
+  @override
+  String get paperUnpublish => 'Unpublish';
+
+  @override
+  String get paperReject => 'Reject';
+
+  @override
+  String get paperRejectReason => 'Reason (required)';
+
+  @override
+  String get paperNewVersion => 'New version';
+
+  @override
+  String get paperNewVersionDone => 'New version created for review';
+
+  @override
+  String get paperRevalidate => 'Re-run checks';
+
+  @override
+  String paperReviewNote(String note) {
+    return 'Review note: $note';
+  }
+
+  @override
+  String get paperValidation => 'Validation report';
+
+  @override
+  String get paperAllChecksPassed => 'All checks passed';
+
+  @override
+  String paperQuestions(int count) {
+    return 'Questions ($count)';
+  }
+
+  @override
+  String get paperReplace => 'Replace';
+
+  @override
+  String get paperReplaced => 'Question replaced and checks re-run';
+
+  @override
+  String get paperAiTag => 'AI-written';
+
+  @override
+  String paperExplanation(String text) {
+    return 'Explanation: $text';
+  }
+
+  @override
+  String get jobQueued => 'Queued';
+
+  @override
+  String get jobRunning => 'Running';
+
+  @override
+  String get jobSucceeded => 'Succeeded';
+
+  @override
+  String get jobFailed => 'Failed jobs';
+
+  @override
+  String get jobNone => 'No generation jobs';
+
+  @override
+  String jobProgress(int done, int total) {
+    return '$done of $total papers';
+  }
+
+  @override
+  String jobTrigger(String trigger) {
+    return 'by $trigger';
+  }
+
+  @override
+  String jobFailedPapers(int count) {
+    return '$count failed checks';
+  }
+
+  @override
+  String get jobRetry => 'Retry';
+
+  @override
+  String get paperEmergencyStop => 'Stop all auto-publishing';
+
+  @override
+  String get paperEmergencyStopSub =>
+      'Emergency switch: when on, no paper is ever published without an admin.';
+
+  @override
+  String get paperSuperOnly => 'Only a Super Admin can change this.';
+
+  @override
+  String get paperAiBudgetTitle => 'Monthly AI question budget';
+
+  @override
+  String get paperAiBudgetLabel => 'Questions per month';
+
+  @override
+  String get paperEditBudget => 'Edit budget';
+
+  @override
+  String paperInventory(int published, int review, int failed) {
+    return 'Published $published · in review $review · failed $failed';
+  }
+
+  @override
+  String paperActiveJob(String status) {
+    return 'Job: $status';
+  }
+
+  @override
+  String get paperReplenish => 'Automatic replenishment';
+
+  @override
+  String get paperReplenishSub =>
+      'Generate papers when published ones fall below the minimum';
+
+  @override
+  String get paperTarget => 'Target papers';
+
+  @override
+  String get paperMinimum => 'Minimum published';
+
+  @override
+  String get paperBatch => 'Papers per run';
+
+  @override
+  String get paperAllowAi => 'Allow AI top-up';
+
+  @override
+  String get paperAllowAiSub =>
+      'Write questions with AI only when the bank is short';
+
+  @override
+  String get paperAutoPublish => 'Auto-publish clean papers';
+
+  @override
+  String get paperAutoPublishSub =>
+      'Off by default. Turn on only after enough reviewed papers.';
+
+  @override
+  String get paperSave => 'Save';
+
+  @override
+  String get mockPaperUnavailable =>
+      'This mock test is no longer available. The list has been refreshed.';
+
+  @override
+  String paperReviewWarnings(int count) {
+    return 'Review $count warnings';
+  }
+
+  @override
+  String get paperReviewWarningsBody =>
+      'Continue only if you have checked these and accept the paper as it is. Your decision is recorded.';
+
+  @override
+  String get visualUnavailable =>
+      'The chart for this question could not be shown. Report the question if you cannot answer it.';
+
+  @override
+  String visualUnit(String unit) {
+    return 'Values in $unit';
+  }
+
+  @override
+  String get visualBar => 'Bar chart';
+
+  @override
+  String get visualGroupedBar => 'Grouped bar chart';
+
+  @override
+  String get visualStackedBar => 'Stacked bar chart';
+
+  @override
+  String get visualLine => 'Line graph';
+
+  @override
+  String get visualPie => 'Pie chart';
+
+  @override
+  String get visualDoughnut => 'Doughnut chart';
+
+  @override
+  String get visualTable => 'Data table';
+
+  @override
+  String get noteFigureUnavailable => 'this figure could not be shown';
+
+  @override
+  String get noteIllustrativeData => 'Illustrative data (worked example)';
+
+  @override
+  String get noteFigureZoom => 'Zoom';
+
+  @override
+  String get noteWriting => 'Writing…';
+
+  @override
+  String get noteNewSection => 'New section added';
+
+  @override
+  String get adminFullAccessControl => 'Full Access & Control';
+
+  @override
+  String get adminQuestionStatus => 'Question status';
+
+  @override
+  String get adminMockStatus => 'Full-length mock tests';
+
+  @override
+  String get adminStarted => 'Started';
+
+  @override
+  String adminCompletionRate(int percent) {
+    return '$percent% of started mocks completed';
+  }
+
+  @override
+  String adminApprovedShare(int percent) {
+    return '$percent% of bank questions approved';
+  }
+
+  @override
+  String get adminFilterAllRoles => 'All roles';
+
+  @override
+  String get adminFilterAllStatus => 'All statuses';
+
+  @override
+  String adminSuspendConfirm(String name) {
+    return '$name will not be able to sign in until the account is reactivated.';
+  }
+
+  @override
+  String adminReactivateConfirm(String name) {
+    return '$name will be able to sign in again.';
+  }
+
+  @override
+  String adminRoleConfirm(String name, String role) {
+    return 'Change the role of $name to $role?';
+  }
+
+  @override
+  String get adminUserDetail => 'User details';
+
+  @override
+  String get adminUserAccount => 'Account';
+
+  @override
+  String get adminMobileLabel => 'Mobile';
+
+  @override
+  String get adminEmailLabel => 'Email';
+
+  @override
+  String get adminTargetExam => 'Target exam';
+
+  @override
+  String get adminJoined => 'Joined';
+
+  @override
+  String get adminLastLogin => 'Last sign-in';
+
+  @override
+  String get adminNoPermissions => 'No admin permissions assigned';
+
+  @override
+  String get adminActionsTitle => 'Actions';
+
+  @override
+  String get adminReadOnlyUsers =>
+      'Only a Super Admin can change roles or account status.';
+
+  @override
+  String get adminHistoryTitle => 'Activity history';
+
+  @override
+  String get adminNoHistory => 'No role or status changes yet';
+
+  @override
+  String get adminActionRole => 'Role changed';
+
+  @override
+  String get adminActionStatus => 'Account status changed';
+
+  @override
+  String get adminActionProvision => 'Super Admin set up';
+
+  @override
+  String get adminPatternStages => 'Exam stages';
+
+  @override
+  String get adminPatternVerified => 'Verified';
+
+  @override
+  String get adminPatternUnverified => 'Not verified';
+
+  @override
+  String get adminPatternReadyShort => 'Ready';
+
+  @override
+  String get adminPatternPendingShort => 'Not ready';
+
+  @override
+  String get adminPatternSearchHint => 'Search exam or stage';
+
+  @override
+  String get adminNoPatterns => 'No patterns match these filters';
+
+  @override
+  String get adminPatternSummary => 'Pattern summary';
+
+  @override
+  String get adminPatternQuestions => 'Questions';
+
+  @override
+  String get adminPatternMarks => 'Total marks';
+
+  @override
+  String get adminPatternDuration => 'Duration';
+
+  @override
+  String get adminPatternNegative => 'Negative marking';
+
+  @override
+  String get adminNoNegative => 'No negative marking';
+
+  @override
+  String get adminNegativeBySection => 'Varies by section';
+
+  @override
+  String get adminPatternSections => 'Sections';
+
+  @override
+  String get adminPatternVersion => 'Version';
+
+  @override
+  String get adminPatternVerification => 'Verification';
+
+  @override
+  String get adminPatternStructure => 'Section structure';
+
+  @override
+  String get adminSources => 'Sources';
+
+  @override
+  String get adminNoSources => 'No source recorded';
+
+  @override
+  String get adminPatternReadOnly =>
+      'Patterns are read-only here. They change only through the verified pattern data on the server.';
+
+  @override
+  String adminMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String adminQuestionsCount(int count) {
+    return '$count questions';
+  }
+
+  @override
+  String adminMarksEach(String marks) {
+    return '$marks marks each';
+  }
+
+  @override
+  String get adminActivitySearchHint => 'Search admin or user';
+
+  @override
+  String get adminNoMatches => 'Nothing matches these filters';
+
+  @override
+  String get adminActivityLatest => 'Showing the latest 30 changes';
+
+  @override
+  String get refresh => 'Refresh';
+
+  @override
+  String get jobStatusFailed => 'Failed';
+
+  @override
+  String paperBudgetUsed(int count) {
+    return 'Used $count';
+  }
+
+  @override
+  String paperBudgetLimit(int count) {
+    return 'Budget $count';
+  }
+
+  @override
+  String paperBudgetRemaining(int count) {
+    return 'Remaining $count';
+  }
+
+  @override
+  String get paperAiThisMonth => 'AI questions this month';
+
+  @override
+  String get paperListTitle => 'Papers';
+
+  @override
+  String get paperSearchHint => 'Search paper or exam';
+
+  @override
+  String get paperAllExams => 'All exams';
+
+  @override
+  String get paperAllStages => 'All stages';
+
+  @override
+  String get paperAllLanguages => 'All languages';
+
+  @override
+  String get paperChecksOk => 'Checks passed';
+
+  @override
+  String get paperNoReadyStage => 'No exam stage has a verified pattern yet.';
+
+  @override
+  String get paperUnpublishConfirm =>
+      'Students will no longer see this paper. Attempts already made are kept.';
+
+  @override
+  String paperErrorsTitle(int count) {
+    return '$count errors';
+  }
+
+  @override
+  String get paperErrorsHint =>
+      'Errors block approval. Replace the questions or reject the paper.';
+
+  @override
+  String paperWarningsTitle(int count) {
+    return '$count warnings';
+  }
+
+  @override
+  String get paperWarningsHint =>
+      'Warnings must be reviewed and accepted before approval.';
+
+  @override
+  String get jobSearchHint => 'Search exam or stage';
+
+  @override
+  String get jobCreated => 'Created';
+
+  @override
+  String get jobUpdated => 'Updated';
+
+  @override
+  String get jobStarted => 'Started';
+
+  @override
+  String get jobFinished => 'Finished';
+
+  @override
+  String get jobTriggerManual => 'admin request';
+
+  @override
+  String get jobTriggerReplenish => 'automatic replenishment';
+
+  @override
+  String get jobTriggerRetry => 'retry';
+
+  @override
+  String get jobTriggerLabel => 'Started by';
+
+  @override
+  String get jobDetail => 'Job details';
+
+  @override
+  String get jobScope => 'Scope';
+
+  @override
+  String get paperLanguage => 'Language';
+
+  @override
+  String get jobPapers => 'Papers';
+
+  @override
+  String get jobAttempts => 'Attempts';
+
+  @override
+  String get jobRetryOf => 'Retry of';
+
+  @override
+  String get jobFailureReason => 'Failure reason';
+
+  @override
+  String get jobLog => 'Server log';
+
+  @override
+  String get jobNoLog => 'No log entries yet';
+
+  @override
+  String get paperAutomationAdminNote =>
+      'You can change replenishment and AI top-up. The AI budget, the emergency stop and auto-publishing are Super Admin only.';
+
+  @override
+  String get paperAutoPublishTitle => 'Auto-publishing';
+
+  @override
+  String get paperStopOnConfirm =>
+      'No paper will be published without an admin until you turn this off again.';
+
+  @override
+  String get paperStopOffConfirm =>
+      'Stages with auto-publish turned on will publish clean papers again without review.';
+
+  @override
+  String get paperStopActive => 'Emergency stop on';
+
+  @override
+  String get paperStopInactive => 'Emergency stop off';
+
+  @override
+  String paperAutoPublishStages(int count) {
+    return 'Auto-publish on in $count stages';
+  }
+
+  @override
+  String get paperStageSettings => 'Settings by exam stage';
+
+  @override
+  String get paperNoStages => 'No exam stages configured';
+
+  @override
+  String get paperInReview => 'In review';
+
+  @override
+  String get paperReplenishGroup => 'Replenishment';
+
+  @override
+  String get paperAiGroup => 'AI generation';
+
+  @override
+  String get paperAutoPublishWarning =>
+      'Clean papers of this stage will reach students without an admin review. Turn this on only after enough reviewed papers. You can still save without it.';
+
+  @override
+  String get paperAutoPublishEnable => 'Turn on';
+
+  @override
+  String get paperAutoPublishOnNote =>
+      'Auto-publish will be on for this stage after you save.';
+
+  @override
+  String get paperUnsaved => 'Unsaved changes';
+
+  @override
+  String get auditSubjectTrees => 'Subject trees';
+
+  @override
+  String get auditExams => 'Exams audited';
+
+  @override
+  String get auditChaptersTotal => 'Chapters in all trees';
+
+  @override
+  String get auditIssuesTotal => 'Open issues';
+
+  @override
+  String get auditOfficialChapters => 'Official chapters';
+
+  @override
+  String get auditUnverifiedChapters => 'Unverified or draft';
+
+  @override
+  String get auditSearchHint => 'Search exam or subject';
+
+  @override
+  String get auditClean => 'No issues';
+
+  @override
+  String auditIssueCount(int count) {
+    return '$count issues';
+  }
+
+  @override
+  String get auditChaptersLabel => 'Chapters';
+
+  @override
+  String get auditTopicsLabel => 'Topics';
+
+  @override
+  String get auditUnitsLabel => 'Final units';
+
+  @override
+  String get auditIssueSections => 'Checks';
 }

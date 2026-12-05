@@ -13,6 +13,11 @@ import '../../../authentication/presentation/providers/auth_providers.dart';
 import '../providers/dashboard_providers.dart';
 import '../widgets/exam_category_cards.dart';
 
+/// Current Affairs tile on Home. Hidden for now (2026-12-03) until verified
+/// records are added; the screen, route (/current-affairs) and backend stay.
+/// Set to true to show it again.
+const kShowCurrentAffairs = false;
+
 /// Faint corner illustrations per exam category (unknown ids: the category icon).
 const _categoryWatermarks = <String, IconData>{
   'railway': Icons.train_rounded,
@@ -48,14 +53,15 @@ class DashboardScreen extends ConsumerWidget {
         color: AppColors.studyNotes,
         onTap: () => context.push(AppRoutes.notes),
       ),
-      ExamTile(
-        title: l10n.currentAffairs,
-        subtitle: l10n.currentAffairsSub,
-        icon: Icons.newspaper_rounded,
-        watermark: Icons.public_rounded,
-        color: AppColors.currentAffairs,
-        onTap: () => context.push(AppRoutes.currentAffairs),
-      ),
+      if (kShowCurrentAffairs)
+        ExamTile(
+          title: l10n.currentAffairs,
+          subtitle: l10n.currentAffairsSub,
+          icon: Icons.newspaper_rounded,
+          watermark: Icons.public_rounded,
+          color: AppColors.currentAffairs,
+          onTap: () => context.push(AppRoutes.currentAffairs),
+        ),
       ExamTile(
         title: l10n.previousYearPapers,
         subtitle: l10n.previousYearSub,

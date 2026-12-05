@@ -64,6 +64,17 @@ class ProfileScreen extends ConsumerWidget {
                   const SizedBox(height: 12),
                   Card(
                     child: ListTile(
+                      key: const Key('adminDashboardEntry'),
+                      leading: const Icon(Icons.admin_panel_settings_outlined),
+                      title: Text(l10n.adminDashboardTitle),
+                      subtitle: Text(l10n.adminEntrySub),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () => context.push(AppRoutes.adminDashboard),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Card(
+                    child: ListTile(
                       key: const Key('syllabusAuditEntry'),
                       leading: const Icon(Icons.fact_check_outlined),
                       title: Text(l10n.auditTitle),

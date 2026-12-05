@@ -44,10 +44,17 @@ import '../../features/study_notes/presentation/screens/section_reader_screen.da
 import '../../features/study_notes/domain/note_outline.dart';
 import '../../features/mock_test/presentation/screens/mock_setup_screen.dart';
 import '../../features/mock_test/presentation/screens/mock_test_dashboard_screen.dart';
+import '../../features/mock_test/presentation/screens/mock_exam_screen.dart';
+import '../../features/mock_test/presentation/screens/mock_instructions_screen.dart';
+import '../../features/mock_test/presentation/screens/mock_result_screen.dart';
+import '../../features/mock_test/presentation/screens/mock_review_screen.dart';
 import '../../features/quick_revision/domain/revision_models.dart';
 import '../../features/quick_revision/presentation/screens/quick_revision_screen.dart';
 import '../../features/quick_revision/presentation/screens/revision_library_screen.dart';
 import '../../features/quick_revision/presentation/screens/revision_reader_screen.dart';
+import '../../features/admin/presentation/providers/admin_providers.dart';
+import '../../features/admin/presentation/screens/admin_paper_screens.dart';
+import '../../features/admin/presentation/screens/admin_screens.dart';
 import 'app_routes.dart';
 
 final _rootKey = GlobalKey<NavigatorState>(debugLabel: 'root');
@@ -69,6 +76,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       final isPublic = AppRoutes.publicRoutes.contains(loc);
       if (!loggedIn && !isPublic) return AppRoutes.login;
       if (loggedIn && isPublic) return AppRoutes.home;
+      // Admin pages: once the server has said "not an admin", send students
+      // home. While the check is loading, AdminGate shows the page's own
+      // guard; every admin API is enforced on the server regardless.
+      if (loc.startsWith('/admin')) {
+        final access = ref.read(adminAccessProvider).value;
+        if (access != null && !access.isAdmin) return AppRoutes.home;
+      }
       return null;
     },
     routes: [
@@ -153,12 +167,54 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         parentNavigatorKey: _rootKey,
         builder: (_, s) => RevisionReaderScreen(
           revisionKey: s.extra is RevisionKey ? s.extra as RevisionKey : null,
+          preloaded: s.extra is RevisionCopy ? s.extra as RevisionCopy : null,
         ),
       ),
       GoRoute(
         path: AppRoutes.syllabusAudit,
         parentNavigatorKey: _rootKey,
         builder: (_, _) => const SyllabusAuditScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.adminDashboard,
+        parentNavigatorKey: _rootKey,
+        builder: (_, _) => const AdminDashboardScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.adminUsers,
+        parentNavigatorKey: _rootKey,
+        builder: (_, _) => const AdminUsersScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.adminPatterns,
+        parentNavigatorKey: _rootKey,
+        builder: (_, _) => const AdminPatternsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.adminActivity,
+        parentNavigatorKey: _rootKey,
+        builder: (_, _) => const AdminActivityScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.adminPapers,
+        parentNavigatorKey: _rootKey,
+        builder: (_, _) => const AdminPaperBankScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.adminPaperPreview,
+        parentNavigatorKey: _rootKey,
+        builder: (_, s) =>
+            AdminPaperPreviewScreen(paperId: s.pathParameters['paperId']!),
+      ),
+      GoRoute(
+        path: AppRoutes.adminPaperJobs,
+        parentNavigatorKey: _rootKey,
+        builder: (_, _) => const AdminPaperJobsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.adminPaperAutomation,
+        parentNavigatorKey: _rootKey,
+        builder: (_, _) => const AdminPaperAutomationScreen(),
       ),
       GoRoute(
         path: AppRoutes.currentAffairs,
@@ -175,6 +231,38 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         parentNavigatorKey: _rootKey,
         builder: (_, s) => MockSetupScreen(
           kind: s.extra is MockKind ? s.extra as MockKind : null,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.mockInstructions,
+        parentNavigatorKey: _rootKey,
+        builder: (_, s) => MockInstructionsScreen(
+          args: s.extra is MockInstructionsArgs
+              ? s.extra as MockInstructionsArgs
+              : null,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.mockExam,
+        parentNavigatorKey: _rootKey,
+        builder: (_, s) => MockExamScreen(
+          session: s.extra is PracticeSession
+              ? s.extra as PracticeSession
+              : null,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.mockResult,
+        parentNavigatorKey: _rootKey,
+        builder: (_, s) => MockResultScreen(
+          args: s.extra is MockResultArgs ? s.extra as MockResultArgs : null,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.mockReview,
+        parentNavigatorKey: _rootKey,
+        builder: (_, s) => MockReviewScreen(
+          result: s.extra is PracticeResult ? s.extra as PracticeResult : null,
         ),
       ),
       GoRoute(

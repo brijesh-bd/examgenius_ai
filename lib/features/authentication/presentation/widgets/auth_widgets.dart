@@ -188,6 +188,7 @@ void showAuthError(BuildContext context, Object error) {
     AuthFailure(kind: AuthFailureKind.mobileTaken) => l10n.errorMobileTaken,
     AuthFailure(kind: AuthFailureKind.emailTaken) => l10n.errorEmailTaken,
     AuthFailure(kind: AuthFailureKind.network) => l10n.errorNetwork,
+    AuthFailure(kind: AuthFailureKind.suspended) => l10n.errorAccountSuspended,
     _ => l10n.errorGeneric,
   };
   ScaffoldMessenger.of(context)

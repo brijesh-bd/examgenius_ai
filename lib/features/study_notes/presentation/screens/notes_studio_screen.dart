@@ -111,7 +111,9 @@ class _Selection extends ConsumerWidget {
     if (s.generating || (s.error != null && s.partial != null)) {
       return Column(
         children: [
-          Expanded(child: _LiveNotes(content: s.partial)),
+          Expanded(
+            child: _LiveNotes(content: s.partial, writing: s.generating),
+          ),
           _BottomBar(args: args),
         ],
       );
@@ -785,40 +787,126 @@ class _GenerationProgressState extends State<_GenerationProgress> {
   }
 }
 
-/// The notes as they are written (partial content, rendered with the note
-/// page's own section cards). Also kept on screen after a dropped connection.
-class _LiveNotes extends StatelessWidget {
-  const _LiveNotes({required this.content});
+/// The notes as they are written (blocks rendered with the note page's own
+/// section cards, figures included). Also kept on screen after a dropped
+/// connection. New content is only ever appended below, so the student's
+/// reading position never moves; when a section arrives below while they
+/// read above, a "New section added" button offers to jump to it.
+class _LiveNotes extends StatefulWidget {
+  const _LiveNotes({required this.content, this.writing = false});
 
   final NoteContent? content;
+
+  /// Still generating: a "Writing…" line closes the page.
+  final bool writing;
+
+  @override
+  State<_LiveNotes> createState() => _LiveNotesState();
+}
+
+class _LiveNotesState extends State<_LiveNotes> {
+  final _scroll = ScrollController();
+  bool _newBelow = false;
+
+  int _count(NoteContent? c) => c == null ? 0 : c.explanation.length;
+
+  bool get _nearBottom =>
+      !_scroll.hasClients || _scroll.position.extentAfter < 120;
+
+  @override
+  void initState() {
+    super.initState();
+    _scroll.addListener(() {
+      if (_newBelow && _nearBottom) setState(() => _newBelow = false);
+    });
+  }
+
+  @override
+  void didUpdateWidget(_LiveNotes old) {
+    super.didUpdateWidget(old);
+    if (_count(widget.content) > _count(old.content) && !_nearBottom) {
+      _newBelow = true;
+    }
+  }
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
+    final content = widget.content;
     final sections = content == null
         ? const <NoteSec>[]
-        : noteSections(l10n, content!);
+        : noteSections(l10n, content);
     // Same continuous page as the saved note, filled in as it is written.
-    return KeyedSubtree(
-      key: const Key('liveNotes'),
-      child: NoteDocument(
-        sections: sections,
-        header: Padding(
-          padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-          child: Text(l10n.genLiveTitle, style: theme.textTheme.titleMedium),
+    return Stack(
+      children: [
+        KeyedSubtree(
+          key: const Key('liveNotes'),
+          child: NoteDocument(
+            controller: _scroll,
+            sections: sections,
+            header: Padding(
+              padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+              child: Text(
+                l10n.genLiveTitle,
+                style: theme.textTheme.titleMedium,
+              ),
+            ),
+            banner: sections.isEmpty
+                ? Column(
+                    children: [
+                      for (var i = 0; i < 4; i++) ...[
+                        const Skeleton(height: 16),
+                        const SizedBox(height: AppSpacing.xs),
+                      ],
+                    ],
+                  )
+                : null,
+            footer: widget.writing && sections.isNotEmpty
+                ? Row(
+                    key: const Key('liveWriting'),
+                    children: [
+                      const SizedBox(
+                        width: 16,
+                        height: 16,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      ),
+                      const SizedBox(width: AppSpacing.xs),
+                      Text(l10n.noteWriting, style: theme.textTheme.bodySmall),
+                    ],
+                  )
+                : null,
+          ),
         ),
-        banner: sections.isEmpty
-            ? Column(
-                children: [
-                  for (var i = 0; i < 4; i++) ...[
-                    const Skeleton(height: 16),
-                    const SizedBox(height: AppSpacing.xs),
-                  ],
-                ],
-              )
-            : null,
-      ),
+        if (_newBelow)
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: AppSpacing.sm,
+            child: Center(
+              child: FilledButton.tonalIcon(
+                key: const Key('liveNewSection'),
+                style: FilledButton.styleFrom(minimumSize: const Size(0, 40)),
+                onPressed: () {
+                  setState(() => _newBelow = false);
+                  _scroll.animateTo(
+                    _scroll.position.maxScrollExtent,
+                    duration: const Duration(milliseconds: 350),
+                    curve: Curves.easeOut,
+                  );
+                },
+                icon: const Icon(Icons.arrow_downward_rounded, size: 18),
+                label: Text(l10n.noteNewSection),
+              ),
+            ),
+          ),
+      ],
     );
   }
 }

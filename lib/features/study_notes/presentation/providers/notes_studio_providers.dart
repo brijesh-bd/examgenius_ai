@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../localization/settings_providers.dart';
 import '../../../../core/network/api_client.dart';
 import '../../../question_generator/domain/concept_hierarchy.dart';
+import '../../domain/live_note.dart';
 import '../../domain/study_note.dart';
 import 'study_notes_providers.dart';
 
@@ -298,6 +299,9 @@ class NotesStudioController extends Notifier<NotesStudio> {
       resultSource: () => null,
     );
     final repo = ref.read(studyNotesRepositoryProvider);
+    // Blocks by position: the replay after a reconnect never duplicates, and
+    // what is already on screen is never cleared (only a server `reset` does).
+    final live = LiveNoteAssembler();
     // One automatic resume after a dropped connection: same request key, so
     // the server returns the saved note or rejoins (never a second AI call).
     for (var attempt = 0; ; attempt++) {
@@ -315,6 +319,11 @@ class NotesStudioController extends Notifier<NotesStudio> {
               );
             case NotesPartial(:final content):
               state = state.copyWith(partial: () => content);
+            case NotesBlock() || NotesDraft() || NotesReset():
+              // Only rebuild when the visible note actually changed.
+              if (live.apply(e)) {
+                state = state.copyWith(partial: () => live.content());
+              }
             case NotesDone(:final note, :final source):
               ref.read(notesRevisionProvider.notifier).bump();
               if (!ref.mounted) return note;

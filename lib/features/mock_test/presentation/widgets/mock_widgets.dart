@@ -41,9 +41,13 @@ String marksText(double v) => v == v.roundToDouble()
     ? v.toStringAsFixed(0)
     : '${double.parse(v.toStringAsFixed(2))}';
 
-/// Opens the test engine with a session the backend prepared.
+/// Opens the test engine with a session the backend prepared: full-length
+/// tests run on the CBT exam screen; older subject / chapter / custom tests
+/// (resumed from history) keep the practice engine.
 void openMockTest(BuildContext context, PracticeSession session) =>
-    context.push(AppRoutes.mockTest, extra: PreparedSource(session));
+    session.mock?.kind == MockKind.full
+    ? context.push(AppRoutes.mockExam, extra: session)
+    : context.push(AppRoutes.mockTest, extra: PreparedSource(session));
 
 /// Shows why a test could not start. For MOCK_INSUFFICIENT it shows the
 /// available count and, when allowed, offers to start with that many.
@@ -96,11 +100,13 @@ Future<bool> showMockStartError(
     ..showSnackBar(
       SnackBar(
         behavior: SnackBarBehavior.floating,
-        content: Text(
-          error is ApiException && error.code == 'PATTERN_UNAVAILABLE'
-              ? l10n.mockPatternUnverified
-              : apiErrorText(l10n, error),
-        ),
+        content: Text(switch (error) {
+          ApiException(code: 'PATTERN_UNAVAILABLE') =>
+            l10n.mockPatternUnverified,
+          // Unpublished or replaced by an admin since the list was loaded.
+          ApiException(code: 'PAPER_UNAVAILABLE') => l10n.mockPaperUnavailable,
+          _ => apiErrorText(l10n, error),
+        }),
       ),
     );
   return false;

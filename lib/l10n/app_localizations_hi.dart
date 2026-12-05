@@ -2486,7 +2486,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get mockPatternUnverified =>
-      'इस परीक्षा का आधिकारिक पैटर्न अभी सत्यापित नहीं हो सका है, इसलिए पूर्ण टेस्ट बंद है। विषयवार, अध्यायवार और कस्टम टेस्ट उपलब्ध हैं।';
+      'इस परीक्षा का आधिकारिक पैटर्न सत्यापन के अधीन है, इसलिए यह फुल-लेंथ टेस्ट अभी उपलब्ध नहीं है।';
 
   @override
   String get mockPatternUnmapped =>
@@ -3190,4 +3190,1389 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get auditSecondarySource =>
       'द्वितीयक संदर्भ (आधिकारिक पाठ्यक्रम का प्रमाण नहीं)';
+
+  @override
+  String get caExam => 'परीक्षा';
+
+  @override
+  String get caRefresh => 'रीफ़्रेश करें';
+
+  @override
+  String get caCustomRange => 'तिथि सीमा चुनें';
+
+  @override
+  String get caRangeTooLong => 'तिथि सीमा अधिकतम 366 दिनों की हो सकती है।';
+
+  @override
+  String get caAllTopics => 'सभी विषय';
+
+  @override
+  String get caSelection => 'आपका चयन';
+
+  @override
+  String get caClearSelection => 'साफ़ करें';
+
+  @override
+  String caRecordCount(int count) {
+    return '$count सत्यापित रिकॉर्ड';
+  }
+
+  @override
+  String get caPeriodHint =>
+      'पढ़ने के लिए एक महीना, सप्ताह, कई महीने या तिथि सीमा चुनें।';
+
+  @override
+  String get caActionNotes => 'स्टडी नोट्स';
+
+  @override
+  String get caActionRevision => 'क्विक रिवीज़न';
+
+  @override
+  String get caActionPractice => 'अभ्यास प्रश्न';
+
+  @override
+  String get caActionMock => 'मॉक टेस्ट';
+
+  @override
+  String get caPreparing =>
+      'सत्यापित रिकॉर्ड से तैयार किया जा रहा है… इसमें एक मिनट लग सकता है।';
+
+  @override
+  String get caReusedNotes => 'पहले से उपलब्ध — सहेजे गए नोट्स खुल रहे हैं';
+
+  @override
+  String get caReusedRevision =>
+      'पहले से उपलब्ध — सहेजा गया रिवीज़न खुल रहा है';
+
+  @override
+  String get caReusedQuestions =>
+      'इस चयन के लिए पहले से तैयार प्रश्न उपयोग किए जा रहे हैं';
+
+  @override
+  String get caErrNoRecords =>
+      'इस चयन से कोई सत्यापित समसामयिकी मेल नहीं खाती।';
+
+  @override
+  String get caErrInsufficient =>
+      'इसके लिए पर्याप्त सत्यापित समसामयिकी नहीं है। लंबी अवधि या दूसरी श्रेणी चुनें।';
+
+  @override
+  String get caErrTooLarge =>
+      'इस चयन में बहुत अधिक रिकॉर्ड हैं। इसे एक सप्ताह, श्रेणी या विषय तक सीमित करें।';
+
+  @override
+  String get caErrNoNewQuestions =>
+      'आप इस चयन के सभी प्रश्नों का अभ्यास कर चुके हैं। दूसरी अवधि या श्रेणी चुनें।';
+
+  @override
+  String get caErrGenerating =>
+      'यह अभी किसी अन्य छात्र के लिए तैयार हो रहा है। कृपया एक मिनट बाद फिर प्रयास करें।';
+
+  @override
+  String get mockPatternUnderVerification => 'पैटर्न सत्यापन के अधीन';
+
+  @override
+  String get mockFullOnlyNote =>
+      'मॉक टेस्ट में केवल फुल-लेंथ परीक्षाएँ हैं। विषय, अध्याय या टॉपिक के अनुसार टेस्ट के लिए प्रैक्टिस का उपयोग करें।';
+
+  @override
+  String get mockSelectExam => 'अपनी परीक्षा चुनें';
+
+  @override
+  String get mockSelectStage => 'परीक्षा चरण चुनें';
+
+  @override
+  String mockVerifiedSource(String title, String date) {
+    return '$title से सत्यापित · जाँच $date';
+  }
+
+  @override
+  String get mockSectionalTiming => 'हर सेक्शन का अलग टाइमर';
+
+  @override
+  String get mockOverallTiming => 'पूरे टेस्ट के लिए एक टाइमर';
+
+  @override
+  String get mockNegativeNone => 'कोई नकारात्मक अंकन नहीं';
+
+  @override
+  String get mockTestsAvailable => 'नए टेस्ट के लिए प्रश्न तैयार';
+
+  @override
+  String get mockTestsNotReady => 'अभी पर्याप्त स्वीकृत प्रश्न नहीं हैं';
+
+  @override
+  String get mockLatestPerformance => 'नवीनतम प्रदर्शन';
+
+  @override
+  String get mockInstructionsTitle => 'परीक्षा निर्देश';
+
+  @override
+  String get mockInstrQuestions => 'कुल प्रश्न';
+
+  @override
+  String get mockInstrMarks => 'कुल अंक';
+
+  @override
+  String get mockInstrDuration => 'अवधि';
+
+  @override
+  String get mockInstrLanguage => 'भाषा';
+
+  @override
+  String get mockInstrDistribution => 'विषयवार वितरण';
+
+  @override
+  String get mockInstrMarking => 'अंकन योजना';
+
+  @override
+  String get mockInstrImportant => 'महत्वपूर्ण निर्देश';
+
+  @override
+  String mockInstrMinutes(int minutes) {
+    return '$minutes मिनट';
+  }
+
+  @override
+  String mockInstrSectionRow(int questions, String marks) {
+    return '$questions प्रश्न · $marks अंक';
+  }
+
+  @override
+  String mockInstrCorrect(String marks) {
+    return 'सही उत्तर: +$marks';
+  }
+
+  @override
+  String mockInstrWrong(String negative) {
+    return 'गलत उत्तर: −$negative';
+  }
+
+  @override
+  String get mockInstrBlank => 'उत्तर नहीं दिया: 0';
+
+  @override
+  String get mockInstr1 =>
+      'टाइमर तभी शुरू होगा जब आप शुरू करने की पुष्टि करेंगे। समय सर्वर पर रखा जाता है और ऐप छोड़ने पर भी चलता रहता है।';
+
+  @override
+  String get mockInstr2 =>
+      'समय समाप्त होने पर आपके सहेजे गए उत्तरों के साथ टेस्ट अपने आप सबमिट हो जाएगा।';
+
+  @override
+  String get mockInstrSectional =>
+      'हर सेक्शन का अपना समय है। समय पूरा होने पर सेक्शन बंद हो जाता है और अगला खुल जाता है। बंद सेक्शन में वापस नहीं जा सकते।';
+
+  @override
+  String get mockInstrOverall =>
+      'आप सभी प्रश्नों और सेक्शनों के बीच स्वतंत्र रूप से जा सकते हैं।';
+
+  @override
+  String get mockInstr4 =>
+      'उत्तर अपने आप सहेजे जाते हैं। जिन प्रश्नों को फिर से देखना है उनके लिए \"समीक्षा हेतु चिह्नित करें\" का उपयोग करें।';
+
+  @override
+  String get mockInstr5 =>
+      'सही उत्तर और व्याख्या केवल सबमिट करने के बाद दिखाए जाते हैं।';
+
+  @override
+  String get mockAcknowledge => 'मैंने परीक्षा निर्देश पढ़ और समझ लिए हैं।';
+
+  @override
+  String get mockStartMockTest => 'मॉक टेस्ट शुरू करें';
+
+  @override
+  String get mockStartConfirmBody =>
+      'क्या आप वाकई यह फुल-लेंथ मॉक टेस्ट शुरू करना चाहते हैं?';
+
+  @override
+  String get mockYesStart => 'हाँ, टेस्ट शुरू करें';
+
+  @override
+  String mockQuestionOf(int n, int total) {
+    return 'प्रश्न $n / $total';
+  }
+
+  @override
+  String mockTimeRemaining(String time) {
+    return 'शेष समय: $time';
+  }
+
+  @override
+  String mockSectionTime(String section, String time) {
+    return '$section · $time शेष';
+  }
+
+  @override
+  String get mockPrevious => 'पिछला';
+
+  @override
+  String get mockNext => 'अगला';
+
+  @override
+  String get mockSaveNext => 'सहेजें और अगला';
+
+  @override
+  String get mockMarkReview => 'समीक्षा हेतु चिह्नित करें';
+
+  @override
+  String get mockUnmarkReview => 'चिह्न हटाएँ';
+
+  @override
+  String get mockClearResponse => 'उत्तर हटाएँ';
+
+  @override
+  String get mockSubmitTest => 'टेस्ट सबमिट करें';
+
+  @override
+  String mockQuestionMarks(String marks, String negative) {
+    return '+$marks / −$negative';
+  }
+
+  @override
+  String get cbtAnsweredMarked => 'उत्तर दिया और समीक्षा हेतु चिह्नित';
+
+  @override
+  String get mockSaveOffline =>
+      'अभी सहेजा नहीं गया — कनेक्शन नहीं है। आपके उत्तर यहाँ सुरक्षित हैं और कनेक्शन आने पर सहेजे जाएँगे।';
+
+  @override
+  String get mockSubmitConfirmTitle => 'टेस्ट सबमिट करें?';
+
+  @override
+  String get mockSubmitConfirmBody =>
+      'क्या आप वाकई अपना फुल-लेंथ मॉक टेस्ट सबमिट करना चाहते हैं? सबमिट करने के बाद आप अपने उत्तर नहीं बदल सकेंगे।';
+
+  @override
+  String get mockContinueTest => 'टेस्ट जारी रखें';
+
+  @override
+  String get mockFinalSubmit => 'अंतिम सबमिट';
+
+  @override
+  String get mockSumTotal => 'कुल प्रश्न';
+
+  @override
+  String get mockSumAnswered => 'उत्तर दिए';
+
+  @override
+  String get mockSumNotAnswered => 'उत्तर नहीं दिए';
+
+  @override
+  String get mockSumMarked => 'समीक्षा हेतु चिह्नित';
+
+  @override
+  String get mockSumNotVisited => 'नहीं देखे';
+
+  @override
+  String get mockTimeUpSubmitting => 'समय समाप्त। आपका टेस्ट सबमिट हो रहा है…';
+
+  @override
+  String get mockSubmitFailedRetry =>
+      'आपका टेस्ट अभी सबमिट नहीं हो सका। आपके सहेजे गए उत्तर सर्वर पर सुरक्षित हैं। कनेक्शन जाँचें और फिर प्रयास करें।';
+
+  @override
+  String get mockClosedBody => 'यह टेस्ट पहले ही सबमिट हो चुका है।';
+
+  @override
+  String get mockLeaveTitle => 'टेस्ट छोड़ें?';
+
+  @override
+  String get mockLeaveBody =>
+      'आपके उत्तर सहेजे गए हैं और टाइमर चलता रहेगा। आप मॉक टेस्ट से फिर शुरू कर सकते हैं।';
+
+  @override
+  String get mockLeave => 'छोड़ें';
+
+  @override
+  String get mockResultTitle => 'स्कोरकार्ड';
+
+  @override
+  String get mockFinalScore => 'अंतिम स्कोर';
+
+  @override
+  String get mockMaxMarks => 'अधिकतम अंक';
+
+  @override
+  String get mockMarksObtained => 'सही उत्तरों के अंक';
+
+  @override
+  String get mockNegativeMarks => 'नकारात्मक अंक';
+
+  @override
+  String get mockAttempted => 'प्रयास किए';
+
+  @override
+  String get mockCorrect => 'सही';
+
+  @override
+  String get mockIncorrect => 'गलत';
+
+  @override
+  String get mockUnattempted => 'छोड़े गए';
+
+  @override
+  String get mockAccuracy => 'सटीकता';
+
+  @override
+  String get mockTimeTaken => 'लिया गया समय';
+
+  @override
+  String get mockCompletion => 'स्थिति';
+
+  @override
+  String get mockCompletedManual => 'सबमिट किया गया';
+
+  @override
+  String get mockCompletedAuto => 'स्वतः सबमिट (समय समाप्त)';
+
+  @override
+  String get mockSectionAnalysis => 'सेक्शनवार विश्लेषण';
+
+  @override
+  String mockSectionStats(
+    int attempted,
+    int total,
+    int correct,
+    int incorrect,
+    int unattempted,
+  ) {
+    return '$attempted/$total प्रयास · $correct सही · $incorrect गलत · $unattempted छोड़े';
+  }
+
+  @override
+  String mockSectionMarks(String score, String max, String accuracy) {
+    return '$score / $max अंक · $accuracy% सटीकता';
+  }
+
+  @override
+  String get mockPerformanceAnalysis => 'प्रदर्शन विश्लेषण';
+
+  @override
+  String get mockAiSummary => 'इस प्रयास का AI सारांश';
+
+  @override
+  String get mockRuleBased => 'केवल इस टेस्ट में आपके उत्तरों पर आधारित।';
+
+  @override
+  String get mockAnalysisUnavailable =>
+      'विश्लेषण लोड नहीं हो सका। आपके स्कोर पर कोई असर नहीं है।';
+
+  @override
+  String get mockStrong => 'मज़बूत क्षेत्र';
+
+  @override
+  String get mockWeak => 'सुधार की ज़रूरत';
+
+  @override
+  String mockInsLowAccuracy(String value) {
+    return 'सटीकता $value% है। कम अनुमान लगाकर नकारात्मक अंक बचाए जा सकते हैं।';
+  }
+
+  @override
+  String mockInsHighAccuracy(String value) {
+    return 'सटीकता $value% है — आपके प्रयास किए गए उत्तर भरोसेमंद हैं।';
+  }
+
+  @override
+  String mockInsLowAttempt(String value) {
+    return 'आपने $value% प्रश्नों का प्रयास किया।';
+  }
+
+  @override
+  String mockInsNegative(String value) {
+    return 'नकारात्मक अंकन से आपके $value अंक कटे।';
+  }
+
+  @override
+  String get mockInsTimeRanOut => 'सबमिट करने से पहले समय समाप्त हो गया।';
+
+  @override
+  String mockInsFinishedEarly(String value) {
+    return 'आपने केवल $value% समय का उपयोग किया और प्रश्न छोड़ दिए।';
+  }
+
+  @override
+  String get mockInsNoAttempts => 'किसी प्रश्न का प्रयास नहीं किया गया।';
+
+  @override
+  String get mockRevisionTitle => 'आपके लिए क्विक रिवीजन';
+
+  @override
+  String mockRevisionReason(int incorrect, int attempted, String accuracy) {
+    return '$attempted प्रयास में $incorrect गलत ($accuracy% सटीकता)';
+  }
+
+  @override
+  String get mockOpenRevision => 'क्विक रिवीजन';
+
+  @override
+  String get mockOpenNotes => 'स्टडी नोट्स';
+
+  @override
+  String get mockPractiseTopic => 'प्रैक्टिस';
+
+  @override
+  String get mockNoWeakTopics => 'इस प्रयास में कोई कमज़ोर टॉपिक नहीं।';
+
+  @override
+  String get mockViewReview => 'उत्तर समीक्षा';
+
+  @override
+  String get mockBackToMocks => 'मॉक टेस्ट पर वापस';
+
+  @override
+  String get mockViewResult => 'परिणाम देखें';
+
+  @override
+  String get mockNoAttemptYet => 'अभी कोई प्रयास सबमिट नहीं हुआ।';
+
+  @override
+  String get errorAccountSuspended =>
+      'यह खाता निलंबित है। कृपया सहायता से संपर्क करें।';
+
+  @override
+  String get previous => 'पिछला';
+
+  @override
+  String get adminDashboardTitle => 'एडमिन डैशबोर्ड';
+
+  @override
+  String get adminEntrySub =>
+      'उपयोगकर्ता, भूमिकाएँ, परीक्षा पैटर्न और लाइव आँकड़े';
+
+  @override
+  String get adminDeniedTitle => 'केवल एडमिन';
+
+  @override
+  String get adminDeniedBody => 'आपके खाते को इस पेज की अनुमति नहीं है।';
+
+  @override
+  String get adminFullAccess => 'पूर्ण अनुमति';
+
+  @override
+  String get adminOverview => 'अवलोकन';
+
+  @override
+  String get adminManage => 'प्रबंधन';
+
+  @override
+  String get adminRoleSuper => 'सुपर एडमिन';
+
+  @override
+  String get adminRoleAdmin => 'एडमिन';
+
+  @override
+  String get adminRoleUser => 'छात्र';
+
+  @override
+  String get adminStatusActive => 'सक्रिय';
+
+  @override
+  String get adminStatusSuspended => 'निलंबित';
+
+  @override
+  String get adminUsersTitle => 'उपयोगकर्ता और भूमिकाएँ';
+
+  @override
+  String get adminUsersSub => 'खाते खोजें, एडमिन बनाएँ, निलंबित करें';
+
+  @override
+  String get adminPatternsTitle => 'परीक्षा पैटर्न';
+
+  @override
+  String get adminPatternsSub => 'हर परीक्षा चरण की सत्यापन स्थिति';
+
+  @override
+  String get adminPatternsHelp =>
+      'केवल सत्यापित पैटर्न और सत्यापित अंकन वाले चरणों पर ही फुल-लेंथ मॉक टेस्ट चलते हैं। पैटर्न बैकएंड रिसर्च फ़ाइल में अपडेट होते हैं।';
+
+  @override
+  String get adminActivityTitle => 'एडमिन गतिविधि';
+
+  @override
+  String get adminActivitySub => 'भूमिका और खाता स्थिति में बदलाव';
+
+  @override
+  String get adminStudentPreview => 'छात्र ऐप खोलें';
+
+  @override
+  String get adminStudentPreviewSub =>
+      'इसी खाते से छात्र के रूप में ऐप उपयोग करें';
+
+  @override
+  String get adminStatUsers => 'पंजीकृत उपयोगकर्ता';
+
+  @override
+  String get adminStatActive => 'सक्रिय (30 दिन)';
+
+  @override
+  String get adminStatAdmins => 'एडमिन';
+
+  @override
+  String get adminStatSuspended => 'निलंबित';
+
+  @override
+  String get adminStatExams => 'परीक्षाएँ';
+
+  @override
+  String get adminStatPatterns => 'तैयार / कुल पैटर्न';
+
+  @override
+  String get adminStatBankApproved => 'स्वीकृत प्रश्न';
+
+  @override
+  String get adminStatBankPending => 'समीक्षा हेतु प्रश्न';
+
+  @override
+  String get adminStatMockAttempts => 'पूर्ण मॉक पूरे / शुरू';
+
+  @override
+  String get adminStatAiCalls => 'AI कॉल (24 घंटे)';
+
+  @override
+  String get adminPermQuestions => 'प्रश्न बैंक';
+
+  @override
+  String get adminPermPapers => 'मॉक पेपर';
+
+  @override
+  String get adminPermPatterns => 'परीक्षा पैटर्न';
+
+  @override
+  String get adminPermContent => 'नोट्स और रिवीजन';
+
+  @override
+  String get adminPermAnalytics => 'विश्लेषण';
+
+  @override
+  String get adminPermUsers => 'उपयोगकर्ता देखें';
+
+  @override
+  String get adminPermissionsTitle => 'एडमिन अनुमतियाँ';
+
+  @override
+  String get adminUserSearchHint => 'नाम, ईमेल या मोबाइल';
+
+  @override
+  String get adminFilterAll => 'सभी';
+
+  @override
+  String get adminNoUsers => 'कोई उपयोगकर्ता नहीं मिला';
+
+  @override
+  String adminUsersCount(int count) {
+    return '$count उपयोगकर्ता';
+  }
+
+  @override
+  String get adminManageUser => 'उपयोगकर्ता प्रबंधित करें';
+
+  @override
+  String get adminMakeAdmin => 'एडमिन बनाएँ…';
+
+  @override
+  String get adminEditPermissions => 'अनुमतियाँ बदलें…';
+
+  @override
+  String get adminMakeSuper => 'सुपर एडमिन बनाएँ';
+
+  @override
+  String get adminRevoke => 'एडमिन अनुमति हटाएँ';
+
+  @override
+  String get adminSuspend => 'खाता निलंबित करें';
+
+  @override
+  String get adminReactivate => 'खाता फिर सक्रिय करें';
+
+  @override
+  String get adminConfirm => 'पुष्टि करें';
+
+  @override
+  String get adminSaved => 'सहेजा गया';
+
+  @override
+  String get adminErrLastSuper =>
+      'अंतिम सक्रिय सुपर एडमिन को हटाया या निलंबित नहीं किया जा सकता।';
+
+  @override
+  String get adminErrSelf => 'आप अपनी भूमिका या स्थिति नहीं बदल सकते।';
+
+  @override
+  String get adminErrNoPermission => 'इस कार्य की अनुमति आपके पास नहीं है।';
+
+  @override
+  String get adminReasonNotVerified => 'पैटर्न सत्यापन में है';
+
+  @override
+  String get adminReasonMarking => 'अंकन योजना सत्यापित नहीं';
+
+  @override
+  String get adminReasonNoSections => 'अनुभाग या अवधि नहीं';
+
+  @override
+  String get adminReasonUnmapped => 'एक अनुभाग पाठ्यक्रम से नहीं जुड़ा';
+
+  @override
+  String get adminReasonNoPattern => 'अभी कोई पैटर्न शोधित नहीं';
+
+  @override
+  String get adminPatternReady => 'फुल-लेंथ मॉक के लिए तैयार';
+
+  @override
+  String get adminPatternPending => 'छात्रों के लिए उपलब्ध नहीं';
+
+  @override
+  String adminPatternFigures(int questions, String marks, int minutes) {
+    return '$questions प्रश्न · $marks अंक · $minutes मिनट';
+  }
+
+  @override
+  String adminVerifiedOn(String date) {
+    return '$date को सत्यापित';
+  }
+
+  @override
+  String get adminNoActivity => 'अभी कोई एडमिन गतिविधि नहीं';
+
+  @override
+  String adminBy(String name) {
+    return '$name द्वारा';
+  }
+
+  @override
+  String get mockInProgress => 'जारी';
+
+  @override
+  String get mockExpired => 'समय समाप्त — जमा नहीं';
+
+  @override
+  String get mockCompleted => 'पूर्ण';
+
+  @override
+  String get mockFinish => 'समाप्त करें और जमा करें';
+
+  @override
+  String get mockPapersTitle => 'उपलब्ध मॉक टेस्ट';
+
+  @override
+  String get mockNoPapers =>
+      'इस परीक्षा के लिए अभी कोई स्वीकृत फुल-लेंथ मॉक टेस्ट उपलब्ध नहीं है। नए पेपर तैयार किए जा रहे हैं।';
+
+  @override
+  String mockSectionQuestions(int count) {
+    return '$count प्रश्न';
+  }
+
+  @override
+  String get paperBankTitle => 'मॉक पेपर बैंक';
+
+  @override
+  String get paperBankSub =>
+      'फुल-लेंथ पेपर बनाएँ, जाँचें, स्वीकृत और प्रकाशित करें';
+
+  @override
+  String get paperJobsTitle => 'जनरेशन जॉब';
+
+  @override
+  String get paperJobsSub => 'कतार, चल रहे और विफल जनरेशन, पुनः प्रयास सहित';
+
+  @override
+  String get paperAutomationTitle => 'पेपर ऑटोमेशन';
+
+  @override
+  String get paperAutomationSub => 'इन्वेंटरी, पुनःपूर्ति, AI बजट, ऑटो-प्रकाशन';
+
+  @override
+  String get paperAutomationHelp =>
+      'हर बना पेपर एडमिन की स्वीकृति का इंतज़ार करता है। ऑटो-प्रकाशन तब तक बंद रहता है जब तक सुपर एडमिन किसी परीक्षा चरण के लिए इसे चालू न करें; तब भी केवल बिना त्रुटि, बिना चेतावनी और बिना AI-लिखित प्रश्नों वाले पेपर ही अपने आप प्रकाशित होते हैं।';
+
+  @override
+  String get paperStatusFailed => 'जाँच विफल';
+
+  @override
+  String get paperStatusPending => 'समीक्षा लंबित';
+
+  @override
+  String get paperStatusApproved => 'स्वीकृत';
+
+  @override
+  String get paperStatusPublished => 'प्रकाशित';
+
+  @override
+  String get paperStatusUnpublished => 'अप्रकाशित';
+
+  @override
+  String get paperStatusRejected => 'अस्वीकृत';
+
+  @override
+  String get paperGenerate => 'पेपर बनाएँ';
+
+  @override
+  String get paperGenerateHelp =>
+      'पेपर सत्यापित पैटर्न पर स्वीकृत बैंक प्रश्नों से बनते हैं। AI केवल कम पड़ने वाले अनुभाग को मासिक बजट के भीतर भरता है। नए पेपर समीक्षा का इंतज़ार करते हैं।';
+
+  @override
+  String get paperExamStage => 'परीक्षा चरण और भाषा';
+
+  @override
+  String get paperCount => 'पेपरों की संख्या';
+
+  @override
+  String get paperFewer => 'कम';
+
+  @override
+  String get paperMore => 'अधिक';
+
+  @override
+  String get paperQueue => 'जनरेशन कतार में डालें';
+
+  @override
+  String get paperQueued =>
+      'जनरेशन कतार में है। ऐप बंद करने पर भी यह सर्वर पर चलेगा।';
+
+  @override
+  String get paperNone => 'अभी यहाँ कोई पेपर नहीं';
+
+  @override
+  String paperVersion(int version) {
+    return 'v$version';
+  }
+
+  @override
+  String paperErrors(int count) {
+    return '$count त्रुटियाँ';
+  }
+
+  @override
+  String paperWarnings(int count) {
+    return '$count चेतावनियाँ';
+  }
+
+  @override
+  String paperAiQuestions(int count) {
+    return '$count AI प्रश्न';
+  }
+
+  @override
+  String get paperAutoPublished => 'स्वतः प्रकाशित';
+
+  @override
+  String paperAiBudget(int used, int budget) {
+    return 'इस महीने AI प्रश्न: $budget में से $used';
+  }
+
+  @override
+  String get paperMostAttempted => 'सबसे अधिक प्रयास';
+
+  @override
+  String paperUsageLine(int attempts, int completed, String average) {
+    return '$attempts प्रयास · $completed पूर्ण · औसत $average%';
+  }
+
+  @override
+  String get paperPreviewTitle => 'पेपर पूर्वावलोकन';
+
+  @override
+  String get paperApprove => 'स्वीकृत करें';
+
+  @override
+  String get paperPublish => 'प्रकाशित करें';
+
+  @override
+  String get paperUnpublish => 'अप्रकाशित करें';
+
+  @override
+  String get paperReject => 'अस्वीकार करें';
+
+  @override
+  String get paperRejectReason => 'कारण (आवश्यक)';
+
+  @override
+  String get paperNewVersion => 'नया संस्करण';
+
+  @override
+  String get paperNewVersionDone => 'समीक्षा के लिए नया संस्करण बना';
+
+  @override
+  String get paperRevalidate => 'जाँच फिर चलाएँ';
+
+  @override
+  String paperReviewNote(String note) {
+    return 'समीक्षा टिप्पणी: $note';
+  }
+
+  @override
+  String get paperValidation => 'सत्यापन रिपोर्ट';
+
+  @override
+  String get paperAllChecksPassed => 'सभी जाँच सफल';
+
+  @override
+  String paperQuestions(int count) {
+    return 'प्रश्न ($count)';
+  }
+
+  @override
+  String get paperReplace => 'बदलें';
+
+  @override
+  String get paperReplaced => 'प्रश्न बदला और जाँच फिर चली';
+
+  @override
+  String get paperAiTag => 'AI-लिखित';
+
+  @override
+  String paperExplanation(String text) {
+    return 'व्याख्या: $text';
+  }
+
+  @override
+  String get jobQueued => 'कतार में';
+
+  @override
+  String get jobRunning => 'चल रहा';
+
+  @override
+  String get jobSucceeded => 'सफल';
+
+  @override
+  String get jobFailed => 'विफल जॉब';
+
+  @override
+  String get jobNone => 'कोई जनरेशन जॉब नहीं';
+
+  @override
+  String jobProgress(int done, int total) {
+    return '$total में से $done पेपर';
+  }
+
+  @override
+  String jobTrigger(String trigger) {
+    return '$trigger द्वारा';
+  }
+
+  @override
+  String jobFailedPapers(int count) {
+    return '$count जाँच विफल';
+  }
+
+  @override
+  String get jobRetry => 'पुनः प्रयास';
+
+  @override
+  String get paperEmergencyStop => 'सारा ऑटो-प्रकाशन रोकें';
+
+  @override
+  String get paperEmergencyStopSub =>
+      'आपात स्विच: चालू होने पर कोई भी पेपर एडमिन के बिना प्रकाशित नहीं होगा।';
+
+  @override
+  String get paperSuperOnly => 'इसे केवल सुपर एडमिन बदल सकते हैं।';
+
+  @override
+  String get paperAiBudgetTitle => 'मासिक AI प्रश्न बजट';
+
+  @override
+  String get paperAiBudgetLabel => 'प्रति माह प्रश्न';
+
+  @override
+  String get paperEditBudget => 'बजट बदलें';
+
+  @override
+  String paperInventory(int published, int review, int failed) {
+    return 'प्रकाशित $published · समीक्षा में $review · विफल $failed';
+  }
+
+  @override
+  String paperActiveJob(String status) {
+    return 'जॉब: $status';
+  }
+
+  @override
+  String get paperReplenish => 'स्वचालित पुनःपूर्ति';
+
+  @override
+  String get paperReplenishSub =>
+      'प्रकाशित पेपर न्यूनतम से कम होने पर पेपर बनाएँ';
+
+  @override
+  String get paperTarget => 'लक्ष्य पेपर';
+
+  @override
+  String get paperMinimum => 'न्यूनतम प्रकाशित';
+
+  @override
+  String get paperBatch => 'प्रति रन पेपर';
+
+  @override
+  String get paperAllowAi => 'AI से पूर्ति की अनुमति';
+
+  @override
+  String get paperAllowAiSub => 'केवल बैंक में कमी होने पर AI से प्रश्न लिखें';
+
+  @override
+  String get paperAutoPublish => 'साफ़ पेपर स्वतः प्रकाशित करें';
+
+  @override
+  String get paperAutoPublishSub =>
+      'डिफ़ॉल्ट रूप से बंद। पर्याप्त समीक्षित पेपर के बाद ही चालू करें।';
+
+  @override
+  String get paperSave => 'सहेजें';
+
+  @override
+  String get mockPaperUnavailable =>
+      'यह मॉक टेस्ट अब उपलब्ध नहीं है। सूची ताज़ा कर दी गई है।';
+
+  @override
+  String paperReviewWarnings(int count) {
+    return '$count चेतावनियाँ देखें';
+  }
+
+  @override
+  String get paperReviewWarningsBody =>
+      'केवल तभी आगे बढ़ें जब आपने इन्हें जाँच लिया हो और पेपर को इसी रूप में स्वीकार करते हों। आपका निर्णय दर्ज किया जाएगा।';
+
+  @override
+  String get visualUnavailable =>
+      'इस प्रश्न का चार्ट नहीं दिखाया जा सका। यदि आप उत्तर नहीं दे पा रहे हैं तो प्रश्न रिपोर्ट करें।';
+
+  @override
+  String visualUnit(String unit) {
+    return 'मान $unit में';
+  }
+
+  @override
+  String get visualBar => 'दंड आरेख';
+
+  @override
+  String get visualGroupedBar => 'समूहित दंड आरेख';
+
+  @override
+  String get visualStackedBar => 'स्टैक्ड दंड आरेख';
+
+  @override
+  String get visualLine => 'रेखा ग्राफ';
+
+  @override
+  String get visualPie => 'पाई चार्ट';
+
+  @override
+  String get visualDoughnut => 'डोनट चार्ट';
+
+  @override
+  String get visualTable => 'डेटा तालिका';
+
+  @override
+  String get noteFigureUnavailable => 'यह चित्र नहीं दिखाया जा सका';
+
+  @override
+  String get noteIllustrativeData =>
+      'उदाहरण के लिए आँकड़े (हल किया गया उदाहरण)';
+
+  @override
+  String get noteFigureZoom => 'ज़ूम';
+
+  @override
+  String get noteWriting => 'लिखा जा रहा है…';
+
+  @override
+  String get noteNewSection => 'नया भाग जुड़ा';
+
+  @override
+  String get adminFullAccessControl => 'पूर्ण अनुमति और नियंत्रण';
+
+  @override
+  String get adminQuestionStatus => 'प्रश्नों की स्थिति';
+
+  @override
+  String get adminMockStatus => 'फुल-लेंथ मॉक टेस्ट';
+
+  @override
+  String get adminStarted => 'शुरू किए';
+
+  @override
+  String adminCompletionRate(int percent) {
+    return 'शुरू किए गए मॉक में से $percent% पूरे';
+  }
+
+  @override
+  String adminApprovedShare(int percent) {
+    return 'बैंक के $percent% प्रश्न स्वीकृत';
+  }
+
+  @override
+  String get adminFilterAllRoles => 'सभी भूमिकाएँ';
+
+  @override
+  String get adminFilterAllStatus => 'सभी स्थितियाँ';
+
+  @override
+  String adminSuspendConfirm(String name) {
+    return 'खाता दोबारा सक्रिय होने तक $name साइन इन नहीं कर पाएँगे।';
+  }
+
+  @override
+  String adminReactivateConfirm(String name) {
+    return '$name फिर से साइन इन कर पाएँगे।';
+  }
+
+  @override
+  String adminRoleConfirm(String name, String role) {
+    return '$name की भूमिका बदलकर $role करें?';
+  }
+
+  @override
+  String get adminUserDetail => 'उपयोगकर्ता विवरण';
+
+  @override
+  String get adminUserAccount => 'खाता';
+
+  @override
+  String get adminMobileLabel => 'मोबाइल';
+
+  @override
+  String get adminEmailLabel => 'ईमेल';
+
+  @override
+  String get adminTargetExam => 'लक्ष्य परीक्षा';
+
+  @override
+  String get adminJoined => 'जुड़े';
+
+  @override
+  String get adminLastLogin => 'अंतिम साइन-इन';
+
+  @override
+  String get adminNoPermissions => 'कोई एडमिन अनुमति नहीं दी गई';
+
+  @override
+  String get adminActionsTitle => 'कार्रवाइयाँ';
+
+  @override
+  String get adminReadOnlyUsers =>
+      'केवल सुपर एडमिन भूमिका या खाते की स्थिति बदल सकते हैं।';
+
+  @override
+  String get adminHistoryTitle => 'गतिविधि इतिहास';
+
+  @override
+  String get adminNoHistory => 'अभी तक भूमिका या स्थिति में कोई बदलाव नहीं';
+
+  @override
+  String get adminActionRole => 'भूमिका बदली';
+
+  @override
+  String get adminActionStatus => 'खाते की स्थिति बदली';
+
+  @override
+  String get adminActionProvision => 'सुपर एडमिन बनाया गया';
+
+  @override
+  String get adminPatternStages => 'परीक्षा चरण';
+
+  @override
+  String get adminPatternVerified => 'सत्यापित';
+
+  @override
+  String get adminPatternUnverified => 'असत्यापित';
+
+  @override
+  String get adminPatternReadyShort => 'तैयार';
+
+  @override
+  String get adminPatternPendingShort => 'तैयार नहीं';
+
+  @override
+  String get adminPatternSearchHint => 'परीक्षा या चरण खोजें';
+
+  @override
+  String get adminNoPatterns => 'इन फ़िल्टर से कोई पैटर्न नहीं मिला';
+
+  @override
+  String get adminPatternSummary => 'पैटर्न सारांश';
+
+  @override
+  String get adminPatternQuestions => 'प्रश्न';
+
+  @override
+  String get adminPatternMarks => 'कुल अंक';
+
+  @override
+  String get adminPatternDuration => 'अवधि';
+
+  @override
+  String get adminPatternNegative => 'नकारात्मक अंकन';
+
+  @override
+  String get adminNoNegative => 'कोई नकारात्मक अंकन नहीं';
+
+  @override
+  String get adminNegativeBySection => 'खंड के अनुसार अलग';
+
+  @override
+  String get adminPatternSections => 'खंड';
+
+  @override
+  String get adminPatternVersion => 'संस्करण';
+
+  @override
+  String get adminPatternVerification => 'सत्यापन';
+
+  @override
+  String get adminPatternStructure => 'खंड संरचना';
+
+  @override
+  String get adminSources => 'स्रोत';
+
+  @override
+  String get adminNoSources => 'कोई स्रोत दर्ज नहीं';
+
+  @override
+  String get adminPatternReadOnly =>
+      'पैटर्न यहाँ केवल देखने के लिए हैं। ये सर्वर पर सत्यापित पैटर्न डेटा से ही बदलते हैं।';
+
+  @override
+  String adminMinutes(int minutes) {
+    return '$minutes मिनट';
+  }
+
+  @override
+  String adminQuestionsCount(int count) {
+    return '$count प्रश्न';
+  }
+
+  @override
+  String adminMarksEach(String marks) {
+    return 'प्रत्येक $marks अंक';
+  }
+
+  @override
+  String get adminActivitySearchHint => 'एडमिन या उपयोगकर्ता खोजें';
+
+  @override
+  String get adminNoMatches => 'इन फ़िल्टर से कुछ नहीं मिला';
+
+  @override
+  String get adminActivityLatest => 'नवीनतम 30 बदलाव दिखाए जा रहे हैं';
+
+  @override
+  String get refresh => 'रीफ़्रेश करें';
+
+  @override
+  String get jobStatusFailed => 'विफल';
+
+  @override
+  String paperBudgetUsed(int count) {
+    return 'उपयोग $count';
+  }
+
+  @override
+  String paperBudgetLimit(int count) {
+    return 'बजट $count';
+  }
+
+  @override
+  String paperBudgetRemaining(int count) {
+    return 'शेष $count';
+  }
+
+  @override
+  String get paperAiThisMonth => 'इस महीने AI प्रश्न';
+
+  @override
+  String get paperListTitle => 'पेपर';
+
+  @override
+  String get paperSearchHint => 'पेपर या परीक्षा खोजें';
+
+  @override
+  String get paperAllExams => 'सभी परीक्षाएँ';
+
+  @override
+  String get paperAllStages => 'सभी चरण';
+
+  @override
+  String get paperAllLanguages => 'सभी भाषाएँ';
+
+  @override
+  String get paperChecksOk => 'जाँच पास';
+
+  @override
+  String get paperNoReadyStage =>
+      'अभी किसी परीक्षा चरण का पैटर्न सत्यापित नहीं है।';
+
+  @override
+  String get paperUnpublishConfirm =>
+      'छात्र अब यह पेपर नहीं देखेंगे। पहले के प्रयास सुरक्षित रहेंगे।';
+
+  @override
+  String paperErrorsTitle(int count) {
+    return '$count त्रुटियाँ';
+  }
+
+  @override
+  String get paperErrorsHint =>
+      'त्रुटियाँ स्वीकृति रोकती हैं। प्रश्न बदलें या पेपर अस्वीकार करें।';
+
+  @override
+  String paperWarningsTitle(int count) {
+    return '$count चेतावनियाँ';
+  }
+
+  @override
+  String get paperWarningsHint =>
+      'स्वीकृति से पहले चेतावनियों की समीक्षा और स्वीकार करना ज़रूरी है।';
+
+  @override
+  String get jobSearchHint => 'परीक्षा या चरण खोजें';
+
+  @override
+  String get jobCreated => 'बनाया गया';
+
+  @override
+  String get jobUpdated => 'अपडेट';
+
+  @override
+  String get jobStarted => 'शुरू';
+
+  @override
+  String get jobFinished => 'समाप्त';
+
+  @override
+  String get jobTriggerManual => 'एडमिन अनुरोध';
+
+  @override
+  String get jobTriggerReplenish => 'स्वचालित पूर्ति';
+
+  @override
+  String get jobTriggerRetry => 'पुनः प्रयास';
+
+  @override
+  String get jobTriggerLabel => 'किसके द्वारा';
+
+  @override
+  String get jobDetail => 'जॉब विवरण';
+
+  @override
+  String get jobScope => 'दायरा';
+
+  @override
+  String get paperLanguage => 'भाषा';
+
+  @override
+  String get jobPapers => 'पेपर';
+
+  @override
+  String get jobAttempts => 'प्रयास';
+
+  @override
+  String get jobRetryOf => 'इसका पुनः प्रयास';
+
+  @override
+  String get jobFailureReason => 'विफलता का कारण';
+
+  @override
+  String get jobLog => 'सर्वर लॉग';
+
+  @override
+  String get jobNoLog => 'अभी कोई लॉग नहीं';
+
+  @override
+  String get paperAutomationAdminNote =>
+      'आप पूर्ति और AI टॉप-अप बदल सकते हैं। AI बजट, आपात रोक और ऑटो-पब्लिश केवल सुपर एडमिन के लिए हैं।';
+
+  @override
+  String get paperAutoPublishTitle => 'ऑटो-पब्लिशिंग';
+
+  @override
+  String get paperStopOnConfirm =>
+      'जब तक आप इसे बंद नहीं करते, कोई पेपर एडमिन के बिना प्रकाशित नहीं होगा।';
+
+  @override
+  String get paperStopOffConfirm =>
+      'जिन चरणों में ऑटो-पब्लिश चालू है, वे बिना समीक्षा के साफ़ पेपर फिर प्रकाशित करेंगे।';
+
+  @override
+  String get paperStopActive => 'आपात रोक चालू';
+
+  @override
+  String get paperStopInactive => 'आपात रोक बंद';
+
+  @override
+  String paperAutoPublishStages(int count) {
+    return '$count चरणों में ऑटो-पब्लिश चालू';
+  }
+
+  @override
+  String get paperStageSettings => 'परीक्षा चरण के अनुसार सेटिंग';
+
+  @override
+  String get paperNoStages => 'कोई परीक्षा चरण सेट नहीं';
+
+  @override
+  String get paperInReview => 'समीक्षा में';
+
+  @override
+  String get paperReplenishGroup => 'पूर्ति';
+
+  @override
+  String get paperAiGroup => 'AI निर्माण';
+
+  @override
+  String get paperAutoPublishWarning =>
+      'इस चरण के साफ़ पेपर बिना एडमिन समीक्षा के छात्रों तक पहुँचेंगे। पर्याप्त समीक्षित पेपर के बाद ही इसे चालू करें।';
+
+  @override
+  String get paperAutoPublishEnable => 'चालू करें';
+
+  @override
+  String get paperAutoPublishOnNote =>
+      'सहेजने के बाद इस चरण में ऑटो-पब्लिश चालू होगा।';
+
+  @override
+  String get paperUnsaved => 'बिना सहेजे बदलाव';
+
+  @override
+  String get auditSubjectTrees => 'विषय वृक्ष';
+
+  @override
+  String get auditExams => 'ऑडिट की गई परीक्षाएँ';
+
+  @override
+  String get auditChaptersTotal => 'सभी वृक्षों में अध्याय';
+
+  @override
+  String get auditIssuesTotal => 'खुली समस्याएँ';
+
+  @override
+  String get auditOfficialChapters => 'आधिकारिक अध्याय';
+
+  @override
+  String get auditUnverifiedChapters => 'असत्यापित या ड्राफ़्ट';
+
+  @override
+  String get auditSearchHint => 'परीक्षा या विषय खोजें';
+
+  @override
+  String get auditClean => 'कोई समस्या नहीं';
+
+  @override
+  String auditIssueCount(int count) {
+    return '$count समस्याएँ';
+  }
+
+  @override
+  String get auditChaptersLabel => 'अध्याय';
+
+  @override
+  String get auditTopicsLabel => 'विषय';
+
+  @override
+  String get auditUnitsLabel => 'अंतिम इकाइयाँ';
+
+  @override
+  String get auditIssueSections => 'जाँचें';
 }

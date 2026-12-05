@@ -13,6 +13,7 @@ import '../../domain/study_note.dart';
 import '../providers/study_notes_providers.dart';
 import '../widgets/learning_path_widgets.dart';
 import '../widgets/note_blocks.dart';
+import '../widgets/note_visual_renderers.dart';
 import '../widgets/note_visuals.dart';
 
 /// Generated / saved notes: header, table of contents, collapsible sections.
@@ -127,6 +128,11 @@ List<NoteSec> noteSections(
             if (p.heading.isNotEmpty)
               NoteLevelHeading(p.heading, level: p.level),
             NoteText(p.body),
+            // Figures of this section, right where the text explains them.
+            if (p.visuals.isNotEmpty) ...[
+              const SizedBox(height: AppSpacing.sm),
+              for (final v in p.visuals) NoteVisualView(v),
+            ],
           ],
         ),
       ),
@@ -469,9 +475,13 @@ class NoteDocument extends StatelessWidget {
     this.banner,
     this.header,
     this.footer,
+    this.controller,
   });
 
   final List<NoteSec> sections;
+
+  /// Live notes: keeps the reading position while sections are appended.
+  final ScrollController? controller;
 
   /// Shown after the last section (e.g. learning-path actions).
   final Widget? footer;
@@ -486,6 +496,7 @@ class NoteDocument extends StatelessWidget {
     final theme = Theme.of(context);
     return SingleChildScrollView(
       key: const Key('noteDocument'),
+      controller: controller,
       child: ResponsiveCenter(
         padding: const EdgeInsets.fromLTRB(
           AppSpacing.page,

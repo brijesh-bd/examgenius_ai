@@ -136,65 +136,132 @@ class CaItem {
   );
 }
 
-/// Filters for one list request. `month == null` = the six-month window.
+/// Filters for one selection. Period (one of):
+/// - none: the moving six-month window (browse only; learning needs a period),
+/// - one month in [months] (+ optional [week] 1–5: days 1–7, 8–14, 15–21, 22–28, 29–31),
+/// - several months (up to [maxMonths]),
+/// - a date range [from]–[to] (inclusive, at most 366 days).
 @immutable
 class CaQuery {
   const CaQuery({
-    this.month,
+    this.months = const [],
     this.week,
+    this.from,
+    this.to,
     this.category,
+    this.topic,
     this.q = '',
     this.examId,
     this.language = 'en',
   });
-  final CaMonth? month;
+
+  static const maxMonths = 12;
+
+  final List<CaMonth> months;
   final int? week;
+  final DateTime? from;
+  final DateTime? to;
   final String? category;
+  final String? topic;
   final String q;
   final String? examId;
   final String language;
 
+  /// The single selected month (week chips apply only then).
+  CaMonth? get month =>
+      months.length == 1 && from == null ? months.single : null;
+  bool get isRange => from != null && to != null;
+
+  /// A concrete period was chosen (required for the learning actions).
+  bool get hasPeriod => months.isNotEmpty || isRange;
+
   CaQuery copyWith({
-    CaMonth? Function()? month,
+    List<CaMonth>? months,
     int? Function()? week,
+    (DateTime, DateTime)? Function()? range,
     String? Function()? category,
+    String? Function()? topic,
     String? q,
     String? Function()? examId,
     String? language,
   }) {
-    final m = month != null ? month() : this.month;
-    return CaQuery(
-      month: m,
-      // A week only makes sense inside the month it was picked in.
-      week: week != null ? week() : (m == this.month ? this.week : null),
+    final r = range?.call();
+    final rangeChanged = range != null;
+    final nextMonths = rangeChanged && r != null
+        ? const <CaMonth>[]
+        : (months ?? this.months);
+    final monthChanged = months != null || rangeChanged;
+    final next = CaQuery(
+      months: nextMonths,
+      week: week != null ? week() : (monthChanged ? null : this.week),
+      from: rangeChanged ? r?.$1 : (months != null ? null : from),
+      to: rangeChanged ? r?.$2 : (months != null ? null : to),
       category: category != null ? category() : this.category,
+      // A topic belongs to the old selection: drop it when period, exam or category change.
+      topic: topic != null
+          ? topic()
+          : (monthChanged || category != null || examId != null
+                ? null
+                : this.topic),
       q: q ?? this.q,
       examId: examId != null ? examId() : this.examId,
       language: language ?? this.language,
     );
+    return next;
+  }
+
+  static String _d(DateTime d) =>
+      '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+  static String _m(CaMonth m) =>
+      '${m.year}-${m.month.toString().padLeft(2, '0')}';
+
+  /// Selection keys shared by listing and generation (backend `parseSelection`).
+  Map<String, String> selectionParams() {
+    final one = month;
+    return {
+      if (isRange) ...{'from': _d(from!), 'to': _d(to!)},
+      if (!isRange && one != null) ...{
+        'year': '${one.year}',
+        'month': '${one.month}',
+        if (week != null) 'week': '$week',
+      },
+      if (!isRange && months.length > 1) 'months': months.map(_m).join(','),
+      'category': ?category,
+      'topic': ?topic,
+      if (q.trim().isNotEmpty) 'q': q.trim(),
+      'examId': ?examId,
+    };
   }
 
   Map<String, String> toParams() => {
-    if (month != null) 'year': '${month!.year}',
-    if (month != null) 'month': '${month!.month}',
-    if (month != null && week != null) 'week': '$week',
-    'category': ?category,
-    if (q.trim().isNotEmpty) 'q': q.trim(),
-    'examId': ?examId,
+    ...selectionParams(),
     'language': language,
   };
 
   @override
   bool operator ==(Object other) =>
       other is CaQuery &&
-      other.month == month &&
+      listEquals(other.months, months) &&
       other.week == week &&
+      other.from == from &&
+      other.to == to &&
       other.category == category &&
+      other.topic == topic &&
       other.q == q &&
       other.examId == examId &&
       other.language == language;
   @override
-  int get hashCode => Object.hash(month, week, category, q, examId, language);
+  int get hashCode => Object.hash(
+    Object.hashAll(months),
+    week,
+    from,
+    to,
+    category,
+    topic,
+    q,
+    examId,
+    language,
+  );
 }
 
 @immutable
@@ -204,8 +271,80 @@ class CaPage {
   final int total;
 }
 
+@immutable
+class CaFacet {
+  const CaFacet(this.id, this.count);
+  final String id;
+  final int count;
+}
+
+/// What a selection contains (verified records only).
+@immutable
+class CaSelectionInfo {
+  const CaSelectionInfo({
+    required this.total,
+    this.topics = const [],
+    this.categories = const [],
+  });
+  final int total;
+  final List<CaFacet> topics;
+  final List<CaFacet> categories;
+
+  factory CaSelectionInfo.fromJson(Map<String, dynamic> j) {
+    List<CaFacet> facets(Object? l) => [
+      for (final f in (l as List? ?? const []))
+        CaFacet('${(f as Map)['id']}', (f['count'] as num).toInt()),
+    ];
+    return CaSelectionInfo(
+      total: (j['total'] as num? ?? 0).toInt(),
+      topics: facets(j['topics']),
+      categories: facets(j['categories']),
+    );
+  }
+}
+
+/// The four learning actions on a selection.
+enum CaLearnType {
+  notes,
+  revision,
+  practice,
+  mock;
+
+  String get path => name;
+}
+
+/// Outcome of a learning action. [source]: 'ai' (just generated), 'cache'
+/// (shared copy reused), 'saved' (this student's own copy).
+@immutable
+class CaLearnResult {
+  const CaLearnResult({
+    required this.type,
+    required this.source,
+    this.noteId,
+    this.revision,
+    this.session,
+  });
+  final CaLearnType type;
+  final String source;
+  final String? noteId;
+  final Map<String, dynamic>? revision;
+  final Map<String, dynamic>? session;
+
+  bool get reused => source == 'cache' || source == 'saved';
+}
+
 abstract interface class CurrentAffairsRepository {
   Future<List<CaCategory>> categories();
   Future<CaMonths> months({String? examId});
   Future<CaPage> list(CaQuery query, {int page = 1});
+  Future<CaSelectionInfo> selection(CaQuery query);
+
+  /// Generates (or reuses) learning content for exactly this selection.
+  Future<CaLearnResult> learn(
+    CaLearnType type,
+    CaQuery query, {
+    required String examId,
+    int? count,
+    String? requestKey,
+  });
 }
